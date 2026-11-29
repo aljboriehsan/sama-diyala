@@ -90,10 +90,14 @@ ccss = css + '''
 .swipe{position:absolute;left:0;right:0;top:456px;text-align:center;font-family:TajawalT;font-weight:600;font-size:27px;color:#fff}
 .swipe b{color:#E2C67A;font-weight:700}
 
-.cv .bar{top:522px!important}.cv .nt{top:634px!important}
+.cv .bar{top:520px!important}.cv .nt{top:632px!important}
+.cv .grid{top:186px;gap:20px 18px}
+.ch2{min-width:250px;height:92px;padding:6px 26px 0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:Tajawal;font-weight:700;font-size:44px;color:#fff;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1.5px solid rgba(201,164,76,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.15)}
+.ch2 small{font-family:TajawalT;font-size:24px;color:#E2C67A;letter-spacing:1px;padding-top:6px}
+.cv .swipe{top:424px;font-size:30px}
 '''
-chips = ''.join(f'<div class="ch"><div class="n">{n}{f"<small>{c}</small>" if c else ""}</div><div class="f">ذهاب ابتداءً من</div><div class="p"><b>{ow}</b><span>د.ع</span></div></div>'
-                for n, c, ow in [('إسطنبول', 'IST', '349,000'), ('صبيحة', 'SAW', '328,000'), ('أنقرة', '', '327,000'), ('أنطاليا', '', '349,000'), ('سامسون', '', '321,000')])
+chips = ''.join(f'<div class="ch2">{n}{f"<small>{c}</small>" if c else ""}</div>'
+                for n, c in [('إسطنبول', 'IST'), ('صبيحة', 'SAW'), ('أنقرة', ''), ('أنطاليا', ''), ('سامسون', '')])
 cpanel = f'''<div class="panel cv">
   <div class="cttl">رحلات العراقية إلى تركيا</div>
   <div class="apt"><i></i>5 وجهات من بغداد، ذهاب وإياب<i></i></div>
