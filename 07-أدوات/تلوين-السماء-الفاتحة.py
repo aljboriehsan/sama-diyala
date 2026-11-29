@@ -13,7 +13,7 @@ if len(sys.argv) >= 8:
     x1, y1, x2, y2, rad = [float(v) * W for v in sys.argv[3:8]]
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     inside = (xx >= x1) & (xx <= x2) & (yy >= y1) & (yy <= y2)
-    cx = np.clip(xx, x1 + rad, x2 - rad); cy = np.minimum(yy, y1 + rad)
+    cx = np.clip(xx, x1 + rad, x2 - rad); cy = y1 + rad
     corner = (yy < y1 + rad) & (((xx - cx) ** 2 + (yy - cy) ** 2) > rad ** 2)
     w[inside & ~corner] = 0
 # تنعيم الأوزان حتى لا تظهر بقع
