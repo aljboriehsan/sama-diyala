@@ -12,7 +12,7 @@
 :root{--g:#0E4D2C;--m:#2F7A41;--gold:#C9A44C;--dg:#A8862F;--l:#E9F2EA}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1280px;height:1600px;overflow:hidden;background:#fff}
-.ad{position:relative;width:1280px;height:1600px;overflow:hidden;background:url("أساس.png") 0 0/1280px 1600px no-repeat}
+.ad{position:relative;width:1280px;height:1600px;overflow:hidden;background:url("أساس - بلا شعار العراقية.png") 0 0/1280px 1600px no-repeat}
 .panel{position:absolute;left:0;top:892px;width:1280px;height:708px;
   clip-path:polygon(197px 0,1083px 0,1217px 100%,63px 100%);
   background:linear-gradient(180deg,#0B4426 0%,#0E4D2C 35%,#17613A 78%,#1E6E42 100%);color:#fff}
@@ -43,7 +43,20 @@ html,body{width:1280px;height:1600px;overflow:hidden;background:#fff}
 .gold{background:var(--goldg)!important}.wht{background:var(--whiteg)!important}
 .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(255,255,255,.10) 0,rgba(255,255,255,0) 6px)}
 .rt{background:linear-gradient(180deg,#FFFFFF 30%,#D9EBDD 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+/* الترويسة: شعارنا يميناً وفاصل ذهبي وشعار العراقية يساراً */
+.head{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:34px;direction:rtl}
+.brand{display:flex;flex-direction:column;align-items:center}
+.lockup{display:flex;align-items:center;gap:16px}
+.lockup img{height:82px}.lockup .nm{font-family:Tajawal;font-weight:700;font-size:62px;line-height:1;padding-bottom:8px;white-space:nowrap;color:#0E4D2C}
+.tag{margin-top:10px;font-family:TajawalT;font-weight:600;font-size:23px;white-space:nowrap;color:#0E4D2C}
+.sep{width:2.5px;height:112px;background:linear-gradient(180deg,rgba(201,164,76,0),#C9A44C 18%,#C9A44C 82%,rgba(201,164,76,0))}
+.ia{height:106px}
 </style></head><body><div class="ad"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DA95"/><stop offset=".55" stop-color="#C9A44C"/><stop offset="1" stop-color="#A8862F"/></linearGradient></defs></svg>
+<div class="head">
+  <div class="brand"><div class="lockup" id="lockup"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="nm">سماء ديالى</div></div>
+  <div class="tag" id="tag">الوكيل العام للخطوط الجوية العراقية</div></div>
+  <div class="sep"></div><img class="ia" src="شعار العراقية (من الإعلان).png" alt="">
+</div>
 <div class="panel">
   <div class="rt">رحلات العراقية إلى تركيا</div>
   <div class="pill sch gl gold">جدول الرحلات</div>
@@ -54,5 +67,5 @@ html,body{width:1280px;height:1600px;overflow:hidden;background:#fff}
   <div class="nt n2"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><span>سماء ديالى – الوكيل العام للخطوط الجوية العراقية</span></div>
 </div>
 </div>
-<script>document.fonts.ready.then(()=>{document.body.dataset.ready='1'})</script>
+<script>document.fonts.ready.then(()=>{const t=document.getElementById('tag'),l=document.getElementById('lockup');let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<0.5)break;ws+=d/4*0.9;t.style.wordSpacing=ws+'px';}document.body.dataset.ready='1'})</script>
 </body></html>
