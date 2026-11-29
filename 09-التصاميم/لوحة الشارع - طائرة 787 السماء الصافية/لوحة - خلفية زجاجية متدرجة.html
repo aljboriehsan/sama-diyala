@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة الشارع</title><style>
+  @font-face{font-family:Tajawal;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+  @font-face{font-family:Tajawal;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:TajawalT;font-weight:400;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+  @font-face{font-family:TajawalT;font-weight:400;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:TajawalT;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+  @font-face{font-family:TajawalT;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:TajawalT;font-weight:600;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+  @font-face{font-family:TajawalT;font-weight:600;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:TajawalT;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+  @font-face{font-family:TajawalT;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1600px;height:800px;overflow:hidden}
+.bb{position:relative;width:1600px;height:800px;overflow:hidden;background:url("أساس.png") 0 0/1600px 800px no-repeat}
+.ia{position:absolute;right:52px;top:30px;height:128px}
+.sep{position:absolute;right:292px;top:44px;width:3px;height:100px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 20%,#fff 80%,rgba(255,255,255,0))}
+.slog{position:absolute;right:316px;top:58px;font-family:Tajawal;font-weight:700;font-size:58px;line-height:1.2;color:#0E4D2C;white-space:nowrap}
+.glass{position:absolute;left:0;right:0;bottom:0;height:430px;
+  background:linear-gradient(0deg,rgba(9,58,32,.80) 0%,rgba(14,77,44,.62) 32%,rgba(14,77,44,.30) 62%,rgba(14,77,44,0) 100%);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  -webkit-mask-image:linear-gradient(0deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(0deg,#000 0%,#000 55%,transparent 100%)}
+.brand{position:absolute;right:48px;bottom:58px;text-align:right}
+.brand .nm{font-family:Tajawal;font-weight:700;font-size:70px;line-height:1.1;color:#FFFFFF;text-shadow:0 3px 8px rgba(0,0,0,.45);white-space:nowrap}
+.brand .ag{margin-top:8px;font-family:Tajawal;font-weight:700;font-size:29px;line-height:1.3;color:#FFFFFF;text-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap}
+.contact{position:absolute;left:226px;bottom:50px;display:flex;flex-direction:column;align-items:center}
+.ph{display:flex;align-items:center;gap:14px;direction:ltr;white-space:nowrap}
+.ph svg{width:66px;height:66px;fill:#FFFFFF;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.ph b{font-family:Tajawal;font-weight:700;font-size:92px;line-height:1.05;word-spacing:-10px;color:#FFFFFF;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+.ad{margin-top:6px;display:flex;align-items:center;gap:8px;font-family:Tajawal;font-weight:700;font-size:29px;color:#FFFFFF;text-shadow:0 2px 6px rgba(0,0,0,.45);white-space:nowrap}
+.ad svg{width:32px;height:32px;fill:#FFFFFF}
+.boxes{position:absolute;left:40px;bottom:40px;display:flex;flex-direction:column;gap:12px}
+.bx{width:180px;height:96px;border-radius:16px;border:2px solid rgba(255,255,255,.85);background:rgba(10,62,35,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Tajawal;font-weight:700;color:#FFFFFF;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+.bx .k{font-size:21px}.bx .v{font-size:50px;line-height:1;direction:ltr}
+.bx.lic{font-size:19px;line-height:1.35;white-space:nowrap}
+</style></head><body><div class="bb g">
+<div class="glass"></div>
+<img class="ia" src="../لوحة الشارع - بطاقة الصعود العملاقة/شعار العراقية.png" alt="">
+<div class="sep"></div>
+<div class="slog">ثقةٌ تحلّق بك نحو العالم</div>
+<div class="brand"><div class="nm">شركة سماء ديالى</div><div class="ag">الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</div></div>
+<div class="contact"><div class="ph"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg><b>077 0006 9900</b></div><div class="ad"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>بعقوبة – قرب كراج البحيرة</div></div>
+<div class="boxes"><div class="bx lic">الإعلان مجاز من قبل<br>بلدية بعقوبة</div><div class="bx"><div class="k">خدمة الزبائن</div><div class="v">5511</div></div></div>
+</div>
+<script>document.fonts.ready.then(()=>{document.body.dataset.ready='1'})</script>
+</body></html>
