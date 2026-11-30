@@ -28,11 +28,11 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1350px;overflow:hidden;background:#0d2a3a}
   .ad{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--ink)}
-  .photo{position:absolute;inset:0}
-  .shade-top{position:absolute;inset:0 0 auto 0;height:760px;background:linear-gradient(180deg,rgba(10,20,40,.66) 0%,rgba(10,20,40,.62) 58%,rgba(10,20,40,.42) 76%,rgba(10,20,40,0) 100%)}
+  .photo{position:absolute;inset:0;background:url("أساس - الطائرة منزلة.png") 0 0/1080px auto no-repeat}
+  .shade-top{position:absolute;inset:0 0 auto 0;height:760px;background:linear-gradient(180deg,rgba(42,22,74,.66) 0%,rgba(42,22,74,.62) 58%,rgba(42,22,74,.42) 76%,rgba(42,22,74,0) 100%)}
   .collage{position:absolute;inset:0;display:block}
   .shade-bot{position:absolute;inset:auto 0 0 0;height:520px;
-             background:linear-gradient(0deg,rgba(4,10,26,.78) 0%,rgba(4,10,26,.35) 55%,rgba(4,10,26,0) 100%)}
+             background:linear-gradient(0deg,rgba(30,14,52,.78) 0%,rgba(30,14,52,.35) 55%,rgba(30,14,52,0) 100%)}
 
   /* ---- header ---- */
   .head{position:absolute;top:58px;left:0;right:0;display:flex;flex-direction:column;align-items:center}
@@ -141,21 +141,7 @@
 </head>
 <body>
 <div class="ad">
-  <div class="photo"><svg width="1080" height="1350" viewBox="0 0 1080 1350">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14324f"/><stop offset=".45" stop-color="#2f6f94"/><stop offset=".78" stop-color="#e7b06a"/><stop offset="1" stop-color="#f6d79a"/></linearGradient>
-<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8f9c"/><stop offset=".4" stop-color="#17707f"/><stop offset="1" stop-color="#0b3f4c"/></linearGradient>
-<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-<linearGradient id="glint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="1080" height="905" fill="url(#sky)"/>
-<circle cx="760" cy="880" r="190" fill="url(#sun)"/>
-<path d="M0 905 L0 860 C60 840 110 852 170 830 C230 808 290 840 350 826 C410 812 470 846 540 850 C600 854 650 880 720 896 C750 902 770 905 790 905Z" fill="#7a5a4a" opacity=".55"/>
-<rect y="905" width="1080" height="445" fill="url(#sea)"/>
-<path d="M700 905 L820 905 L900 1350 L620 1350Z" fill="url(#glint)" opacity=".55"/>
-<g stroke="#bfe9ea" stroke-opacity=".28" stroke-width="2" stroke-linecap="round">
-<line x1="80" y1="960" x2="210" y2="960"/><line x1="330" y1="1000" x2="500" y2="1000"/><line x1="560" y1="950" x2="660" y2="950"/><line x1="120" y1="1060" x2="320" y2="1060"/><line x1="880" y1="1010" x2="1020" y2="1010"/><line x1="420" y1="1110" x2="640" y2="1110"/>
-</g></svg></div>
+  <div class="photo"></div>
   <div class="shade-top"></div>
 
   <div class="shade-bot"></div>
