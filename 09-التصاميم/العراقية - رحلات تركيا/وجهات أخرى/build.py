@@ -8,7 +8,7 @@ DEST = [  # (الملف، الوجهة، المطار، السابق، بعد ا
     ('3 - بيروت', 'بيروت', 'مطار رفيق الحريري BEY', '419,000', '410,000', 'ذهاب وإياب'),
     ('4 - القاهرة', 'القاهرة', 'مطار القاهرة الدولي CAI', '595,000', '575,000', 'ذهاب وإياب'),
     ('5 - مسقط', 'مسقط', 'مطار مسقط الدولي MCT', '618,000', '595,000', 'ذهاب وإياب'),
-    ('6 - دلهي', 'دلهي', 'مطار إنديرا غاندي DEL', '1,358,000', '1,300,000', 'مفتوحة العودة'),
+    ('6 - دلهي', 'دلهي', 'مطار إنديرا غاندي DEL', '1,358,000', '1,300,000', 'محددة أو مفتوحة'),
     ('7 - غوانزو', 'غوانزو', 'مطار غوانزو بايون CAN', '2,672,000', '2,590,000', 'مفتوحة العودة'),
 ]
 ist = open(os.path.join(SRC, '1 - إسطنبول (أبيض جلوس).html')).read()
@@ -38,3 +38,22 @@ cov = re.sub(r'<div class="nt n1">.*?</div>', '', cov, count=1, flags=re.S)
 cov = re.sub(r'<b>الأسعار والمواعيد</b>', '<b>السعر الجديد</b>', cov)
 assert 'موسكو' in cov and '7 وجهات' in cov
 open(os.path.join(HERE, '0 - الواجهة.html'), 'w').write(cov); print('ok cover')
+
+# دلهي: سعران في البطاقة نفسها (بطلب إحسان): محددة العودة 975,000 ومفتوحة العودة بعد الخصم
+p = os.path.join(HERE, '6 - دلهي.html'); d = open(p).read()
+two = """<div class="pc gl gold dsc dl2">
+      <div class="col"><div class="lb2">محددة العودة</div><div class="pr"><b>975,000</b><span>د.ع</span></div></div>
+      <div class="vs"></div>
+      <div class="col"><div class="lb2">مفتوحة العودة</div><div class="old"><s>1,358,000</s> د.ع</div><div class="pr"><b>1,300,000</b><span>د.ع</span></div></div>
+    </div>"""
+d2 = re.sub(r'<div class="pc gl gold dsc">.*?</div>\s*</div>\s*</div>', two, d, count=1, flags=re.S)
+assert d2 != d and '975,000' in d2
+d2 = d2.replace('</style>', """.dl2{padding:0 34px!important;justify-content:space-around!important;align-items:center!important}
+.dl2 .col{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding-top:4px}
+.dl2 .lb2{font-family:Tajawal;font-weight:700;font-size:32px;line-height:1;margin-bottom:6px}
+.dl2 .old{font-size:24px!important;margin-bottom:-4px}
+.dl2 .pr b{font-size:60px!important}
+.dl2 .pr span{font-size:28px!important}
+.dl2 .vs{width:2px;align-self:stretch;margin:26px 0;background:linear-gradient(180deg,rgba(14,77,44,0),rgba(14,77,44,.45),rgba(14,77,44,0))}
+</style>""", 1)
+open(p, 'w').write(d2); print('ok delhi two prices')
