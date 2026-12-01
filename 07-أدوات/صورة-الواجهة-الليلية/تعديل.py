@@ -2,7 +2,7 @@
 # 1- تصحيح ميلان الخطوط العمودية (التصوير من الأسفل) بنسبة 75% ثم قص الحواف
 # 2- إزالة تشويش خفيفة  3- سماء "الساعة الزرقاء" بدل السماء البنفسجية الرمادية
 # 4- تدرّج لوني: تباين وظلال أعمق وإبراز الإضاءة الخضراء بتوهج  5- حدة وتظليل أطراف خفيف
-# 0- تصحيح اللافتة: الألف في السطر الثاني، ونقطتا التاء المربوطة المطفأتان في السطر الأول
+# 0- تصحيح اللافتة: الألف في السطر الثاني، ونقطتا التاء المربوطة المطفأتان في السطر الأول، وتوحيد أخضر السطرين الأخيرين
 # الاستخدام: python3 تعديل.py <الصورة> <الخرج>
 import sys, cv2, numpy as np
 from PIL import Image, ImageOps
@@ -36,6 +36,15 @@ def fix_sign(a):
     reg = a[Y0:Y1, X0:X1].astype(np.float32)
     lit = rim * (1 - inner) + tex * inner
     a[Y0:Y1, X0:X1] = np.clip(reg * (1 - outer) + lit * outer, 0, 255).astype(np.uint8)
+    # ج- السطران الأخيران: أخضر "محافظة" و"للسفر والسياحة" (أعمق وأشبع) يُعمَّم على باقي الكلمات (فرق Lab مقاس)
+    lab = cv2.cvtColor(a, cv2.COLOR_RGB2LAB).astype(np.float32)
+    shift = np.array([202.5, 70.0, 172.2], np.float32) - np.array([218.8, 77.6, 153.3], np.float32)
+    for x0b, x1b, y0b, y1b in [(440, 576, 712, 818), (798, 1192, 712, 818), (783, 1222, 858, 962)]:
+        reg = a[y0b:y1b, x0b:x1b].astype(np.float32); r_, g_ = reg[..., 0], reg[..., 1]
+        w_ = (np.clip((g_ - r_ - 40) / 50, 0, 1) * np.clip((g_ - 140) / 40, 0, 1))[..., None]
+        w_ = cv2.GaussianBlur(w_[..., 0], (0, 0), 0.8)[..., None]
+        lab[y0b:y1b, x0b:x1b] += shift * w_
+    a = cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_Lab2RGB)
     return a
 
 im = fix_sign(np.asarray(ImageOps.exif_transpose(Image.open(src)).convert('RGB')))
