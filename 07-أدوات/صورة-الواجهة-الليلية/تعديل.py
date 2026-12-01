@@ -2,11 +2,43 @@
 # 1- تصحيح ميلان الخطوط العمودية (التصوير من الأسفل) بنسبة 75% ثم قص الحواف
 # 2- إزالة تشويش خفيفة  3- سماء "الساعة الزرقاء" بدل السماء البنفسجية الرمادية
 # 4- تدرّج لوني: تباين وظلال أعمق وإبراز الإضاءة الخضراء بتوهج  5- حدة وتظليل أطراف خفيف
+# 0- تصحيح اللافتة: الألف في السطر الثاني، ونقطتا التاء المربوطة المطفأتان في السطر الأول
 # الاستخدام: python3 تعديل.py <الصورة> <الخرج>
 import sys, cv2, numpy as np
 from PIL import Image, ImageOps
 src, out = sys.argv[1], sys.argv[2]
-im = np.asarray(ImageOps.exif_transpose(Image.open(src)).convert('RGB'))
+
+# 0) تصحيحات اللافتة (بطلب إحسان) بإحداثيات الصورة الأصلية بعد تدويرها:
+#  أ- السطر الثاني "الخطوطا لجوية": نقل الألف 11 بكسل يساراً لتصير "الخطوط الجوية"
+#  ب- السطر الأول: لوح نقطتَي التاء المربوطة في "الجوية" مطفأ، فيُرسم مضاءً بنسيج لوح مضاء من اللافتة نفسها
+def fix_sign(a):
+    a = a.copy()
+    y0, y1 = 548, 640
+    patch = a[y0:y1, 860:893].copy()
+    wall = np.median(a[y0:y1, 849:861].astype(np.float32), 1)[:, None, :]
+    a[y0:y1, 849:893] = np.clip(wall + np.random.default_rng(1).normal(0, 1.5, (y1 - y0, 44, 3)), 0, 255).astype(np.uint8)
+    a[y0:y1, 849:882] = patch
+    a[y0:y1, 882:896] = np.clip(wall + np.random.default_rng(2).normal(0, 1.5, (y1 - y0, 14, 3)), 0, 255).astype(np.uint8)  # يمحو هالة الألف القديمة
+    for x, t in ((896, .35), (897, .7)):                                  # وصل ناعم مع حافة الطاء
+        a[y0:y1, x] = np.clip(wall[:, 0] * (1 - t) + a[y0:y1, x].astype(np.float32) * t, 0, 255).astype(np.uint8)
+    S = 4; X0, Y0, X1, Y1 = 640, 328, 700, 347
+    w, h = (X1 - X0) * S, (Y1 - Y0) * S
+    outer = np.zeros((h, w), np.uint8); inner = np.zeros((h, w), np.uint8)
+    def rr(img, x0, y0, x1, y1, rad):
+        cv2.rectangle(img, (x0 + rad, y0), (x1 - rad, y1), 255, -1); cv2.rectangle(img, (x0, y0 + rad), (x1, y1 - rad), 255, -1)
+        for cx, cy in [(x0 + rad, y0 + rad), (x1 - rad, y0 + rad), (x0 + rad, y1 - rad), (x1 - rad, y1 - rad)]: cv2.circle(img, (cx, cy), rad, 255, -1)
+    rr(outer, 0, 0, w - 1, h - 1, 7 * S); rr(inner, int(4.5 * S), int(4.5 * S), w - 1 - int(4.5 * S), h - 1 - int(4.5 * S), 4 * S)
+    outer = cv2.resize(outer, (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
+    inner = cv2.resize(inner, (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255
+    tex = cv2.resize(a[333:346, 310:348], (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    tex = tex * 0.6 + np.array([70, 214, 122], np.float32) * 0.4            # أخضر مشبع كباقي الأحرف
+    rim = np.array([206, 226, 228], np.float32)
+    reg = a[Y0:Y1, X0:X1].astype(np.float32)
+    lit = rim * (1 - inner) + tex * inner
+    a[Y0:Y1, X0:X1] = np.clip(reg * (1 - outer) + lit * outer, 0, 255).astype(np.uint8)
+    return a
+
+im = fix_sign(np.asarray(ImageOps.exif_transpose(Image.open(src)).convert('RGB')))
 H, W = im.shape[:2]
 
 # 1) الميلان: خطان عموديان مرجعيان مقاسان بـ Hough (يسار x≈541 بزاوية -5.5°، يمين x≈1312 بزاوية +2.4°)
