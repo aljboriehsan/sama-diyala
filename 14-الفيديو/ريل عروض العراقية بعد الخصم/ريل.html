@@ -75,6 +75,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#05301a;font-fam
 .otx .call{margin-top:28px;display:flex;align-items:center;gap:16px;direction:ltr;font-weight:700;font-size:52px;word-spacing:-5px}
 .otx .call svg{width:46px;height:46px}
 .otx .note{margin-top:40px;font-weight:500;font-size:32px;opacity:.92}
+.route{display:flex;align-items:center;gap:16px;direction:rtl;margin-bottom:14px;font-weight:800;font-size:34px;letter-spacing:3px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.route .ln{position:relative;width:250px;height:30px;direction:ltr}
+.route .dash{position:absolute;right:0;top:14px;height:3px;width:100%;transform-origin:right;background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 18px);opacity:.9}
+.route .pl{position:absolute;top:-1px;width:32px;height:32px;right:0;transform:translateX(50%) scaleX(-1)}
+.route .pl svg{width:32px;height:32px}
+.pc .shine{position:absolute;top:-30%;bottom:-30%;width:120px;left:-200px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));transform:skewX(-20deg);z-index:2;pointer-events:none}
 </style>
 </head>
 <body>
@@ -90,19 +96,20 @@ const KICK = 0.86244, BEAT = KICK / 2;          // بعد دخول الإيقا�
 const T0 = 4 * KICK;                              // نهاية المقدمة = دخول الإيقاع (الثانية 26.839 في المقطوعة)
 const SL = 4 * KICK;                              // مدة كل وجهة: 4 ضربات طبل (3.45 ث، بطلب إحسان: ضعف المدة الأولى)
 const ALL = [
-  ['istanbul','إسطنبول','589,000','570,000','بعد الخصم'],
-  ['beirut','بيروت','419,000','410,000','بعد الخصم'],
-  ['ankara','أنقرة','538,000','525,000','بعد الخصم'],
-  ['amman','عمّان','596,000','580,000','بعد الخصم'],
-  ['cairo','القاهرة','595,000','575,000','بعد الخصم'],
-  ['muscat','مسقط','618,000','595,000','بعد الخصم'],
-  ['moscow','موسكو','943,000','915,000','بعد الخصم'],
-  ['delhi','دلهي','','975,000','محددة العودة'],
-  ['guangzhou','غوانزو','2,672,000','2,590,000','مفتوحة العودة'],
+  ['istanbul','IST','إسطنبول','589,000','570,000','بعد الخصم'],
+  ['beirut','BEY','بيروت','419,000','410,000','بعد الخصم'],
+  ['ankara','ESB','أنقرة','538,000','525,000','بعد الخصم'],
+  ['amman','AMM','عمّان','596,000','580,000','بعد الخصم'],
+  ['cairo','CAI','القاهرة','595,000','575,000','بعد الخصم'],
+  ['muscat','MCT','مسقط','618,000','595,000','بعد الخصم'],
+  ['moscow','VKO','موسكو','943,000','915,000','بعد الخصم'],
+  ['delhi','DEL','دلهي','','975,000','محددة العودة'],
+  ['guangzhou','CAN','غوانزو','2,672,000','2,590,000','مفتوحة العودة'],
 ];
 // الوجهات التي لم تصل صورها بعد تُستبعد مؤقتاً: ?skip=ankara,moscow
 const SKIP = (new URLSearchParams(location.search).get('skip') || '').split(',');
 const DEST = ALL.filter(d => !SKIP.includes(d[0]));
+const TOP = ['moscow'];   // صور معلمها في أعلاها: تُثبَّت من الأعلى حتى لا تُقص قمم الأبراج
 const TOUT = T0 + DEST.length * SL, TEND = TOUT + 5.0;
 window.TOTAL = TEND;
 const WA = '<svg viewBox="0 0 32 32" fill="#0E4D2C"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
@@ -116,11 +123,11 @@ intro.innerHTML = DEST.map(d => `<div class="ph" data-k="${d[0]}" style="backgro
   `<div class="tint"></div><div class="itx"><div class="i1">أسعار جديدة</div><div class="i2">على رحلات<br>الخطوط الجوية العراقية</div><div class="i3">بعد الخصم</div><div class="i4">${PLANE}<span>${DEST.length} وجهات من بغداد</span></div></div>`;
 stage.appendChild(intro); cards.push(intro);
 // الوجهات
-DEST.forEach(([k, n, o, p, tg]) => {
+DEST.forEach(([k, code, n, o, p, tg]) => {
   const c = document.createElement('div'); c.className = 'card';
-  c.innerHTML = `<div class="ph" style="background-image:url('عناصر/صور/${k}.jpg')"></div><div class="shade"></div>
-  <div class="txt"><div class="kick">من بغداد إلى</div><div class="mask"><div class="name">${n}</div></div>
-  <div class="pc"><div class="r"><div class="lb">ذهاب وإياب</div><div class="tg">${tg}</div></div>
+  c.innerHTML = `<div class="ph" style="background-image:url('عناصر/صور/${k}.jpg')${TOP.includes(k) ? ';top:-20px;transform-origin:50% 0' : ''}"></div><div class="shade"></div>
+  <div class="txt"><div class="route"><b>BGW</b><span class="ln"><i class="dash"></i><i class="pl">${PLANE}</i></span><b class="to">${code}</b></div><div class="kick">من بغداد إلى</div><div class="mask"><div class="name">${n}</div></div>
+  <div class="pc"><i class="shine"></i><div class="r"><div class="lb">ذهاب وإياب</div><div class="tg">${tg}</div></div>
   <div class="l">${o ? `<div class="old"><s>${o}<i></i></s> د.ع</div>` : ''}<div class="pr"><b data-o="${o}" data-p="${p}">${p}</b><span>د.ع</span></div></div></div>
   <div class="on">على الخطوط الجوية العراقية</div></div>`;
   stage.appendChild(c); cards.push(c);
@@ -175,6 +182,10 @@ function seek(t) {
     const c = cards[i + 1], s = cuts[i], u = t - s;
     if (u < -F || u > SL + F) return;
     c.querySelector('.ph').style.transform = `scale(${1.12 - 0.1 * cl((u + F) / (SL + 2 * F))}) translateX(${(i % 2 ? 1 : -1) * 18 * cl((u + F) / (SL + 2 * F))}px)`;
+    const rt = c.querySelector('.route'), ra = ease((u - 0.0) / 0.25); rt.style.opacity = ra;
+    const rp = ease((u - 0.15) / 0.9); c.querySelector('.route .dash').style.transform = `scaleX(${rp})`; c.querySelector('.route .pl').style.right = (rp * 100) + '%';
+    c.querySelector('.route .to').style.opacity = cl((u - 0.85) / 0.2);
+    const sh = cl((u - 2 * KICK) / 0.55); c.querySelector('.pc .shine').style.left = (-200 + 1100 * sh) + 'px';
     const k = ease((u - 0.02) / 0.25); const kk = c.querySelector('.kick'); kk.style.opacity = k; kk.style.transform = `translateY(${24 * (1 - k)}px)`;
     const nm = ease((u - 0.06) / 0.3); c.querySelector('.name').style.transform = `translateY(${(1 - nm) * 115}%)`;
     const pc = cl((u - BEAT) / 0.26); const card = c.querySelector('.pc'); card.style.opacity = cl(pc * 4); card.style.transform = `scale(${0.55 + 0.45 * back(pc)})`;
