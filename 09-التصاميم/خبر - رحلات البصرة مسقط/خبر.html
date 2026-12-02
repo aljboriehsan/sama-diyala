@@ -10,52 +10,55 @@
   @font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
   @font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
   @font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
-  :root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--dgold:#A8862F;--light:#E9F2EA;--img-y:-58px}
+  :root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--dgold:#A8862F;--light:#E9F2EA;--img-x:-99px;--img-y:-241px}
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1350px;overflow:hidden;background:#061433}
   .ad{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff;font-family:T}
-  .photo{position:absolute;inset:0;background:url("../../08-الصور/المكتب - الواجهة ليلاً (معدّلة).jpg") 0 var(--img-y)/1080px auto no-repeat}
+  .photo{position:absolute;inset:0;background:url("../../08-الصور/المكتب - الواجهة ليلاً 2 (معدّلة).jpg") var(--img-x) var(--img-y)/1296px auto no-repeat}
   .shade-top{position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg,rgba(4,12,40,.55),rgba(4,12,40,0))}
-  .shade-bot{position:absolute;inset:auto 0 0 0;height:640px;background:linear-gradient(0deg,rgba(3,22,14,.94) 0%,rgba(3,22,14,.82) 40%,rgba(3,22,14,.45) 72%,rgba(3,22,14,0) 100%)}
+  .shade-bot{position:absolute;inset:auto 0 0 0;height:440px;background:linear-gradient(0deg,rgba(3,22,14,.94) 0%,rgba(3,22,14,.78) 45%,rgba(3,22,14,.35) 75%,rgba(3,22,14,0) 100%)}
 
-  .head{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:center}
+  .head{position:absolute;top:34px;left:0;right:0;display:flex;justify-content:center}
   .brand{display:inline-flex;flex-direction:column;align-items:stretch}
   .lockup{display:flex;align-items:center;justify-content:center;gap:18px}
   .lockup img{height:80px;display:block}
   .lockup .name{font-weight:800;font-size:60px;line-height:1;padding-bottom:6px;transform:translateY(4px);white-space:nowrap}
   .tag{margin:10px auto 0;width:max-content;font-weight:500;font-size:22px;line-height:1.2;white-space:nowrap;opacity:.94}
 
-  .news{position:absolute;left:60px;right:60px;top:762px;border-radius:28px;padding:26px 44px 28px;
+  .news{position:absolute;left:60px;right:60px;top:auto;bottom:96px;border-radius:26px;padding:18px 40px 22px;
         background:linear-gradient(160deg,rgba(14,77,44,.86),rgba(8,52,30,.9));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
         border:1.5px solid rgba(201,164,76,.55);box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
   .news::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--gold),#E7CD84,var(--gold))}
   .news::after{content:"";position:absolute;left:-30%;top:-60%;width:90%;height:120%;background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,255,255,0) 60%);pointer-events:none}
-  .pill{position:absolute;top:-1px;right:44px;background:linear-gradient(180deg,#E3C470,var(--gold));color:var(--green);font-weight:800;font-size:26px;padding:12px 26px 12px;border-radius:0 0 16px 16px;letter-spacing:.5px}
-  .src{font-weight:500;font-size:28px;color:#CFE3D4;margin-top:40px}
+  .pill{position:absolute;top:-1px;right:40px;background:linear-gradient(180deg,#E3C470,var(--gold));color:var(--green);font-weight:800;font-size:23px;padding:9px 22px 10px;border-radius:0 0 16px 16px;letter-spacing:.5px}
+  .src{font-weight:500;font-size:26px;color:#CFE3D4;margin-top:34px}
   .src b{font-weight:700;color:#fff}
-  .title{font-weight:800;font-size:104px;line-height:1.05;margin-top:2px;white-space:nowrap;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .title{font-weight:800;font-size:90px;line-height:1.05;margin-top:0;white-space:nowrap;text-shadow:0 2px 20px rgba(0,0,0,.25)}
   .title .dash{color:var(--gold);font-weight:700;padding:0 6px}
-  .route{display:flex;align-items:center;gap:18px;direction:rtl;margin-top:8px;justify-content:flex-start}
-  .route .code{font-weight:800;font-size:36px;letter-spacing:3px;color:var(--gold)}
-  .route .line{position:relative;width:430px;height:3px;background-image:linear-gradient(90deg,rgba(201,164,76,.9) 50%,transparent 50%);background-size:16px 3px}
+  .srow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:34px}
+  .srow .src{margin-top:0}
+  .srow .route{padding-bottom:4px}
+  .route{display:flex;align-items:center;gap:14px;direction:rtl}
+  .route .code{font-weight:800;font-size:30px;letter-spacing:3px;color:var(--gold)}
+  .route .line{position:relative;width:200px;height:3px;background-image:linear-gradient(90deg,rgba(201,164,76,.9) 50%,transparent 50%);background-size:16px 3px}
   .route .line svg{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%);background:#0B4527;padding:0 4px}
-  .chips{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;margin-top:22px}
-  .chip{border-radius:18px;padding:12px 18px 13px;color:var(--green);text-align:center;position:relative;overflow:hidden;
+  .chips{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;margin-top:14px}
+  .chip{border-radius:18px;padding:9px 16px 10px;color:var(--green);text-align:center;position:relative;overflow:hidden;
         background:linear-gradient(180deg,#FFFFFF 0%,#F2F7F3 55%,#E2EDE4 100%);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(0,0,0,.18)}
   .chip::after{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
-  .chip .k{font-weight:500;font-size:21px;color:#5E7F68}
-  .chip .v{font-weight:800;font-size:33px;line-height:1.25;white-space:nowrap}
+  .chip .k{font-weight:500;font-size:19px;color:#5E7F68}
+  .chip .v{font-weight:800;font-size:30px;line-height:1.25;white-space:nowrap}
 
-  .foot{position:absolute;left:60px;right:60px;bottom:44px;display:flex;align-items:center;justify-content:space-between}
-  .cta{font-weight:700;font-size:30px;line-height:1.25}
+  .foot{position:absolute;left:60px;right:60px;bottom:30px;display:flex;align-items:center;justify-content:space-between}
+  .cta{font-weight:700;font-size:28px;line-height:1.2;white-space:nowrap}
   .cta small{display:block;font-weight:500;font-size:21px;color:#CFE3D4;margin-top:4px}
-  .phones{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .phones{display:flex;flex-direction:row-reverse;align-items:center;gap:26px}
   .ph{display:flex;align-items:center;gap:10px;direction:ltr}
-  .ph span{font-weight:700;font-size:36px;letter-spacing:1px;word-spacing:-4px}
+  .ph span{font-weight:700;font-size:33px;letter-spacing:1px;word-spacing:-4px}
   .ph.s span{font-weight:500;font-size:28px;opacity:.92}
   .ph svg{width:32px;height:32px;flex:none}
   .ph.s svg{width:24px;height:24px}
-  .stripes{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:7px}
+  .stripes{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:7px}
   .stripes i{display:block;width:44px;height:6px;transform:skewX(-35deg);border-radius:1px}
   .stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:var(--mid)}
 </style>
@@ -73,9 +76,8 @@
 
   <div class="news">
     <div class="pill">خبر جديد</div>
-    <div class="src"><b>الخطوط الجوية العراقية</b> تطلق رحلات</div>
+    <div class="srow"><div class="src"><b>الخطوط الجوية العراقية</b> تطلق رحلات</div><div class="route"><span class="code">BSR</span><span class="line"><svg viewBox="0 0 24 24" fill="#C9A44C"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(-90 12 12)"/></svg></span><span class="code">MCT</span></div></div>
     <div class="title" id="title">البصرة <span class="dash">–</span> مسقط</div>
-    <div class="route"><span class="code">BSR</span><span class="line"><svg viewBox="0 0 24 24" fill="#C9A44C"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(-90 12 12)"/></svg></span><span class="code">MCT</span></div>
     <div class="chips">
       <div class="chip"><div class="k">تبدأ الرحلات</div><div class="v">8 كانون الأول</div></div>
       <div class="chip"><div class="k">عدد الرحلات</div><div class="v">رحلة أسبوعياً</div></div>
@@ -84,7 +86,7 @@
   </div>
 
   <div class="foot">
-    <div class="cta">احجز تذكرتك الآن<small>من الوكيل العام للخطوط الجوية العراقية</small></div>
+    <div class="cta">احجز تذكرتك الآن</div>
     <div class="phones">
       <div class="ph"><svg viewBox="0 0 32 32" fill="#C9A44C"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg><span>077 4177 7500</span></div>
       <div class="ph s"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>077 0756 4440</span></div>
