@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تذكرتك بثلاث رسائل</title>
+<style>
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--dgold:#A8862F;--lgold:#E8CF86;--light:#E9F2EA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;background:#06301B}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 42%,#13603A 0%,#0B4227 45%,#052615 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.07) 0 3px,transparent 3px 90px)}
+.glow{position:absolute;width:900px;height:900px;left:90px;top:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,76,.22),rgba(201,164,76,0) 65%)}
+.stripes{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:#3E9A57}
+.top{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+.top img{height:64px} .top b{font-weight:800;font-size:48px;transform:translateY(3px)}
+/* hook */
+#hook{position:absolute;left:0;right:0;top:700px;text-align:center}
+#hook .a{font-weight:800;font-size:110px;line-height:1.15}
+#hook .b{font-weight:800;font-size:82px;line-height:1.2;color:var(--lgold);margin-top:10px}
+#hook .pl{width:120px;height:120px;margin:0 auto 30px;display:block}
+/* phone */
+#phone{position:absolute;left:220px;top:300px;width:640px;height:1060px;border-radius:84px;background:linear-gradient(160deg,#1d2a24,#0a120e);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.08);padding:18px}
+.scr{position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:#EEF3EF}
+.scr::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(14,77,44,.05) 0 2px,transparent 3px) 0 0/40px 40px}
+.notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:150px;height:38px;border-radius:20px;background:#0a120e;z-index:5}
+.hdr{position:absolute;top:0;left:0;right:0;height:170px;background:var(--green);display:flex;align-items:flex-end;gap:18px;padding:0 30px 22px;z-index:4}
+.av{width:78px;height:78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.av img{width:56px}
+.hn{font-weight:800;font-size:34px;line-height:1.1}
+.hs{font-weight:500;font-size:20px;color:#BFD8C6;margin-top:4px;white-space:nowrap}
+.online{display:inline-block;width:12px;height:12px;border-radius:50%;background:#7BE08F;margin-left:8px}
+#chat{position:absolute;left:0;right:0;top:170px;bottom:118px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 14px;overflow:hidden}
+.w{overflow:hidden;flex:none}
+.msg{max-width:470px;padding:16px 22px 12px;border-radius:26px;font-weight:500;font-size:30px;line-height:1.4;color:#163524;box-shadow:0 2px 0 rgba(0,0,0,.06);margin-top:14px;transform-origin:bottom right}
+.me{margin-right:0;margin-left:auto;background:#F4E6BE;border-bottom-right-radius:8px}
+.us{margin-left:0;margin-right:auto;background:#fff;border-bottom-left-radius:8px;transform-origin:bottom left}
+.meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:18px;color:#6E8B77;margin-top:4px;direction:ltr}
+.meta svg{width:26px;height:16px}
+.dots{display:inline-flex;gap:9px;padding:6px 4px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#8FA99A}
+.card{margin-top:12px;border-radius:18px;background:var(--light);padding:16px 18px;border-right:6px solid var(--gold)}
+.rt{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:32px;color:var(--green)}
+.rt .ln{flex:1;height:3px;background-image:linear-gradient(90deg,var(--gold) 55%,transparent 55%);background-size:12px 3px;position:relative}
+.rt .ln svg{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%) rotate(-90deg);fill:var(--gold)}
+.cd{font-weight:700;font-size:24px;color:#3E6B4C;margin-top:8px}
+.att{display:flex;align-items:center;gap:16px}
+.tk{width:96px;height:120px;border-radius:12px;background:linear-gradient(180deg,var(--green) 0 34%,#fff 34%);position:relative;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tk::after{content:"";position:absolute;left:12px;right:12px;bottom:16px;height:26px;border-radius:5px;background:var(--gold)}
+.at1{font-weight:800;font-size:28px;color:var(--green)} .at2{font-weight:500;font-size:22px;color:#6E8B77}
+.inp{position:absolute;left:0;right:0;bottom:0;height:118px;background:#F7FAF8;display:flex;align-items:center;gap:16px;padding:0 22px;border-top:1px solid #DCE6DF}
+.field{flex:1;height:76px;border-radius:38px;background:#fff;border:1.5px solid #DCE6DF;display:flex;align-items:center;padding:0 26px;font-weight:500;font-size:28px;color:#163524;white-space:nowrap;overflow:hidden}
+.field .ph{color:#9AB0A2}
+.caret{display:inline-block;width:3px;height:34px;background:var(--mid);margin-right:2px;vertical-align:middle}
+.send{width:76px;height:76px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.send svg{width:38px;height:38px;fill:#fff;transform:scaleX(-1)}
+/* step label */
+#step{position:absolute;left:0;right:0;top:1420px;display:flex;justify-content:center}
+.sl{position:absolute;display:flex;align-items:center;gap:22px;opacity:0}
+.num{width:96px;height:96px;border-radius:50%;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);font-weight:800;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3);padding-top:6px}
+.st{font-weight:800;font-size:56px;white-space:nowrap}
+/* boarding pass */
+#bp{position:absolute;left:90px;top:520px;width:900px;height:640px;border-radius:40px;display:flex;opacity:0;box-shadow:0 40px 90px rgba(0,0,0,.5);transform-origin:50% 50%}
+#bp .m{flex:1;background:#fff;border-radius:0 40px 40px 0;position:relative;color:var(--green);overflow:hidden;
+  -webkit-mask:radial-gradient(circle at 0 0,transparent 26px,#000 27px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 26px,#000 27px) bottom/100% 51% no-repeat}
+#bp .bh{height:120px;background:var(--green);display:flex;align-items:center;justify-content:space-between;padding:0 40px;color:#fff}
+#bp .bh .lk{display:flex;align-items:center;gap:12px;font-weight:800;font-size:38px}
+#bp .bh .lk img{height:56px}
+#bp .bh .bt{font-weight:700;font-size:24px;letter-spacing:3px;color:var(--lgold);direction:ltr}
+#bp .rr{display:flex;align-items:center;justify-content:space-between;padding:34px 44px 0;direction:rtl}
+#bp .c{text-align:center} #bp .c b{display:block;font-weight:800;font-size:84px;line-height:1;letter-spacing:3px;direction:ltr} #bp .c span{font-weight:700;font-size:30px;color:#5E7F68}
+#bp .pth{flex:1;margin:0 26px;height:4px;background-image:linear-gradient(90deg,var(--gold) 55%,transparent 55%);background-size:16px 4px;position:relative;top:-18px}
+#bp .pth svg{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%) rotate(-90deg);fill:var(--gold);background:#fff;border-radius:50%;padding:4px}
+#bp .fl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:34px 44px 0}
+#bp .fl .k{font-weight:500;font-size:24px;color:#6E8B77} #bp .fl .v{font-weight:800;font-size:34px;white-space:nowrap}
+#bp .s{width:230px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);border-radius:40px 0 0 40px;border-right:4px dashed rgba(14,77,44,.35);color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  -webkit-mask:radial-gradient(circle at 100% 0,transparent 26px,#000 27px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 26px,#000 27px) bottom/100% 51% no-repeat}
+#bp .s img{width:110px} #bp .s b{font-weight:800;font-size:40px;letter-spacing:2px;direction:ltr} #bp .s span{font-weight:700;font-size:24px}
+#stamp{position:absolute;left:44px;top:452px;width:300px;height:124px;border:7px solid #B8322B;border-radius:22px;color:#B8322B;font-weight:800;font-size:58px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:0;background:rgba(255,255,255,.15)}
+#shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:250% 100%;mix-blend-mode:overlay;border-radius:40px;pointer-events:none}
+/* end */
+#endL{position:absolute;inset:0;opacity:0}
+#path{position:absolute;inset:0}
+.ec{position:absolute;left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center}
+.lock{display:flex;align-items:center;gap:22px}
+.lock img{height:140px} .lock b{font-weight:800;font-size:104px;transform:translateY(6px)}
+.tag{margin-top:16px;font-weight:500;font-size:36px;opacity:.92;white-space:nowrap}
+.e1{margin-top:90px;font-weight:800;font-size:72px;text-align:center}
+.e2{font-weight:700;font-size:46px;color:var(--lgold);margin-top:10px}
+.num3{margin-top:24px;width:740px;display:flex;align-items:center;justify-content:center;gap:26px;direction:ltr;padding:20px 30px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.6)}
+.num3:first-of-type{margin-top:60px}
+.num3 b{font-weight:800;font-size:64px;letter-spacing:1px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--green)} .iw{width:56px;height:56px} .ip{width:46px;height:46px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="S">
+  <div class="lines" id="lines"></div><div class="glow" id="glow"></div>
+  <div class="top" id="top"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+
+  <div id="hook">
+    <svg class="pl" id="hpl" viewBox="0 0 24 24" fill="#E8CF86"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <div class="a" id="ha">تذكرة طيران…</div>
+    <div class="b" id="hb">بدون ما تطلع من البيت؟</div>
+  </div>
+
+  <div id="phone"><div class="scr">
+    <div class="notch"></div>
+    <div class="hdr"><div class="av"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""></div>
+      <div><div class="hn">سماء ديالى</div><div class="hs"><span class="online"></span>الوكيل العام للخطوط الجوية العراقية</div></div></div>
+    <div id="chat">
+      <div class="w" id="w1"><div class="msg me">مرحبا، أريد تذكرة بغداد – إسطنبول يوم 20 كانون الأول<div class="meta">10:42 <svg viewBox="0 0 26 16" fill="none" stroke="#C9A44C" stroke-width="2.4" stroke-linecap="round"><path d="M2 9l4 4 9-10M10 12l1.5 1.5 9-10"/></svg></div></div></div>
+      <div class="w" id="w2"><div class="msg us"><span class="dots"><i></i><i></i><i></i></span></div></div>
+      <div class="w" id="w3"><div class="msg us">أهلاً بك، الرحلة متوفرة على الخطوط الجوية العراقية
+        <div class="card"><div class="rt"><span>بغداد</span><span class="ln"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span>إسطنبول</span></div>
+        <div class="cd">20 كانون الأول · الإقلاع 07:00 صباحاً</div></div>
+        <div style="margin-top:10px">نرسل لك الخيارات والسعر</div><div class="meta">10:43</div></div></div>
+      <div class="w" id="w4"><div class="msg me">تمام، احجزها<div class="meta">10:44 <svg viewBox="0 0 26 16" fill="none" stroke="#C9A44C" stroke-width="2.4" stroke-linecap="round"><path d="M2 9l4 4 9-10M10 12l1.5 1.5 9-10"/></svg></div></div></div>
+      <div class="w" id="w5"><div class="msg us" id="m5"><div class="att"><div class="tk"></div><div><div class="at1">تذكرتك جاهزة</div><div class="at2">بغداد – إسطنبول · PDF</div></div></div><div class="meta">10:46</div></div></div>
+    </div>
+    <div class="inp"><div class="field" id="field"></div><div class="send" id="send"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></div></div>
+  </div></div>
+
+  <div id="step">
+    <div class="sl" id="s1"><span class="num">1</span><span class="st">ترسل وجهتك وموعدك</span></div>
+    <div class="sl" id="s2"><span class="num">2</span><span class="st">نرسل لك الخيارات والسعر</span></div>
+    <div class="sl" id="s3"><span class="num">3</span><span class="st">تصلك تذكرتك على موبايلك</span></div>
+  </div>
+
+  <div id="bp">
+    <div class="m">
+      <div class="bh"><div class="lk"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt="">سماء ديالى</div><div class="bt">BOARDING PASS</div></div>
+      <div class="rr"><div class="c"><b>BGW</b><span>بغداد</span></div><div class="pth"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><div class="c"><b>IST</b><span>إسطنبول</span></div></div>
+      <div class="fl"><div><div class="k">التاريخ</div><div class="v">20 كانون الأول</div></div><div><div class="k">الإقلاع</div><div class="v">07:00</div></div><div><div class="k">الطيران</div><div class="v">العراقية</div></div></div>
+      <div id="stamp">تم الإصدار</div>
+    </div>
+    <div class="s"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><b>BGW→IST</b><span>رحلة سعيدة</span></div>
+    <div id="shine"></div>
+  </div>
+
+  <div id="endL">
+    <svg id="path" viewBox="0 0 1080 1920"><path id="pp" d="M-60 420 C 260 260, 700 520, 1140 300" fill="none" stroke="#C9A44C" stroke-width="5" stroke-dasharray="14 16" stroke-linecap="round"/>
+      <g id="pg"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#fff" transform="translate(-30 -30) scale(2.5)"/></g></svg>
+    <div class="ec" id="ec">
+      <div class="lock" id="lock"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+      <div class="tag" id="tag">الوكيــل العــام للخطــوط الجويــة العراقيــة</div>
+      <div class="e1">احجز تذكرتك من أي محافظة</div>
+      <div class="e2">ثلاث رسائل وتذكرتك بيدك</div>
+      <div id="nums"></div>
+    </div>
+  </div>
+  <div class="stripes"><i></i><i></i></div>
+  <div id="flash"></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+document.getElementById('nums').innerHTML=['0774 1777 500','077 0006 9900','077 0756 4440'].map((n,i)=>'<div class="num3" id="n'+i+'"><span class="ics">'+WA+PH+'</span><b>'+n+'</b></div>').join('');
+const B=0.50485, T1=4*B, T2=12*B, T3=20*B, T4=28*B; window.TOTAL=37*B;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const H={};
+const MSG1='مرحبا، أريد تذكرة بغداد – إسطنبول يوم 20 كانون الأول', MSG4='تمام، احجزها';
+function bubble(id,t0,t){const w=$(id);const p=(t-t0)/.28;w.style.height=(H[id]*E(p))+'px';const m=w.firstElementChild;m.style.transform='scale('+(.6+.4*back((t-t0)/.35))+')';m.style.opacity=cl((t-t0)/.15);}
+function collapse(id,t0,t){const w=$(id);w.style.height=(H[id]*(1-E((t-t0)/.2)))+'px';}
+function typing(txt,t0,t1,t){const n=Math.round(txt.length*cl((t-t0)/(t1-t0)));return n?txt.slice(0,n)+'<span class="caret"></span>':'<span class="ph">اكتب رسالة</span>';}
+window.seek=function(t){
+  $('lines').style.transform='translateX('+(-t*18)+'px)';
+  $('glow').style.transform='scale('+(1+.05*Math.sin(t*2))+')';
+  // hook (visible from frame 0)
+  const ho=t<T1-.25?1:cl((T1-t)/.25);
+  $('hook').style.opacity=ho; $('hook').style.transform='translateY('+(-(1-ho)*120)+'px)';
+  $('ha').style.transform='scale('+(1+.04*Math.max(0,Math.sin(t*Math.PI/B))*(t<T1?1:0))+')';
+  $('hb').style.transform='scale('+(t<B?1:1+.06*(1-E((t-B)/.3)))+')';
+  $('hpl').style.transform='translateX('+(-40*Math.sin(t*1.5))+'px) rotate(-45deg)';
+  // phone in/out
+  const pin=E((t-T1)/.5), pout=E((t-T3-1.7)/.5);
+  const ph=$('phone'); ph.style.opacity=t<T1?0:(1-.75*pout)*cl((t-T1)/.15)*(t<T4?1:cl(1-(t-T4)/.3));
+  ph.style.transform='translateY('+((1-pin)*900)+'px) scale('+(1-.12*pout)+')';
+  // messages
+  ['w1','w2','w3','w4','w5'].forEach(id=>{$(id).style.height='0px';});
+  const f=$('field');
+  let ft='<span class="ph">اكتب رسالة</span>';
+  const s1=T1+.45, s1e=T1+2.5, send1=T1+2.75;
+  if(t>=s1&&t<send1) ft=typing(MSG1,s1,s1e,t);
+  const s4=T3+.05, s4e=T3+.55, send4=T3+.75;
+  if(t>=s4&&t<send4) ft=typing(MSG4,s4,s4e,t);
+  f.innerHTML=ft;
+  const sp=(a)=>{const d=t-a;return d>=0&&d<.3?1-.15*Math.sin(d/.3*Math.PI):1;}; $('send').style.transform='scale('+sp(send1)*sp(send4)+')';
+  if(t>=send1) bubble('w1',send1,t);
+  if(t>=T2+.05 && t<T2+1.0) bubble('w2',T2+.05,t);
+  if(t>=T2+1.0 && t<T2+1.2) collapse('w2',T2+1.0,t);
+  document.querySelectorAll('#w2 .dots i').forEach((d,i)=>d.style.transform='translateY('+(-8*Math.max(0,Math.sin((t*7)-i*.9)))+'px)');
+  if(t>=T2+1.0) bubble('w3',T2+1.0,t);
+  if(t>=send4) bubble('w4',send4,t);
+  if(t>=T3+1.05) bubble('w5',T3+1.05,t);
+  // step labels
+  [['s1',T1+.2,T2],['s2',T2+.2,T3],['s3',T3+.2,T4]].forEach(([id,a,b])=>{const el=$(id);const p=E((t-a)/.35),q=cl((b-t)/.2);const v=(t<a||t>b)?0:Math.min(p,q);el.style.opacity=v;el.style.transform='translateX('+((1-p)*-60)+'px)';el.querySelector('.num').style.transform='scale('+(.5+.5*back((t-a)/.4))+')';});
+  $('step').style.transform='translateY('+(t>T3+1.7?E((t-T3-1.7)/.5)*160:0)+'px)';
+  // boarding pass grows out of the attachment
+  const b0=T3+1.75, bp=$('bp');
+  if(t<b0||t>T4+.5){bp.style.opacity=0;}else{
+    const g=E((t-b0)/.55);
+    const sx=.16+.84*g, x=(1-g)*-120, y=(1-g)*420;
+    const out=E((t-T4)/.45);
+    bp.style.opacity=Math.min(cl((t-b0)/.1),1-out);
+    bp.style.transform='translate('+x+'px,'+(y-out*700)+'px) scale('+(sx*(1-.3*out))+') rotate('+((1-g)*-8)+'deg)';
+    const st=T3+5*B+.0, sd=(t-st)/.28;
+    $('stamp').style.opacity=t<st?0:1; $('stamp').style.transform='rotate(-12deg) scale('+(t<st?2.4:2.4-1.4*back(sd))+')';
+    $('shine').style.backgroundPosition=(150-200*cl((t-b0-.6)/.9))+'% 0';
+  }
+  // end card
+  const e=E((t-T4)/.5);
+  $('endL').style.opacity=e; $('top').style.opacity=1-e;
+  const pp=$('pp'), L=pp.getTotalLength(), pr=E((t-T4-.1)/1.1);
+  pp.style.strokeDashoffset=0; pp.setAttribute('stroke-dasharray','14 16');
+  pp.style.clipPath='inset(0 '+(100-pr*100)+'% 0 0)';
+  const pt=pp.getPointAtLength(L*pr), pt2=pp.getPointAtLength(Math.min(L,L*pr+2));
+  const ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI+90;
+  $('pg').setAttribute('transform','translate('+pt.x+' '+pt.y+') rotate('+ang+')'); $('pg').style.opacity=pr<1?1:cl(1-(t-T4-1.2)/.3);
+  $('ec').style.transform='translateY('+((1-E((t-T4-.25)/.5))*50)+'px)';
+  [...document.querySelectorAll('.num3')].forEach((el,i)=>{const t0=T4+1.0+i*.25;const p=E((t-t0)/.35);const pu=t>T4+2.5?1+.025*Math.max(0,Math.sin((t-T4-2.5)*Math.PI/B)):1;el.style.opacity=p;el.style.transform='translateY('+((1-p)*40)+'px) scale('+pu+')';});
+  // flashes on section changes
+  let fl=0; for(const k of [T1,T2,T3,T4]){const d=t-k; if(d>=0&&d<.18) fl=Math.max(fl,.35*(1-d/.18));} $('flash').style.opacity=fl;
+};
+document.fonts.ready.then(()=>{
+  ['w1','w2','w3','w4','w5'].forEach(id=>{const w=$(id);w.style.height='auto';H[id]=w.getBoundingClientRect().height;w.style.height='0px';});
+  const t=$('tag'),l=$('lock');$('endL').style.opacity=1;let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<.5)break;ws+=d/5*.9;t.style.wordSpacing=ws+'px';}
+  window.seek(0);document.body.dataset.ready='1';});
+</script></body></html>
