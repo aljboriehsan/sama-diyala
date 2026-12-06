@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة الإصدار 6.5</title>
+<style>
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--lgold:#E8CF86}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;background:#06301B}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 85% 55% at 50% 42%,#14643C 0%,#0B4227 45%,#052615 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.07) 0 3px,transparent 3px 90px)}
+.stripes{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:#3E9A57}
+.head{position:absolute;top:170px;left:0;right:0;display:flex;justify-content:center}
+.brand{display:inline-flex;flex-direction:column;align-items:stretch}
+.lock{display:flex;align-items:center;justify-content:center;gap:18px}
+.lock img{height:84px} .lock b{font-weight:800;font-size:62px;transform:translateY(5px);white-space:nowrap}
+.tag{margin:12px auto 0;width:max-content;font-weight:500;font-size:24px;white-space:nowrap;opacity:.92}
+/* board */
+#board{position:absolute;left:50px;right:50px;top:470px;border-radius:34px;padding:26px 30px 34px;background:linear-gradient(180deg,#14211b,#0a120e);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 3px rgba(201,164,76,.35);transform-origin:50% 0}
+.bh{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 22px;border-bottom:2px solid rgba(201,164,76,.3);margin-bottom:22px}
+.bh .t{display:flex;align-items:center;gap:14px;font-weight:800;font-size:40px;color:var(--lgold)}
+.bh .t svg{width:44px;height:44px;fill:var(--lgold);transform:rotate(-45deg)}
+.bh .e{font-weight:700;font-size:26px;letter-spacing:4px;color:#8FA99A;direction:ltr}
+.row{display:flex;align-items:center;gap:22px;margin-top:18px}
+.row .k{width:190px;flex:none;font-weight:700;font-size:36px;color:var(--lgold)}
+.cells{flex:1;display:flex;gap:10px;direction:ltr;justify-content:flex-end}
+.cell{position:relative;height:124px;border-radius:12px;background:linear-gradient(180deg,#24342c 0%,#1a2620 49.6%,#0f1813 50.4%,#16211b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.4);perspective:600px;overflow:hidden}
+.cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#050806;z-index:9}
+.cell.w{flex:1}
+.cell.c{width:118px;flex:none}
+.L{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:60px;color:#F3EEDD;white-space:nowrap;backface-visibility:hidden;direction:rtl}
+.cell.c .L{font-size:92px;color:var(--lgold);direction:ltr}
+.L.top{clip-path:inset(0 0 50% 0)} .L.bot{clip-path:inset(50% 0 0 0)}
+.L.ft{clip-path:inset(0 0 50% 0);transform-origin:50% 50%;background:linear-gradient(180deg,#24342c,#1a2620 50%,transparent 50%)}
+.L.fb{clip-path:inset(50% 0 0 0);transform-origin:50% 50%;background:linear-gradient(180deg,transparent 50%,#0f1813 50%,#16211b)}
+.r3 .cells{justify-content:center}
+.light{width:28px;height:28px;border-radius:50%;background:#2a3a31;flex:none;margin-left:6px}
+#hi{position:absolute;left:-8px;right:-8px;border-radius:20px;border:4px solid var(--gold);box-shadow:0 0 40px rgba(201,164,76,.55);opacity:0;pointer-events:none}
+.sub{position:absolute;left:0;right:0;top:1225px;display:flex;justify-content:center;opacity:0}
+.pill{display:inline-flex;align-items:center;gap:20px;padding:22px 56px 26px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);font-weight:800;font-size:66px;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.6)}
+.pill svg{width:58px;height:58px}
+#C{position:absolute;left:0;right:0;top:1195px;display:flex;flex-direction:column;align-items:center}
+.ct{font-weight:700;font-size:46px;color:var(--lgold)}
+.num2{margin-top:22px;width:760px;display:flex;align-items:center;justify-content:center;gap:26px;direction:ltr;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.1);border:2.5px solid rgba(232,207,134,.8)}
+.num2 b{font-weight:800;font-size:64px;letter-spacing:1px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--lgold)} .iw{width:54px;height:54px} .ip{width:44px;height:44px}
+.mail{margin-top:26px;display:flex;align-items:center;gap:14px;direction:ltr;font-weight:700;font-size:38px;opacity:.92}
+.mail svg{width:40px;height:40px;fill:var(--lgold)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="S">
+  <div class="lines" id="lines"></div>
+  <div class="head"><div class="brand"><div class="lock" id="lock"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+    <div class="tag" id="tag">الوكيــل العــام للخطــوط الجويــة العراقيــة</div></div></div>
+  <div id="board">
+    <div class="bh"><div class="t"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>تذاكر الخطوط الجوية العراقية</div><div class="e">ISSUING NOW</div></div>
+    <div class="row r1"><div class="k">الوجهة</div><div class="cells"><div class="cell w" id="c1"></div></div></div>
+    <div class="row r2"><div class="k">الإصدار</div><div class="cells"><div class="cell w" id="c2"></div></div></div>
+    <div class="row r3" id="r3"><div class="k">العمولة</div><div class="cells"><div class="cell c" id="d0"></div><div class="cell c" id="d1" style="width:70px"></div><div class="cell c" id="d2"></div><div class="cell c" id="d3"></div></div></div>
+    <div class="row r4"><div class="k">الحالة</div><div class="cells"><div class="cell w" id="c4"></div><span class="light" id="light"></span></div></div>
+    <div id="hi"></div>
+  </div>
+  <div class="sub" id="sub"><span class="pill"><svg viewBox="0 0 24 24" fill="#0E4D2C"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.2-4.2-4.2 1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4z"/></svg>يمكنكم الإصدار الآن</span></div>
+  <div id="C">
+    <div class="ct" id="ct">أرقام الإصدار</div>
+    <div class="num2" id="n0"><span class="ics"></span><b>077 0006 9900</b></div>
+    <div class="num2" id="n1"><span class="ics"></span><b>077 0756 4440</b></div>
+    <div class="mail" id="mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4zM5.2 7l6.8 4.6L18.8 7z"/></svg>samaa_dyala1@yahoo.com</div>
+  </div>
+  <div class="stripes"><i></i><i></i></div>
+  <div id="flash"></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+document.querySelectorAll('.ics').forEach(e=>e.innerHTML=WA+PH);
+const B=0.50485, D=4*B; window.TOTAL=28*B;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+// split-flap cell: 4 layers (static top = new, static bottom = old, flap top = old falling, flap bottom = new landing)
+function mk(el){el.innerHTML='<div class="L top"></div><div class="L bot"></div><div class="L ft"></div><div class="L fb"></div>';return [...el.children];}
+const FLAPS={};
+function flap(id,seq,t0,step,t){
+  const L=FLAPS[id]||(FLAPS[id]=mk($(id)));
+  const n=seq.length; let x=(t-t0)/step;
+  if(x<0){L[0].textContent=seq[0];L[1].textContent=seq[0];L[2].style.opacity=0;L[3].style.opacity=0;return;}
+  let k=Math.floor(x), f=x-k;
+  if(k>=n-1){k=n-1;f=1;}
+  const prev=seq[Math.max(0,k)], next=seq[Math.min(n-1,k+1)];
+  if(k>=n-1){L[0].textContent=prev;L[1].textContent=prev;L[2].style.opacity=0;L[3].style.opacity=0;return;}
+  L[0].textContent=next; L[1].textContent=prev; L[2].textContent=prev; L[3].textContent=next;
+  if(f<.5){L[2].style.opacity=1;L[2].style.transform='rotateX('+(-180*f)+'deg)';L[3].style.opacity=0;}
+  else{L[2].style.opacity=0;L[3].style.opacity=1;L[3].style.transform='rotateX('+(180*(1-f))+'deg)';L[1].textContent=next;L[1].style.opacity=1;L[1].textContent=prev;
+       L[1].textContent=prev;}
+  if(f>=.5){L[1].textContent=prev;}
+}
+const R1=['','إسطنبول','بيروت','عمّان','القاهرة','مسقط','موسكو','دلهي','أنقرة','كل وجهات العراقية'];
+const R2=['','لاحقاً','غداً','بعد ساعة','فوري'];
+const R4=['','انتظار','تأكيد','متاح الآن'];
+const DG=['0','1','2','3','4','5','6','7','8','9'];
+function digits(fin,cyc){const s=[' '];for(let i=0;i<cyc;i++)s.push(DG[(i*3+7)%10]);s.push(fin);return s;}
+const SD0=digits('6',14), SD2=digits('5',14), SDd=[' ',' ','.'], SDp=[' ','%'];
+window.seek=function(t){
+  $('lines').style.transform='translateX('+(-t*18)+'px)';
+  const st=.075;
+  flap('c1',R1,.15,st*1.4,t);
+  flap('c2',R2,.6,st*1.6,t);
+  // commission digits land exactly on the drop
+  const s3=st, a3=D-(SD0.length-1)*s3;
+  flap('d0',SD0,a3,s3,t); flap('d2',SD2,a3+.04,s3*(SD0.length-1)/(SD2.length-1)-.003,t);
+  flap('d1',SDd,a3+.3,s3*2,t); flap('d3',SDp,D-3*s3,s3,t);
+  flap('c4',R4,D+2*B-3*st*1.5,st*1.5,t);
+  // highlight on commission row
+  const r3=$('r3'), hi=$('hi');
+  hi.style.top=(r3.offsetTop-12)+'px'; hi.style.height=(r3.offsetHeight+24)+'px';
+  const hp=t<D?0:E((t-D)/.3); const pulse=t>D+.3?.75+.25*Math.max(0,Math.cos(((t-D)%B)/B*Math.PI*2)):1;
+  hi.style.opacity=hp*pulse; hi.style.transform='scale('+(1+.04*(1-hp))+')';
+  // status light blinks green after landing
+  const on=t>D+2*B; $('light').style.background=on?(Math.floor((t-D)/B*2)%2?'#3FE07A':'#1d8a45'):'#2a3a31';
+  $('light').style.boxShadow=on?'0 0 18px #3FE07A':'none';
+  // line under the board
+  const sp=E((t-D-.6)/.4); $('sub').style.opacity=t<D+.6?0:sp; $('sub').style.transform='translateY('+((1-sp)*30-200*E((t-12*B)/.55))+'px) scale('+((.7+.3*back((t-D-.6)/.45))*(1-.15*E((t-12*B)/.55)))+')';
+  // board moves up, contacts in
+  const up=E((t-12*B)/.55);
+  $('board').style.transform='translateY('+(-90*up)+'px) scale('+(1-.12*up)+')';
+  const inn=(el,t0,dy)=>{const p=E((t-t0)/.35);el.style.opacity=t<t0?0:p;el.style.transform='translateY('+((1-p)*dy)+'px)';};
+  inn($('ct'),12*B+.3,30); inn($('n0'),13*B,40); inn($('n1'),13*B+.2,40); inn($('mail'),14*B,30);
+  const d=t-D; $('flash').style.opacity=d>=0&&d<.16?.12*(1-d/.16):0;
+};
+document.fonts.ready.then(()=>{const t=$('tag'),l=$('lock');let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<.5)break;ws+=d/5*.9;t.style.wordSpacing=ws+'px';}
+ window.seek(0);document.body.dataset.ready='1';});
+</script></body></html>
