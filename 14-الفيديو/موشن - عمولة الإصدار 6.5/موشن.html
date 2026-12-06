@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>عمولة الإصدار 6.5</title>
+<style>
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--lgold:#E8CF86}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;background:#06301B}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 85% 55% at 50% 40%,#14643C 0%,#0B4227 45%,#052615 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.07) 0 3px,transparent 3px 90px)}
+.glow{position:absolute;width:1000px;height:1000px;left:40px;top:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,76,.28),rgba(201,164,76,0) 62%)}
+.ring{position:absolute;left:540px;top:790px;width:500px;height:500px;margin:-250px 0 0 -250px;border-radius:50%;border:6px solid var(--gold);opacity:0}
+.stripes{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:#3E9A57}
+.head{position:absolute;top:170px;left:0;right:0;display:flex;justify-content:center}
+.brand{display:inline-flex;flex-direction:column;align-items:stretch}
+.lock{display:flex;align-items:center;justify-content:center;gap:18px}
+.lock img{height:84px} .lock b{font-weight:800;font-size:62px;transform:translateY(5px);white-space:nowrap}
+.tag{margin:12px auto 0;width:max-content;font-weight:500;font-size:24px;white-space:nowrap;opacity:.92}
+#G{position:absolute;left:0;right:0;top:560px;transform-origin:50% 0}
+.lbl{text-align:center;font-weight:700;font-size:54px;color:var(--lgold)}
+.big{margin-top:6px;text-align:center;direction:ltr;font-weight:800;font-size:320px;line-height:1;letter-spacing:-4px;
+  background:linear-gradient(180deg,#FFF1C2 0%,#E8CF86 35%,#C9A44C 70%,#9C7A2A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.big small{font-size:190px}
+.l2{margin-top:18px;text-align:center;font-weight:800;font-size:58px;white-space:nowrap}
+.pillw{display:flex;justify-content:center;margin-top:44px}
+.pill{display:flex;align-items:center;gap:20px;padding:22px 56px 26px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);font-weight:800;font-size:66px;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 2px 0 rgba(255,255,255,.6);position:relative;overflow:hidden}
+.pill svg{width:58px;height:58px}
+.pill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);background-size:300% 100%;background-position:var(--sh,150%) 0}
+#hk{position:absolute;left:0;right:0;top:1090px;text-align:center;font-weight:800;font-size:64px;color:#fff;white-space:nowrap}
+#C{position:absolute;left:0;right:0;top:1120px;display:flex;flex-direction:column;align-items:center}
+.ct{font-weight:700;font-size:46px;color:var(--lgold)}
+.num2{margin-top:22px;width:760px;display:flex;align-items:center;justify-content:center;gap:26px;direction:ltr;padding:18px 30px;border-radius:999px;background:rgba(255,255,255,.1);border:2.5px solid rgba(232,207,134,.8);backdrop-filter:blur(6px)}
+.num2 b{font-weight:800;font-size:64px;letter-spacing:1px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--lgold)} .iw{width:54px;height:54px} .ip{width:44px;height:44px}
+.mail{margin-top:26px;display:flex;align-items:center;gap:14px;direction:ltr;font-weight:700;font-size:38px;opacity:.92}
+.mail svg{width:40px;height:40px;fill:var(--lgold)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="S">
+  <div class="lines" id="lines"></div><div class="glow" id="glow"></div>
+  <div class="ring" id="r0"></div><div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+  <div class="head"><div class="brand"><div class="lock" id="lock"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+    <div class="tag" id="tag">الوكيــل العــام للخطــوط الجويــة العراقيــة</div></div></div>
+  <div id="G">
+    <div class="lbl" id="lbl">عمولة الإصدار</div>
+    <div class="big" id="big">0.0<small>%</small></div>
+    <div class="l2" id="l2">على تذاكر الخطوط الجوية العراقية</div>
+    <div class="pillw"><div class="pill" id="pill"><svg viewBox="0 0 24 24" fill="#0E4D2C"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.2-4.2-4.2 1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4z"/></svg>يمكنكم الإصدار الآن</div></div>
+  </div>
+  <div id="hk">كم تربح من كل تذكرة تصدرها؟</div>
+  <div id="C">
+    <div class="ct" id="ct">أرقام الإصدار</div>
+    <div class="num2" id="n0"><span class="ics">WA PH</span><b>077 0006 9900</b></div>
+    <div class="num2" id="n1"><span class="ics">WA PH</span><b>077 0756 4440</b></div>
+    <div class="mail" id="mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.3V17h16V7.3l-8 5.4zM5.2 7l6.8 4.6L18.8 7z"/></svg>samaa_dyala1@yahoo.com</div>
+  </div>
+  <div class="stripes"><i></i><i></i></div>
+  <div id="flash"></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+document.querySelectorAll('.ics').forEach(e=>e.innerHTML=WA+PH);
+const B=0.50485, D=4*B; window.TOTAL=26*B;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+function inn(el,t0,t,dy=40,dur=.35){const p=E((t-t0)/dur);el.style.opacity=t<t0?0:p;el.style.transform='translateY('+((1-p)*dy)+'px)';return p;}
+window.seek=function(t){
+  $('lines').style.transform='translateX('+(-t*18)+'px)';
+  $('glow').style.transform='scale('+(1+.06*Math.sin(t*2.2)+(t>=D?.12*(1-E((t-D)/.5)):0))+')';
+  // counter: 0.0 -> 6.5 landing exactly on the drop
+  const p=t<D?Math.pow(cl((t-.15)/(D-.15)),.55):1;
+  const v=(6.5*p);
+  $('big').innerHTML=v.toFixed(1)+'<small>%</small>';
+  const big=$('big');
+  let sc=1;
+  if(t>=D){sc=1+.22*(1-back((t-D)/.45))*-1; sc=1+.18*Math.max(0,1-(t-D)/.12)-.0; const q=(t-D)/.4; sc= q<1? 1.25-.25*back(q):1;}
+  // small pulse on each beat after the drop
+  if(t>D+.4){const ph=((t-D)%B)/B; sc*=1+.025*Math.max(0,1-ph*4);}
+  big.style.transform='scale('+sc+')';
+  big.style.filter='drop-shadow(0 10px 30px rgba(0,0,0,.35)) blur('+(t<D?1.2*Math.sin(Math.PI*cl(t/D)):0)+'px)';
+  // rings burst on the drop
+  ['r0','r1','r2'].forEach((id,i)=>{const r=$(id),a=D+i*.12,q=(t-a)/.9;r.style.opacity=t<a||q>1?0:(1-q)*.8;r.style.transform='scale('+(.6+1.6*E(q))+')';});
+  {const h=$('hk');const o=t<D-.2?1:cl((D-t)/.2);h.style.opacity=o;h.style.transform='translateY('+(-(1-o)*40)+'px) scale('+(1+.03*Math.max(0,Math.sin(t*Math.PI/B)))+')';}
+  // texts after the drop
+  inn($('l2'),D+.15,t);
+  const pp=inn($('pill'),D+2*B,t,30);
+  $('pill').style.transform+=' scale('+(t<D+2*B?.6:(.6+.4*back((t-D-2*B)/.4)))+')';
+  $('pill').style.setProperty('--sh',(150-200*cl((t-D-4*B)/.8))+'%');
+  // group moves up to make room for contacts
+  const up=E((t-12*B)/.55);
+  $('G').style.transform='translateY('+(-150*up)+'px) scale('+(1-.16*up)+')';
+  inn($('ct'),12*B+.3,t,30); inn($('n0'),13*B,t,40); inn($('n1'),13*B+.2,t,40); inn($('mail'),14*B,t,30);
+  // flash on the drop
+  const d=t-D; $('flash').style.opacity=d>=0&&d<.18?.22*(1-d/.18):0;
+};
+document.fonts.ready.then(()=>{const t=$('tag'),l=$('lock');let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<.5)break;ws+=d/5*.9;t.style.wordSpacing=ws+'px';}
+ window.seek(0);document.body.dataset.ready='1';});
+</script></body></html>
