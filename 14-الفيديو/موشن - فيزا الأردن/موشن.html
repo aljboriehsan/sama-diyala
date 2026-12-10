@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فيزا الأردن</title>
+<style>
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--dgold:#A8862F;--lgold:#E8CF86;--light:#E9F2EA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;background:#06301B}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 50% 42%,#13603A 0%,#0B4227 45%,#052615 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.07) 0 3px,transparent 3px 90px)}
+.glow{position:absolute;width:900px;height:900px;left:90px;top:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,76,.22),rgba(201,164,76,0) 65%)}
+.stripes{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:#3E9A57}
+.top{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+.top img{height:64px} .top b{font-weight:800;font-size:48px;transform:translateY(3px)}
+/* Petra line art */
+#petra{position:absolute;left:190px;top:330px;width:700px;height:933px}
+#petra *{fill:none;stroke:#C9A44C;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+/* hook */
+#hook{position:absolute;left:0;right:0;top:760px;text-align:center}
+#hook .a{font-weight:800;font-size:124px;line-height:1.15;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+#hook .b{font-weight:800;font-size:84px;line-height:1.2;color:var(--lgold);margin-top:14px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+/* scene 2: passport */
+#s2t{position:absolute;left:0;right:0;top:300px;text-align:center}
+#s2t .a{font-weight:800;font-size:124px;line-height:1.1}
+#s2t .b{font-weight:700;font-size:56px;color:var(--lgold);margin-top:14px}
+#pp{position:absolute;left:300px;top:640px;width:480px;height:660px;perspective:2200px}
+.page{position:absolute;inset:0;border-radius:10px 26px 26px 10px;background:linear-gradient(135deg,#FBF6E6,#EFE6CB);box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden}
+.page::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,rgba(14,77,44,.07) 0 2px,transparent 2px 14px)}
+.page .pg1{position:absolute;top:44px;left:0;right:0;text-align:center;color:#6E8B77;font-weight:700;font-size:26px;letter-spacing:6px;direction:ltr}
+.page .ln{position:absolute;left:46px;right:46px;height:2px;background:rgba(14,77,44,.12)}
+#visa{position:absolute;left:58px;top:170px;width:364px;height:300px;border:7px solid #1F6B45;border-radius:26px;color:#1F6B45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:rotate(-8deg);opacity:0;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6),inset 0 0 0 7px #1F6B45}
+#visa .v1{font-weight:800;font-size:40px;letter-spacing:10px;direction:ltr}
+#visa .v2{font-weight:800;font-size:74px;line-height:1}
+#visa .v3{font-weight:700;font-size:30px;letter-spacing:6px;direction:ltr}
+#cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d}
+#cover .f,#cover .k{position:absolute;inset:0;border-radius:10px 26px 26px 10px;backface-visibility:hidden}
+#cover .f{background:linear-gradient(150deg,#14603A,#0B3F25);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 3px rgba(201,164,76,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:var(--lgold)}
+#cover .f .t1{font-weight:800;font-size:66px}
+#cover .f .t2{font-weight:700;font-size:34px;letter-spacing:10px;direction:ltr}
+#cover .f svg{width:170px;height:170px}
+#cover .f svg *{fill:none;stroke:#E8CF86;stroke-width:3}
+#cover .k{transform:rotateY(180deg);background:linear-gradient(150deg,#0F5232,#0A3B22);box-shadow:inset 0 0 0 3px rgba(201,164,76,.35),0 30px 70px rgba(0,0,0,.4)}
+#need{position:absolute;left:0;right:0;top:1395px;display:flex;justify-content:center}
+#need span{display:inline-flex;align-items:center;gap:18px;padding:18px 42px 22px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);font-weight:800;font-size:52px;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.6)}
+#need svg{width:54px;height:54px}
+/* scene 3/4: cards */
+#kick{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:800;font-size:76px}
+#kick span{color:var(--lgold)}
+.card{position:absolute;left:110px;top:470px;width:860px;height:960px;border-radius:44px;padding:48px 56px;display:flex;flex-direction:column;align-items:center;color:var(--green);box-shadow:0 40px 90px rgba(0,0,0,.45);opacity:0}
+#c1{background:linear-gradient(180deg,#FFFFFF,#EEF5EF)}
+#c2{background:linear-gradient(170deg,#F6E3A6,#D9B85E 55%,#BF9A45)}
+.card .hd{font-weight:800;font-size:62px;line-height:1.1}
+.card .ic{margin-top:40px;width:270px;height:270px;position:relative}
+.card .tm{margin-top:40px;font-weight:800;font-size:72px;line-height:1.1;white-space:nowrap}
+.card .dv{margin:38px 0 26px;width:560px;height:4px;background-image:linear-gradient(90deg,var(--gold) 55%,transparent 55%);background-size:16px 4px}
+#c2 .dv{background-image:linear-gradient(90deg,rgba(14,77,44,.5) 55%,transparent 55%)}
+.card .pr{display:flex;align-items:baseline;gap:18px;direction:rtl}
+.card .pr b{font-weight:800;font-size:150px;line-height:1;direction:ltr;letter-spacing:2px}
+.card .pr i{font-style:normal;font-weight:700;font-size:60px}
+#c1 .pr b{color:var(--dgold)}
+.card .pp{margin-top:14px;font-weight:700;font-size:40px;opacity:.8}
+#badge{position:absolute;top:-34px;left:40px;padding:12px 34px 16px;border-radius:999px;background:var(--green);color:var(--lgold);font-weight:800;font-size:44px;transform:rotate(-6deg);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.shine{position:absolute;inset:0;border-radius:44px;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);background-size:250% 100%;mix-blend-mode:overlay;pointer-events:none}
+/* calendar */
+.cal{position:absolute;inset:0;border-radius:36px;background:#fff;box-shadow:0 10px 30px rgba(14,77,44,.22),inset 0 0 0 4px rgba(14,77,44,.12);overflow:hidden}
+.cal .bar{height:78px;background:var(--green)}
+.cal .ring{position:absolute;top:-16px;width:22px;height:56px;border-radius:11px;background:var(--gold);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.cal .dn{position:absolute;left:0;right:0;top:78px;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:132px;color:var(--green);direction:ltr;transform-origin:50% 0}
+/* stopwatch */
+#sw{position:absolute;inset:0}
+/* end */
+#endL{position:absolute;inset:0;opacity:0}
+.ec{position:absolute;left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center}
+.lock{display:flex;align-items:center;gap:20px}
+.lock img{height:124px} .lock b{font-weight:800;font-size:94px;transform:translateY(6px)}
+.tag{margin-top:14px;font-weight:500;font-size:33px;opacity:.92;white-space:nowrap}
+.mini{margin-top:100px;display:flex;gap:34px}
+.mc{width:460px;padding:40px 20px 40px;border-radius:34px;text-align:center;color:var(--green);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.mc.a{background:linear-gradient(180deg,#FFFFFF,#EEF5EF)} .mc.b{background:linear-gradient(170deg,#F6E3A6,#D9B85E 55%,#BF9A45)}
+.mc .h{font-weight:800;font-size:46px}
+.mc .p{margin-top:12px;font-weight:800;font-size:76px;line-height:1.1;white-space:nowrap}
+.mc .p i{font-style:normal;font-size:34px;font-weight:700}
+.mc.a .p{color:var(--dgold)}
+.mc .d{margin-top:10px;font-weight:700;font-size:35px;opacity:.85}
+.e1{margin-top:96px;font-weight:800;font-size:74px;text-align:center}
+.e2{font-weight:700;font-size:48px;color:var(--lgold);margin-top:8px}
+.num3{margin-top:26px;width:800px;display:flex;align-items:center;justify-content:center;gap:26px;direction:ltr;padding:18px 30px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.6)}
+.num3:first-of-type{margin-top:60px}
+.num3 b{font-weight:800;font-size:66px;letter-spacing:1px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--green)} .iw{width:54px;height:54px} .ip{width:44px;height:44px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="S">
+  <div class="lines" id="lines"></div><div class="glow" id="glow"></div>
+  <div class="top" id="top"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+
+  <!-- الخزنة في البتراء، رسم خطي مبسّط -->
+  <svg id="petra" viewBox="0 0 600 800">
+    <path class="dr" d="M30 770 H570"/>
+    <path class="dr" d="M40 500 H560 V470 H40 Z"/>
+    <path class="dr" d="M120 470 L300 405 L480 470"/>
+    <path class="dr" d="M58 500 v262 h26 v-262 M140 500 v262 h26 v-262 M222 500 v262 h26 v-262 M352 500 v262 h26 v-262 M434 500 v262 h26 v-262 M516 500 v262 h26 v-262"/>
+    <path class="dr" d="M268 770 V620 a32 32 0 0 1 64 0 V770"/>
+    <path class="dr" d="M40 390 H560 V370 H40 Z"/>
+    <path class="dr" d="M60 370 V200 M150 370 V230 M450 370 V230 M540 370 V200"/>
+    <path class="dr" d="M40 230 L150 195 V230 M560 230 L450 195 V230"/>
+    <path class="dr" d="M248 370 V200 M276 370 V200 M324 370 V200 M352 370 V200"/>
+    <path class="dr" d="M236 200 H364 M244 200 Q300 120 356 200"/>
+    <path class="dr" d="M262 150 L300 88 L338 150"/>
+    <path class="dr" d="M300 88 V70 M286 70 Q300 40 314 70 Z"/>
+  </svg>
+
+  <div id="hook">
+    <div class="a" id="ha">فيزا الأردن…</div>
+    <div class="b" id="hb">مستعجل لو عندك وقت؟</div>
+  </div>
+
+  <div id="s2t"><div class="a">فيزا الأردن</div><div class="b" id="s2b">خياران حسب وقتك</div></div>
+  <div id="pp">
+    <div class="page">
+      <div class="pg1">VISAS · التأشيرات</div>
+      <div class="ln" style="top:520px"></div><div class="ln" style="top:560px"></div><div class="ln" style="top:600px"></div>
+      <div id="visa"><div class="v1">VISA</div><div class="v2">الأردن</div><div class="v3">JORDAN</div></div>
+    </div>
+    <div id="cover">
+      <div class="f"><div class="t1">جواز سفر</div>
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path d="M6 50 H94 M14 28 H86 M14 72 H86"/></svg>
+        <div class="t2">PASSPORT</div></div>
+      <div class="k"></div>
+    </div>
+  </div>
+  <div id="need"><span><svg viewBox="0 0 24 24" fill="#0E4D2C"><path d="M6 2h11a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm-3 11v1.5h6V18z"/></svg>المطلوب: جواز سفرك فقط</span></div>
+
+  <div id="kick">فيزا <span>الأردن</span></div>
+  <div class="card" id="c1">
+    <div class="hd">الفيزا العادية</div>
+    <div class="ic"><div class="cal"><div class="bar"></div><div class="dn" id="dn">1</div></div><i class="ring" style="position:absolute;left:66px;top:-16px;width:22px;height:56px;border-radius:11px;background:#C9A44C"></i><i style="position:absolute;right:66px;top:-16px;width:22px;height:56px;border-radius:11px;background:#C9A44C"></i></div>
+    <div class="tm">10 – 14 يوم عمل</div>
+    <div class="dv"></div>
+    <div class="pr"><b id="p1">0</b><i>د.ع</i></div>
+    <div class="pp">للشخص الواحد</div>
+  </div>
+  <div class="card" id="c2">
+    <div id="badge">الأسرع</div>
+    <div class="hd">الفيزا العاجلة</div>
+    <div class="ic"><svg id="sw" viewBox="0 0 270 270">
+      <rect x="117" y="6" width="36" height="26" rx="8" fill="#0E4D2C"/><rect x="128" y="28" width="14" height="16" fill="#0E4D2C"/>
+      <circle cx="135" cy="152" r="110" fill="#fff" stroke="#0E4D2C" stroke-width="12"/>
+      <g id="ticks"></g>
+      <path id="arc" fill="rgba(201,164,76,.35)"/>
+      <line id="hand" x1="135" y1="152" x2="135" y2="62" stroke="#0E4D2C" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="135" cy="152" r="13" fill="#C9A44C" stroke="#0E4D2C" stroke-width="5"/>
+    </svg></div>
+    <div class="tm">خلال 24 ساعة عمل</div>
+    <div class="dv"></div>
+    <div class="pr"><b id="p2">0</b><i>د.ع</i></div>
+    <div class="pp">للشخص الواحد</div>
+    <div class="shine" id="sh2"></div>
+  </div>
+
+  <div id="endL">
+    <div class="ec" id="ec">
+      <div class="lock" id="lock"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+      <div class="tag" id="tag">الوكيــل العــام للخطــوط الجويــة العراقيــة</div>
+      <div class="mini">
+        <div class="mc a" id="m1"><div class="h">الفيزا العادية</div><div class="p">40,000 <i>د.ع</i></div><div class="d">10 – 14 يوم عمل</div></div>
+        <div class="mc b" id="m2"><div class="h">الفيزا العاجلة</div><div class="p">210,000 <i>د.ع</i></div><div class="d">خلال 24 ساعة عمل</div></div>
+      </div>
+      <div class="e1" id="e1">قدّم على فيزتك الآن</div>
+      <div class="e2" id="e2">المطلوب: جواز سفرك فقط</div>
+      <div id="nums"></div>
+    </div>
+  </div>
+  <div class="stripes"><i></i><i></i></div>
+  <div id="flash"></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+document.getElementById('nums').innerHTML=['0774 1777 500','077 0006 9900','077 0756 4440'].map((n,i)=>'<div class="num3" id="n'+i+'"><span class="ics">'+WA+PH+'</span><b>'+n+'</b></div>').join('');
+// stopwatch ticks
+{let g='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?96:88,r2=102;g+='<line x1="'+(135+r1*Math.sin(a))+'" y1="'+(152-r1*Math.cos(a))+'" x2="'+(135+r2*Math.sin(a))+'" y2="'+(152-r2*Math.cos(a))+'" stroke="#0E4D2C" stroke-width="'+(i%5?2:5)+'" stroke-linecap="round"/>';}document.getElementById('ticks').innerHTML=g;}
+const B=0.50485, T1=4*B, T2=10*B, T3=18*B, T4=26*B; window.TOTAL=34*B;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const win=(t,a,b,fi=.35,fo=.3)=>t<a||t>b?0:Math.min(E((t-a)/fi),cl((b-t)/fo));
+let DR=[];
+function card(id,a,b,t){const el=$(id);if(t<a-.01||t>b+.01){el.style.opacity=0;return;}
+  const p=E((t-a)/.45), q=E((t-(b-.32))/.32);
+  el.style.opacity=Math.min(cl((t-a)/.12),1-q);
+  el.style.transform='translateX('+((1-p)*-760+q*760)+'px) rotate('+((1-p)*-7+q*5)+'deg) scale('+(.92+.08*p)+')';}
+window.seek=function(t){
+  $('lines').style.transform='translateX('+(-t*18)+'px)';
+  $('glow').style.transform='scale('+(1+.05*Math.sin(t*2))+')';
+  // Petra: drawn from frame 0, dims after the hook
+  const dp=cl(.3+t/1.8); DR.forEach(([el,L])=>{el.style.strokeDashoffset=L*(1-E(dp));});
+  $('petra').style.opacity=(t<T1?.42:.42-.3*E((t-T1)/.4))*(t<T4?1:1-E((t-T4)/.4));
+  $('petra').style.transform='translateY('+(-t*6)+'px) scale('+(1+t*.006)+')';
+  // hook (visible from frame 0)
+  const ho=t<T1-.25?1:cl((T1-t)/.25);
+  $('hook').style.opacity=ho; $('hook').style.transform='translateY('+(-(1-ho)*120)+'px)';
+  $('ha').style.transform='scale('+(1+.035*Math.max(0,Math.sin(t*Math.PI/B))*(t<T1?1:0))+')';
+  $('hb').style.transform='scale('+(t<B?1:1+.06*(1-E((t-B)/.3)))+')';
+  // scene 2: passport
+  const s2=win(t,T1,T2,.35,.3);
+  $('s2t').style.opacity=s2; $('s2t').style.transform='translateY('+((1-E((t-T1)/.4))*-60-E((t-T2+.3)/.3)*120)+'px)';
+  $('s2b').style.opacity=cl((t-T1-.3)/.3);
+  const pin=E((t-T1)/.5), pout=E((t-T2+.3)/.3);
+  $('pp').style.opacity=t<T1||t>T2?0:Math.min(cl((t-T1)/.15),1-pout);
+  $('pp').style.transform='translateY('+((1-pin)*700-pout*200)+'px) scale('+(1-.1*pout)+')';
+  const op=E((t-T1-B)/(B*1.1));
+  $('cover').style.transform='perspective(2200px) rotateY('+(-178*op)+'deg)';
+  const vs=T1+3*B, vd=(t-vs)/.28;
+  $('visa').style.opacity=t<vs?0:1; $('visa').style.transform='rotate(-8deg) scale('+(t<vs?2.3:2.3-1.3*back(vd))+')';
+  const nd=T1+4*B; const np=win(t,nd,T2,.35,.3);
+  $('need').style.opacity=np; $('need').style.transform='translateY('+((1-E((t-nd)/.35))*50)+'px) scale('+(.9+.1*back((t-nd)/.4))+')';
+  // scenes 3-4: cards
+  const kk=win(t,T2,T4,.35,.3); $('kick').style.opacity=kk; $('kick').style.transform='translateY('+((1-E((t-T2)/.4))*-40)+'px)';
+  card('c1',T2,T3,t); card('c2',T3,T4,t);
+  // calendar flips 1..14
+  const cp=E((t-T2-.35)/1.5), day=1+Math.floor(13*cp+1e-6), fr=(13*cp)%1;
+  $('dn').textContent=day; $('dn').style.transform='scaleY('+(cp<1?.55+.45*Math.min(1,fr*3):1)+')';
+  $('p1').textContent=fmt(40000*E((t-T2-.55)/1.6));
+  // stopwatch
+  const sp=E((t-T3-.3)/1.8), ang=360*3*sp;
+  const a=ang*Math.PI/180; $('hand').setAttribute('x2',135+90*Math.sin(a)); $('hand').setAttribute('y2',152-90*Math.cos(a));
+  const aa=Math.min(ang,359.9)*Math.PI/180; $('arc').setAttribute('d','M135 152 L135 62 A90 90 0 '+(Math.min(ang,359.9)>180?1:0)+' 1 '+(135+90*Math.sin(aa))+' '+(152-90*Math.cos(aa))+' Z');
+  $('p2').textContent=fmt(210000*E((t-T3-.55)/1.6));
+  $('badge').style.transform='rotate(-6deg) scale('+(t<T3+.5?0:back((t-T3-.5)/.4))+')';
+  $('sh2').style.backgroundPosition=(150-200*cl((t-T3-2.2)/.8))+'% 0';
+  // end
+  const e=E((t-T4)/.5);
+  $('endL').style.opacity=e; $('top').style.opacity=1-e;
+  $('ec').style.transform='translateY('+((1-E((t-T4-.1)/.5))*50)+'px)';
+  [['m1',T4+.35],['m2',T4+.55],['e1',T4+.9],['e2',T4+1.05]].forEach(([id,t0])=>{const p=E((t-t0)/.4);const el=$(id);el.style.opacity=p;el.style.transform='translateY('+((1-p)*40)+'px)';});
+  [...document.querySelectorAll('.num3')].forEach((el,i)=>{const t0=T4+1.3+i*.22;const p=E((t-t0)/.35);const pu=t>T4+2.6?1+.025*Math.max(0,Math.sin((t-T4-2.6)*Math.PI/B)):1;el.style.opacity=p;el.style.transform='translateY('+((1-p)*40)+'px) scale('+pu+')';});
+  let fl=0; for(const k of [T1,T2,T3,T4]){const d=t-k; if(d>=0&&d<.18) fl=Math.max(fl,.3*(1-d/.18));} $('flash').style.opacity=fl;
+};
+document.fonts.ready.then(()=>{
+  DR=[...document.querySelectorAll('#petra .dr')].map(el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;return [el,L];});
+  const t=$('tag'),l=$('lock');$('endL').style.opacity=1;let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<.5)break;ws+=d/5*.9;t.style.wordSpacing=ws+'px';}
+  window.seek(0);document.body.dataset.ready='1';});
+</script></body></html>
