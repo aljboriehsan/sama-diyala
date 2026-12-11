@@ -1,6 +1,6 @@
-"""موشن "رأس السنة في جورجيا" (ريل 1080x1920، 30 إطاراً، 22.4 ث).
+"""موشن "رأس السنة في جورجيا" (ريل 1080x1920، 30 إطاراً، 25.9 ث).
 1- يقص لقطات متصلة من مقطعي تبليسي وباتومي (14-الفيديو/مقاطع/جورجيا/) على إيقاع bfcmusic-christmas-party-time
-   (الضربة 0.4291 ث، تبدأ من 61.966 لتنتهي مع ختام المقطوعة الطبيعي، والقطع كل 4 أو 8 ضربات).
+   (الضربة 0.4291 ث، تبدأ من 58.533 لتنتهي مع ختام المقطوعة الطبيعي، والقطع كل 4 أو 8 ضربات).
 2- يركّب فوقها طبقة النصوص والرسوم المتحركة (نصوص.html، تُرسم إطاراً بإطار بـ render_anim.js).
 3- يضيف الموسيقى بتلاشٍ في النهاية ويسوّي العلو إلى -14 LUFS.
 الاستخدام: python3 build.py [--skip-text]
@@ -10,10 +10,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, '..', 'مقاطع', 'جورجيا')
 SRC = {'tbs': 'تبليسي - Kareni Kazarovi.mov', 'bus': 'باتومي - Leading Luxury Lifestyle Platform in Batumi.mov'}
 MUSIC = os.path.join(HERE, '..', 'موسيقى', 'bfcmusic-christmas-party-time-249613.mp3')
-B = 0.4291; M0 = 59.391 + 6 * B; TOTAL = 22.425; W, H, FPS = 1080, 1920, 30
+B = 0.4291; M0 = 59.391 - 2 * B; TOTAL = 25.858; W, H, FPS = 1080, 1920, 30
 # (from beat, to beat or None=end, source, start in source) — every piece sits inside one continuous source shot
-SEGS = [(0, 8, 'tbs', 0.2), (8, 16, 'tbs', 8.1), (16, 24, 'tbs', 20.0), (24, 28, 'bus', 13.4),
-        (28, 32, 'bus', 24.15), (32, 40, 'bus', 8.85), (40, None, 'tbs', 24.0)]
+SEGS = [(0, 8, 'tbs', 0.2), (8, 16, 'tbs', 8.1), (16, 28, 'tbs', 18.0), (28, 32, 'bus', 13.4),
+        (32, 36, 'bus', 24.15), (36, 40, 'bus', 32.6), (40, 48, 'bus', 8.85), (48, None, 'tbs', 24.0)]
 cache = os.path.join(HERE, '.cache'); os.makedirs(cache, exist_ok=True)
 parts = []
 for a, b, key, st in SEGS:
