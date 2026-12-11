@@ -44,6 +44,8 @@ html,body{width:1080px;height:1920px;overflow:clip;font-family:T;color:#fff;back
 .cap .plate{padding:26px 70px 34px}
 .cap b{display:block;font-weight:800;font-size:132px;line-height:1.05}
 .cap i{display:block;font-style:normal;font-weight:700;font-size:44px;color:var(--lgold);margin-top:6px}
+.day{display:inline-block;margin-bottom:10px;padding:8px 30px 12px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);font-weight:800;font-size:40px;text-shadow:none;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.cap b.m{font-size:112px}
 .chips{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .chip{display:flex;align-items:center;gap:16px;padding:14px 34px 18px;border-radius:999px;background:rgba(4,28,17,.74);border:1.5px solid rgba(201,164,76,.6);font-weight:700;font-size:42px;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .chip::before{content:"";width:14px;height:14px;border-radius:50%;background:#E8CF86;box-shadow:0 0 10px #E8CF86}
@@ -116,14 +118,19 @@ html,body{width:1080px;height:1920px;overflow:clip;font-family:T;color:#fff;back
   <div class="city" id="c2" style="left:230px;top:368px"><b>باتومي</b><i>BUS</i></div>
 </div>
 
-<div class="abs cap" id="capT"><div class="plate"><b>تبليسي</b><i>العاصمة وجبال القوقاز</i></div><div class="chips"><div class="chip">جولة في المدينة وقلعة ناريكالا</div><div class="chip">قلعة أنانوري وبحيرتها</div><div class="chip">غودوري والتلفريك فوق القوقاز</div></div></div>
-<div class="abs cap" id="capB"><div class="plate"><b>باتومي</b><i>عروس البحر الأسود</i></div><div class="chips"><div class="chip">الكهوف البلورية</div><div class="chip">شلالات ماخونتسيتي وقلعة غونيو</div><div class="chip">برج الأبجدية وعلي ونينو</div><div class="chip">رحلة باليخت في البحر</div></div></div>
+<div class="abs cap" id="cap1"><div class="plate"><div class="day">اليوم الأول</div><b class="">تبليسي</b><i>العاصمة الجورجية</i></div><div class="chips"><div class="chip">الاستقبال في مطار تبليسي</div><div class="chip">الإقامة في فنادق 4 و5 نجوم</div></div></div>
+<div class="abs cap" id="cap2"><div class="plate"><div class="day">اليوم الثاني</div><b class="m">جبال القوقاز</b><i>أنانوري وغودوري</i></div><div class="chips"><div class="chip">قلعة أنانوري على بحيرتها</div><div class="chip">غودوري والتلفريك فوق القوقاز</div><div class="chip">مغامرات الدبابات والخيول والبرشوت</div><div class="chip">إطلالة على تبليسي من قلعة ناريكالا</div></div></div>
+<div class="abs cap" id="cap3"><div class="plate"><div class="day">اليوم الثالث والرابع</div><b class="">تبليسي</b><i>جولة ويوم حر</i></div><div class="chips"><div class="chip">جولة في المدينة (سيتي تور)</div><div class="chip">يوم حر للراحة</div></div></div>
+<div class="abs cap" id="cap4"><div class="plate"><div class="day">اليوم الخامس</div><b class="">باتومي</b><i>عروس البحر الأسود</i></div><div class="chips"><div class="chip">الطريق برّاً إلى باتومي</div><div class="chip">الكهوف البلورية</div></div></div>
+<div class="abs cap" id="cap5"><div class="plate"><div class="day">اليوم السادس</div><b class="m">شلالات وقلاع</b><i>ماخونتسيتي وغونيو</i></div><div class="chips"><div class="chip">شلالات ماخونتسيتي وميرفيتي</div><div class="chip">جسر الملكة تمارا</div><div class="chip">قلعة غونيو الأثرية</div></div></div>
+<div class="abs cap" id="cap6"><div class="plate"><div class="day">اليوم السابع</div><b class="m">جولة باتومي</b><i>على البحر الأسود</i></div><div class="chips"><div class="chip">برج الأبجدية وتمثال علي ونينو</div><div class="chip">رحلة باليخت في البحر</div><div class="chip">حديقة البوليفار ونافوراتها الراقصة</div></div></div>
 
 <div class="abs" id="off">
   <div class="k">برنامج رأس السنة</div>
   <div class="d">جورجيا</div>
   <div class="pr"><b id="pn">0</b><i>د.ع</i></div>
-  <div class="air" id="air">سعر شامل · على متن الخطوط الجوية العراقية</div>
+  <div class="air" id="air">سعر شامل كل البرنامج والنشاطات</div>
+  <div class="air" id="air2" style="margin-top:12px">على متن الخطوط الجوية العراقية · التنقل الداخلي برّاً</div>
 </div>
 <div class="abs" id="pass"><div class="main">
   <div class="route"><b>BGW</b><svg viewBox="0 0 120 40"><path d="M4 20 H100" stroke="#C9A44C" stroke-width="4" stroke-dasharray="10 8"/><path d="M96 8 L116 20 L96 32" fill="none" stroke="#C9A44C" stroke-width="5" stroke-linejoin="round"/></svg><b>TBS</b></div>
@@ -136,7 +143,8 @@ html,body{width:1080px;height:1920px;overflow:clip;font-family:T;color:#fff;back
   <div class="e0" id="e0">برنامج رأس السنة</div>
   <div class="e1" id="e1">جورجيا</div>
   <div class="e2" id="e2">تبليسي وباتومي · 8 أيام و7 ليالٍ · 26 كانون الأول</div>
-  <div class="e2" id="e2b" style="margin-top:6px;color:#E8CF86">على متن الخطوط الجوية العراقية</div>
+  <div class="e2" id="e2b" style="margin-top:6px;color:#E8CF86">سعر شامل كل البرنامج والنشاطات</div>
+  <div class="e2" id="e2c" style="margin-top:2px;color:#E8CF86">على متن الخطوط الجوية العراقية</div>
   <div class="e3" id="e3">احجز مقعدك الآن</div>
   <div id="nums"></div>
 </div></div>
@@ -146,7 +154,7 @@ html,body{width:1080px;height:1920px;overflow:clip;font-family:T;color:#fff;back
 const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
 const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
 document.getElementById('nums').innerHTML=['0774 1777 500','077 0006 9900','077 0756 4440'].map((n,i)=>'<div class="num3"><span class="ics">'+WA+PH+'</span><b>'+n+'</b></div>').join('');
-const B=0.4291; const S=[0,8,16,28,32,40,48].map(k=>k*B); window.TOTAL=25.858;
+const B=0.4291; const S=[0,8,16,24,44,56,64,72,84,96].map(k=>k*B); window.TOTAL=46.455;
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const E=x=>1-Math.pow(1-cl(x),3);
@@ -158,7 +166,7 @@ let L1=0,L2=0;
 function along(id,p){const el=$(id),L=el.getTotalLength();el.style.strokeDashoffset=0;return el.getPointAtLength(L*cl(p));}
 window.seek=function(t){
   // dim during map, offer
-  $('dim').style.opacity=Math.max(win(t,S[1],S[2],.25,.2), .55*win(t,S[5],S[6],.3,.2));
+  $('dim').style.opacity=Math.max(win(t,S[1],S[2],.25,.2), .55*win(t,S[8],S[9],.3,.2));
   // hook
   const h=t<S[1]-.25?1:cl((S[1]-t)/.25);
   $('hook').style.opacity=h; $('hook').style.transform='scale('+(1-.06*(1-h))+')';
@@ -183,22 +191,23 @@ window.seek=function(t){
   $('c2').style.opacity=E((t-S[1]-2.7)/.3); $('d2').style.opacity=t>S[1]+2.7?1:0;
   [['g1',S[1]+1.5],['g2',S[1]+2.7]].forEach(([id,t0])=>{const k=cl((t-t0)/.7);$(id).setAttribute('r',16+k*46);$(id).style.opacity=t<t0?0:1-k;});
   $('sea').style.opacity=E((t-S[1]-2.4)/.4);
-  // captions
-  const ct=win(t,S[2]+.15,S[3],.3,.25); $('capT').style.opacity=ct; $('capT').style.transform='translateY('+((1-E((t-S[2]-.15)/.35))*60)+'px)';
-  const cb=win(t,S[3]+.15,S[5],.3,.25); $('capB').style.opacity=cb; $('capB').style.transform='translateY('+((1-E((t-S[3]-.15)/.35))*60)+'px)';
-  [['capT',S[2]],['capB',S[3]]].forEach(([id,t0])=>{[...$(id).querySelectorAll('.chip')].forEach((c,i)=>{const p=E((t-t0-.6-i*.38)/.35);c.style.opacity=p;c.style.transform='translateX('+((1-p)*-60)+'px)';});});
+  // captions (day by day)
+  [['cap1',S[2],S[3]],['cap2',S[3],S[4]],['cap3',S[4],S[5]],['cap4',S[5],S[6]],['cap5',S[6],S[7]],['cap6',S[7],S[8]]].forEach(([id,a,b])=>{
+    const c=win(t,a+.12,b,.3,.22); $(id).style.opacity=c; $(id).style.transform='translateY('+((1-E((t-a-.12)/.35))*60)+'px)';
+    const ch=[...$(id).querySelectorAll('.chip')], gap=Math.min(1.1,(b-a-1.4)/ch.length);
+    ch.forEach((el,i)=>{const p=E((t-a-.55-i*gap)/.35);el.style.opacity=p;el.style.transform='translateX('+((1-p)*-60)+'px)';});});
   // offer
-  const o=win(t,S[5],S[6],.3,.25); $('offSh').style.opacity=o; $('off').style.opacity=o; $('off').style.transform='translateY('+((1-E((t-S[5])/.35))*-50)+'px)';
-  $('air').style.opacity=E((t-S[5]-1.9)/.35); $('pn').textContent=Math.round(1850000*E((t-S[5]-.5)/1.5)).toLocaleString('en-US');
-  const pin=E((t-S[5]-.2)/.45); $('pass').style.opacity=t<S[5]+.2||t>S[6]?0:Math.min(pin,cl((S[6]-t)/.25));
+  const o=win(t,S[8],S[9],.3,.25); $('offSh').style.opacity=o; $('off').style.opacity=o; $('off').style.transform='translateY('+((1-E((t-S[8])/.35))*-50)+'px)';
+  $('air').style.opacity=E((t-S[8]-1.9)/.35); $('air2').style.opacity=E((t-S[8]-2.3)/.35); $('pn').textContent=Math.round(1850000*E((t-S[8]-.5)/1.5)).toLocaleString('en-US');
+  const pin=E((t-S[8]-.2)/.45); $('pass').style.opacity=t<S[8]+.2||t>S[9]?0:Math.min(pin,cl((S[9]-t)/.25));
   $('pass').style.transform='translateY('+((1-pin)*420)+'px)';
-  $('shine').style.backgroundPosition=(150-200*cl((t-S[5]-2.1)/.8))+'% 0';
+  $('shine').style.backgroundPosition=(150-200*cl((t-S[8]-2.1)/.8))+'% 0';
   // end
-  const e=E((t-S[6])/.5);
+  const e=E((t-S[9])/.5);
   $('endBg').style.opacity=e; $('end').style.opacity=e; $('top').style.opacity=1-e; $('shTop').style.opacity=1-e;
-  $('ec').style.transform='translateY('+((1-E((t-S[6]-.1)/.5))*50)+'px)';
-  [['e0',S[6]+.3],['e1',S[6]+.45],['e2',S[6]+.7],['e2b',S[6]+.85],['e3',S[6]+1.0]].forEach(([id,t0])=>{const p=E((t-t0)/.4);$(id).style.opacity=p;$(id).style.transform='translateY('+((1-p)*40)+'px)';});
-  [...document.querySelectorAll('.num3')].forEach((el,i)=>{const t0=S[6]+1.3+i*.2,p=E((t-t0)/.35);const pu=t>S[6]+2.5?1+.025*Math.max(0,Math.sin((t-S[6]-2.5)*Math.PI/B/2)):1;el.style.opacity=p;el.style.transform='translateY('+((1-p)*40)+'px) scale('+pu+')';});
+  $('ec').style.transform='translateY('+((1-E((t-S[9]-.1)/.5))*50)+'px)';
+  [['e0',S[9]+.3],['e1',S[9]+.45],['e2',S[9]+.7],['e2b',S[9]+.85],['e2c',S[9]+.92],['e3',S[9]+1.0]].forEach(([id,t0])=>{const p=E((t-t0)/.4);$(id).style.opacity=p;$(id).style.transform='translateY('+((1-p)*40)+'px)';});
+  [...document.querySelectorAll('.num3')].forEach((el,i)=>{const t0=S[9]+1.3+i*.2,p=E((t-t0)/.35);const pu=t>S[9]+2.5?1+.025*Math.max(0,Math.sin((t-S[9]-2.5)*Math.PI/B/2)):1;el.style.opacity=p;el.style.transform='translateY('+((1-p)*40)+'px) scale('+pu+')';});
   let f=0; for(const k of S.slice(1)){const d=t-k; if(d>=0&&d<.15) f=Math.max(f,.22*(1-d/.15));} $('flash').style.opacity=f;
 };
 document.fonts.ready.then(()=>{

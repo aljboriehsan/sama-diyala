@@ -1,6 +1,6 @@
-"""موشن "رأس السنة في جورجيا" (ريل 1080x1920، 30 إطاراً، 25.9 ث).
+"""موشن "رأس السنة في جورجيا" (ريل 1080x1920، 30 إطاراً، 46.5 ث، يوماً بيوم حسب البرنامج).
 1- يقص لقطات متصلة من مقطعي تبليسي وباتومي (14-الفيديو/مقاطع/جورجيا/) على إيقاع bfcmusic-christmas-party-time
-   (الضربة 0.4291 ث، تبدأ من 58.533 لتنتهي مع ختام المقطوعة الطبيعي، والقطع كل 4 أو 8 ضربات).
+   (الضربة 0.4291 ث، تبدأ من 37.936 لتنتهي مع ختام المقطوعة الطبيعي، والقطع كل 4 أو 8 ضربات).
 2- يركّب فوقها طبقة النصوص والرسوم المتحركة (نصوص.html، تُرسم إطاراً بإطار بـ render_anim.js).
 3- يضيف الموسيقى بتلاشٍ في النهاية ويسوّي العلو إلى -14 LUFS.
 الاستخدام: python3 build.py [--skip-text]
@@ -8,12 +8,23 @@
 import subprocess, os, sys, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(HERE, '..', 'مقاطع', 'جورجيا')
-SRC = {'tbs': 'تبليسي - Kareni Kazarovi.mov', 'bus': 'باتومي - Leading Luxury Lifestyle Platform in Batumi.mov'}
+SRC = {'tbs': 'تبليسي - Kareni Kazarovi.mov', 'bus': 'باتومي - Leading Luxury Lifestyle Platform in Batumi.mov',
+       'tbi': 'تبليسي - المدينة تحت الثلج من الأعلى.mov',
+       'gud': 'غودوري - التلفريك والجبال والقرية من الأعلى - Oleg Gritskevich (AMNIMAKEN).mov',
+       'snb': 'غودوري - التزلج على الهضبة والتلفريك - Snowboard instructor Gudauri.mov'}
 MUSIC = os.path.join(HERE, '..', 'موسيقى', 'bfcmusic-christmas-party-time-249613.mp3')
-B = 0.4291; M0 = 59.391 - 2 * B; TOTAL = 25.858; W, H, FPS = 1080, 1920, 30
+B = 0.4291; M0 = 59.391 - 50 * B; TOTAL = round(84.391 - M0, 3); W, H, FPS = 1080, 1920, 30
 # (from beat, to beat or None=end, source, start in source) — every piece sits inside one continuous source shot
-SEGS = [(0, 8, 'tbs', 0.2), (8, 16, 'tbs', 8.1), (16, 28, 'tbs', 18.0), (28, 32, 'bus', 13.4),
-        (32, 36, 'bus', 24.15), (36, 40, 'bus', 32.6), (40, 48, 'bus', 8.85), (48, None, 'tbs', 24.0)]
+# لقطات باتومي التي فيها شعار راديسون أو لافتة كازينو لا تُستخدم: 2.37–4.7، 18.3–22.37، 24.07–26.43، 30.1–32.53، 41.37 فما بعد
+SEGS = [(0, 8, 'tbs', 0.2), (8, 16, 'tbs', 8.1),                        # الهوك، المسار
+        (16, 24, 'tbi', 14.55),                                              # اليوم 1 تبليسي
+        (24, 36, 'gud', 7.0), (36, 44, 'snb', 16.6),                         # اليوم 2 القوقاز وغودوري
+        (44, 56, 'tbs', 13.0),                                               # اليوم 3-4 تبليسي
+        (56, 60, 'bus', 6.65), (60, 64, 'bus', 13.4),                       # اليوم 5 باتومي
+        (64, 68, 'bus', 4.75), (68, 72, 'bus', 34.85),                       # اليوم 6
+        (72, 76, 'bus', 37.25), (76, 80, 'bus', 26.45), (80, 84, 'bus', 15.9),  # اليوم 7
+        (84, 92, 'bus', 8.85), (92, 96, 'bus', 0.05),                        # العرض
+        (96, None, 'tbs', 24.0)]                                             # الختام
 cache = os.path.join(HERE, '.cache'); os.makedirs(cache, exist_ok=True)
 parts = []
 for a, b, key, st in SEGS:
