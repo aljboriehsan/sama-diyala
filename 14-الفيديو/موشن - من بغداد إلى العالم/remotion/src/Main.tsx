@@ -6,7 +6,7 @@ import { Space } from "./Space";
 import { Texts } from "./Texts";
 
 export const Main: React.FC = () => (
-  <AbsoluteFill style={{ background: "#0a3d23" }}>
+  <AbsoluteFill style={{ background: "#020a06" }}>
     <Space />
     <Globe3D />
     <Overlay />

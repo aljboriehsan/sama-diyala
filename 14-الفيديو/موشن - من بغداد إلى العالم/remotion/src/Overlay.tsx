@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import iraq from "./data/iraq.json";
 import { FONT } from "./fonts";
 import {
-  BAGHDAD, FLIGHTS, LABEL_HOLD, FPS, H, T, W, arcPoint, clamp, easeOut, globeState, ll2v, makeProjector, seg,
+  BAGHDAD, FLIGHTS, FPS, H, T, W, arcPoint, clamp, easeOut, globeState, ll2v, makeProjector, seg,
 } from "./geo";
 
 const GOLD = "#C9A44C";
@@ -97,13 +97,12 @@ export const Overlay: React.FC = () => {
           const op = endFade;
           return (
             <g key={i} opacity={op}>
-              <path d={d} fill="none" stroke={GOLD} strokeOpacity={0.45} strokeWidth={10} strokeLinecap="round" filter="url(#soft)" />
-              <path d={d} fill="none" stroke={GOLD} strokeWidth={3.4} strokeLinecap="round" />
-              <path d={d} fill="none" stroke={GOLD_L} strokeWidth={1.2} strokeLinecap="round" strokeOpacity={0.8} />
+              <path d={d} fill="none" stroke={GOLD} strokeOpacity={0.35} strokeWidth={9} strokeLinecap="round" filter="url(#soft)" />
+              <path d={d} fill="none" stroke={GOLD_L} strokeWidth={2.6} strokeLinecap="round" />
               {planeOp > 0.01 && head.visible && (
                 <g transform={`translate(${head.x} ${head.y}) rotate(${ang}) translate(${-sz / 2} ${-sz / 2}) scale(${sz / 24})`} opacity={planeOp}>
                   <path d={PLANE} fill="#000" opacity={0.35} transform="translate(0.6 1.2)" />
-                  <path d={PLANE} fill="#0E4D2C" stroke="#fff" strokeWidth={1.1} strokeLinejoin="round" />
+                  <path d={PLANE} fill="#fff" />
                 </g>
               )}
             </g>
@@ -118,9 +117,8 @@ export const Overlay: React.FC = () => {
           if (!q.visible) return null;
           const pop = easeOut(a / 0.35);
           const ring = clamp(a / 0.9);
-          const last = f.city.b === 4;
-          const lab = easeOut((a - 0.05) / 0.45) * (last ? 1 : 1 - seg(a, LABEL_HOLD, LABEL_HOLD + 0.6));
-          const fs = 34 + 8 * zoom;
+          const lab = easeOut((a - 0.05) / 0.45);
+          const fs = 36 + 8 * zoom;
           return (
             <g key={"c" + i} opacity={endFade}>
               <circle cx={q.x} cy={q.y} r={10 + 40 * ring} fill="none" stroke={GOLD_L} strokeWidth={2.5} opacity={(1 - ring) * 0.9} />
@@ -158,8 +156,8 @@ export const Overlay: React.FC = () => {
             {[0, 1].map((k) => (
               <text
                 key={k}
-                x={k === 0 ? bg.x - 20 - 10 * zoom : bg.x + 18}
-                y={k === 0 ? bg.y + 14 + 6 * zoom : bg.y + 44}
+                x={k === 0 ? bg.x - 20 - 10 * zoom : bg.x + 24}
+                y={k === 0 ? bg.y + 14 + 6 * zoom : bg.y + 15}
                 textAnchor={k === 0 ? "start" : "end"}
                 direction="rtl"
                 fontFamily={FONT}
