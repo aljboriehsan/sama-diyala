@@ -53,7 +53,14 @@ export const Texts: React.FC = () => {
           <div style={{ width: 3, height: 92, background: `linear-gradient(180deg, transparent, ${GOLD}, transparent)` }} />
           <Img src={staticFile("ia-bird-white.png")} style={{ height: 50, opacity: 0.95 }} />
         </div>
-        <div style={{ ...rise(t, 19.7), marginTop: 26, fontWeight: 500, fontSize: 40 }}>الوكيــل العــام للخطــوط الجويــة العراقيــة</div>
+        {/* سطر الوكيل المعتمد: الأول بعرض حبر الرمز والاسم بالضبط (583 بكسل، مقاس) */}
+        <div style={{ ...rise(t, 19.7), marginTop: 26, fontWeight: 500, fontSize: 41.3, lineHeight: 1.25 }}>
+          {/* تحت الرمز والاسم لا تحت الصف كله: إزاحة بنصف عرض الفاصل وطائر العراقية (30+3+30+130.5)/2 */}
+          <div style={{ transform: "translateX(96.75px)" }}>
+            <div style={{ transform: "translateX(4.5px)" }}>الوكيل العام للخطوط الجوية العراقية</div>
+            <div style={{ marginTop: 2, transform: "translateX(3.5px)" }}>في محافظة ديالى</div>
+          </div>
+        </div>
         <div style={{ ...rise(t, 22.7, 0.7), marginTop: 34, fontWeight: 800, fontSize: 76, color: GOLD }}>العالم أقرب إليك</div>
 
         <div style={{ ...rise(t, C), marginTop: 70, fontWeight: 700, fontSize: 50 }}>تواصل معنا</div>

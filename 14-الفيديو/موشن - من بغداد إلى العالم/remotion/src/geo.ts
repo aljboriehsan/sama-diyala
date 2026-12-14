@@ -16,7 +16,6 @@ export const CITIES: City[] = [
   { name: "تونس", lat: 36.81, lon: 10.18, dx: 0, dy: 36, anchor: "middle", b: 2 },
   { name: "دبي", lat: 25.2, lon: 55.27, dx: 0, dy: 40, anchor: "middle", b: 0 },
   { name: "الكويت", lat: 29.37, lon: 47.98, dx: 14, dy: 10, anchor: "start", b: 0 },
-  { name: "المنامة", lat: 26.23, lon: 50.59, dx: -14, dy: 6, anchor: "end", b: 0 },
   { name: "مسقط", lat: 23.59, lon: 58.41, dx: 16, dy: 20, anchor: "start", b: 1 },
   { name: "إسطنبول", lat: 41.01, lon: 28.98, dx: -4, dy: -26, anchor: "middle", b: 1 },
   { name: "أنقرة", lat: 39.93, lon: 32.86, dx: 16, dy: 10, anchor: "start", b: 1 },
