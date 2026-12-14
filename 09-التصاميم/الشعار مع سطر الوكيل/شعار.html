@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Tajawal;src:url(../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:Tajawal;src:url(../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2);font-weight:800}
+html,body{margin:0;background:transparent}
+body{font-family:Tajawal;direction:rtl;width:1400px;height:700px;display:flex;align-items:center;justify-content:center}
+body.light{--name:#0E4D2C;--agent:#A8862F}
+body.green{background:#0E4D2C;--name:#fff;--agent:#C9A44C}
+body.clear{background:transparent}
+#box{display:inline-flex;flex-direction:column;align-items:stretch}
+#row{display:flex;align-items:center;gap:26px}
+#row img{height:230px}
+#name{font-weight:800;font-size:150px;color:var(--name);line-height:1;transform:translateY(10px)}
+.ag{font-weight:500;color:var(--agent);white-space:nowrap;text-align:center;line-height:1.25}
+</style></head><body>
+<div id="box"><div id="row"><img id="sym"><b id="name">سماء ديالى</b></div><div id="ag"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.body.className=(q.get('theme')||'light')+(q.get('clear')?' clear':'');
+document.getElementById('sym').src=(q.get('theme')==='green')?'رمز - على الأخضر.svg':'رمز - الأساسي.svg';
+const L=q.get('layout')||'A', n=+(q.get('n')||0), fs=+(q.get('fs')||40), ws=+(q.get('ws')||0), gap=+(q.get('gap')||18), fs2=+(q.get('fs2')||fs), dx=+(q.get('dx')||0);
+// الكشيدة قبل الحرف المتصل الأخير في كل كلمة
+const W=[['الوكي','ل'],['الع','ام'],['للخط','وط'],['الجوي','ة'],['العراقي','ة'],['في',''],['محافظ','ة'],['ديال','ى']];
+const k=(ws_,cnt)=>ws_.map((w,i)=>w[0]+(w[1]?'ـ'.repeat(Math.floor(cnt/ws_.filter(x=>x[1]).length)+(i<cnt%ws_.filter(x=>x[1]).length?1:0)):'')+w[1]).join(' ');
+const ag=document.getElementById('ag');
+if(L==='A'){ag.innerHTML=`<div class="ag" style="font-size:${fs}px;word-spacing:${ws}px;margin-top:${gap}px;transform:translateX(${dx}px)">${k(W,n)}</div>`;}
+else{ag.innerHTML=`<div class="ag" style="font-size:${fs}px;word-spacing:${ws}px;margin-top:${gap}px;transform:translateX(${dx}px)">${k(W.slice(0,5),n)}</div><div class="ag" style="font-size:${fs2}px;margin-top:2px">في محافظة ديالى</div>`;}
+document.fonts.ready.then(()=>{document.body.dataset.ready=1});
+</script></body></html>
