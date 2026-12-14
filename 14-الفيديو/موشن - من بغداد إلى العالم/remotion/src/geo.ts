@@ -7,28 +7,28 @@ export const TOTAL = 36;
 export const FOV = 30;
 
 // المدن: الاسم العربي، العرض، الطول، جهة الاسم بالنسبة للنقطة
-export type City = { name: string; lat: number; lon: number; dx: number; dy: number; anchor: "start" | "end" | "middle" };
+export type City = { name: string; lat: number; lon: number; dx: number; dy: number; anchor: "start" | "end" | "middle"; b: number };
 export const BAGHDAD = { lat: 33.31, lon: 44.36 };
 export const CITIES: City[] = [
-  { name: "عمّان", lat: 31.95, lon: 35.93, dx: 0, dy: 34, anchor: "middle" },
-  { name: "بيروت", lat: 33.89, lon: 35.5, dx: -16, dy: -2, anchor: "end" },
-  { name: "القاهرة", lat: 30.04, lon: 31.24, dx: -16, dy: 22, anchor: "end" },
-  { name: "تونس", lat: 36.81, lon: 10.18, dx: 0, dy: 36, anchor: "middle" },
-  { name: "دبي", lat: 25.2, lon: 55.27, dx: 0, dy: 40, anchor: "middle" },
-  { name: "الكويت", lat: 29.37, lon: 47.98, dx: 14, dy: 10, anchor: "start" },
-  { name: "المنامة", lat: 26.23, lon: 50.59, dx: -14, dy: 6, anchor: "end" },
-  { name: "مسقط", lat: 23.59, lon: 58.41, dx: 16, dy: 20, anchor: "start" },
-  { name: "إسطنبول", lat: 41.01, lon: 28.98, dx: -4, dy: -26, anchor: "middle" },
-  { name: "أنقرة", lat: 39.93, lon: 32.86, dx: 16, dy: 10, anchor: "start" },
-  { name: "باكو", lat: 40.41, lon: 49.87, dx: 16, dy: -8, anchor: "start" },
-  { name: "موسكو", lat: 55.76, lon: 37.62, dx: 0, dy: -26, anchor: "middle" },
-  { name: "لاهور", lat: 31.55, lon: 74.34, dx: 14, dy: -8, anchor: "start" },
-  { name: "إسلام آباد", lat: 33.69, lon: 73.05, dx: 0, dy: -28, anchor: "middle" },
-  { name: "نيودلهي", lat: 28.61, lon: 77.21, dx: 14, dy: 20, anchor: "start" },
-  { name: "مومباي", lat: 19.08, lon: 72.88, dx: -14, dy: 24, anchor: "end" },
-  { name: "بكين", lat: 39.9, lon: 116.4, dx: -14, dy: -14, anchor: "end" },
-  { name: "غوانزو", lat: 23.13, lon: 113.26, dx: 0, dy: 38, anchor: "middle" },
-  { name: "كوالالمبور", lat: 3.14, lon: 101.69, dx: 0, dy: 38, anchor: "middle" },
+  { name: "عمّان", lat: 31.95, lon: 35.93, dx: 0, dy: 34, anchor: "middle", b: 0 },
+  { name: "بيروت", lat: 33.89, lon: 35.5, dx: -16, dy: -2, anchor: "end", b: 0 },
+  { name: "القاهرة", lat: 30.04, lon: 31.24, dx: -16, dy: 22, anchor: "end", b: 1 },
+  { name: "تونس", lat: 36.81, lon: 10.18, dx: 0, dy: 36, anchor: "middle", b: 2 },
+  { name: "دبي", lat: 25.2, lon: 55.27, dx: 0, dy: 40, anchor: "middle", b: 0 },
+  { name: "الكويت", lat: 29.37, lon: 47.98, dx: 14, dy: 10, anchor: "start", b: 0 },
+  { name: "المنامة", lat: 26.23, lon: 50.59, dx: -14, dy: 6, anchor: "end", b: 0 },
+  { name: "مسقط", lat: 23.59, lon: 58.41, dx: 16, dy: 20, anchor: "start", b: 1 },
+  { name: "إسطنبول", lat: 41.01, lon: 28.98, dx: -4, dy: -26, anchor: "middle", b: 1 },
+  { name: "أنقرة", lat: 39.93, lon: 32.86, dx: 16, dy: 10, anchor: "start", b: 1 },
+  { name: "باكو", lat: 40.41, lon: 49.87, dx: 16, dy: -8, anchor: "start", b: 1 },
+  { name: "موسكو", lat: 55.76, lon: 37.62, dx: 0, dy: -26, anchor: "middle", b: 2 },
+  { name: "لاهور", lat: 31.55, lon: 74.34, dx: 14, dy: -8, anchor: "start", b: 2 },
+  { name: "إسلام آباد", lat: 33.69, lon: 73.05, dx: 0, dy: -28, anchor: "middle", b: 2 },
+  { name: "نيودلهي", lat: 28.61, lon: 77.21, dx: 14, dy: 20, anchor: "start", b: 2 },
+  { name: "مومباي", lat: 19.08, lon: 72.88, dx: -14, dy: 24, anchor: "end", b: 3 },
+  { name: "بكين", lat: 39.9, lon: 116.4, dx: -14, dy: -14, anchor: "end", b: 3 },
+  { name: "غوانزو", lat: 23.13, lon: 113.26, dx: 0, dy: 38, anchor: "middle", b: 3 },
+  { name: "كوالالمبور", lat: 3.14, lon: 101.69, dx: 0, dy: 38, anchor: "middle", b: 3 },
 ];
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -156,12 +156,14 @@ export const arcPoint = (a: THREE.Vector3, b: THREE.Vector3, s: number) => {
   return p.normalize().multiplyScalar(1 + h);
 };
 
-// مواعيد الرحلات: تنطلق كلها معاً تقريباً، والمدة حسب المسافة
+// مواعيد الرحلات: أربع دفعات، القريبة أولاً، كل دفعة بعد السابقة بـ1.7 ث، والمدة حسب المسافة
+export const BATCHES = [3.9, 5.6, 7.3, 9.0];
 const A0 = ll2v(BAGHDAD.lat, BAGHDAD.lon);
-export const FLIGHTS = CITIES.map((c, i) => {
+export const FLIGHTS = CITIES.map((c) => {
   const B = ll2v(c.lat, c.lon);
   const ang = A0.angleTo(B);
-  const start = 4.0 + ((i * 7) % CITIES.length) * 0.05;
-  const dur = 3.3 + 3.4 * Math.min(1, ang / 1.15);
+  const k = CITIES.filter((x) => x.b === c.b).indexOf(c);
+  const start = BATCHES[c.b] + k * 0.12;
+  const dur = 2.4 + 2.8 * Math.min(1, ang / 1.15);
   return { city: c, A: A0, B, ang, start, end: start + dur };
 });

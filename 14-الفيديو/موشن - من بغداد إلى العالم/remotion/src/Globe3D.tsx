@@ -19,11 +19,7 @@ varying vec3 vN; varying vec3 vP;
 void main(){ vec3 v = normalize(-vP); float d = dot(vN, v); float f = pow(clamp(d, 0.0, 1.0), 3.2); gl_FragColor = vec4(col * f * k, clamp(f * k, 0.0, 1.0)); }`;
 
 const Earth: React.FC<{ t: number }> = ({ t }) => {
-  const [day, bump, patch] = useLoader(THREE.TextureLoader, [
-    staticFile("earth.jpg"),
-    staticFile("topology.png"),
-    staticFile("patch.png"),
-  ]);
+  const [day, patch] = useLoader(THREE.TextureLoader, [staticFile("world.png"), staticFile("patch.png")]);
   useMemo(() => {
     day.colorSpace = THREE.SRGBColorSpace;
     patch.colorSpace = THREE.SRGBColorSpace;
@@ -41,7 +37,7 @@ const Earth: React.FC<{ t: number }> = ({ t }) => {
       <group position={pos} rotation={euler}>
         <mesh>
           <sphereGeometry args={[1, 192, 128]} />
-          <meshStandardMaterial map={day} bumpMap={bump} bumpScale={1.4} roughness={0.92} metalness={0} />
+          <meshStandardMaterial map={day} roughness={0.95} metalness={0} />
         </mesh>
         <mesh renderOrder={1}>
           <sphereGeometry
