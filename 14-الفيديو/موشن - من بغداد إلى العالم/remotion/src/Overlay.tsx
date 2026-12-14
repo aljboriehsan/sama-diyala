@@ -97,12 +97,13 @@ export const Overlay: React.FC = () => {
           const op = endFade;
           return (
             <g key={i} opacity={op}>
-              <path d={d} fill="none" stroke={GOLD} strokeOpacity={0.35} strokeWidth={9} strokeLinecap="round" filter="url(#soft)" />
-              <path d={d} fill="none" stroke={GOLD_L} strokeWidth={2.6} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={GOLD} strokeOpacity={0.45} strokeWidth={10} strokeLinecap="round" filter="url(#soft)" />
+              <path d={d} fill="none" stroke={GOLD} strokeWidth={3.4} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={GOLD_L} strokeWidth={1.2} strokeLinecap="round" strokeOpacity={0.8} />
               {planeOp > 0.01 && head.visible && (
                 <g transform={`translate(${head.x} ${head.y}) rotate(${ang}) translate(${-sz / 2} ${-sz / 2}) scale(${sz / 24})`} opacity={planeOp}>
                   <path d={PLANE} fill="#000" opacity={0.35} transform="translate(0.6 1.2)" />
-                  <path d={PLANE} fill="#fff" />
+                  <path d={PLANE} fill="#0E4D2C" stroke="#fff" strokeWidth={1.1} strokeLinejoin="round" />
                 </g>
               )}
             </g>

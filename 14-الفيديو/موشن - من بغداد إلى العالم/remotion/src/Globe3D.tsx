@@ -68,8 +68,8 @@ export const Globe3D: React.FC = () => {
       gl={{ antialias: true, alpha: true }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <ambientLight intensity={0.95} />
-      <directionalLight position={[-4, 3, 8]} intensity={1.7} />
+      <ambientLight intensity={0.6} />
+      <directionalLight position={[-4, 3, 8]} intensity={2.3} />
       <directionalLight position={[5, -2, 3]} intensity={0.35} color="#ffe2a8" />
       <Earth t={t} />
     </ThreeCanvas>
