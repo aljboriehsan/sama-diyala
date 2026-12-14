@@ -1,0 +1,160 @@
+import * as THREE from "three";
+
+export const W = 1080;
+export const H = 1920;
+export const FPS = 30;
+export const TOTAL = 36;
+export const FOV = 30;
+
+// المدن: الاسم العربي، العرض، الطول، جهة الاسم بالنسبة للنقطة
+export type City = { name: string; lat: number; lon: number; dx: number; dy: number; anchor: "start" | "end" | "middle" };
+export const BAGHDAD = { lat: 33.31, lon: 44.36 };
+export const CITIES: City[] = [
+  { name: "إسطنبول", lat: 41.01, lon: 28.98, dx: -4, dy: -26, anchor: "middle" },
+  { name: "أنقرة", lat: 39.93, lon: 32.86, dx: 16, dy: 10, anchor: "start" },
+  { name: "موسكو", lat: 55.76, lon: 37.62, dx: 0, dy: -26, anchor: "middle" },
+  { name: "عمّان", lat: 31.95, lon: 35.93, dx: 0, dy: 34, anchor: "middle" },
+  { name: "بيروت", lat: 33.89, lon: 35.5, dx: -16, dy: -2, anchor: "end" },
+  { name: "القاهرة", lat: 30.04, lon: 31.24, dx: -16, dy: 22, anchor: "end" },
+  { name: "مسقط", lat: 23.59, lon: 58.41, dx: 16, dy: 20, anchor: "start" },
+  { name: "دلهي", lat: 28.61, lon: 77.21, dx: 14, dy: 26, anchor: "start" },
+  { name: "غوانزو", lat: 23.13, lon: 113.26, dx: 0, dy: 38, anchor: "middle" },
+  { name: "دبي", lat: 25.2, lon: 55.27, dx: -16, dy: 22, anchor: "end" },
+  { name: "تونس", lat: 36.81, lon: 10.18, dx: 0, dy: 36, anchor: "middle" },
+  { name: "باكو", lat: 40.41, lon: 49.87, dx: 16, dy: -8, anchor: "start" },
+];
+
+export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+export const easeInOut = (x: number) => {
+  x = clamp(x);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+};
+export const easeOut = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+export const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+
+// نقطة على كرة نصف قطرها 1 بنفس إسقاط SphereGeometry في three
+export const ll2v = (lat: number, lon: number, r = 1) => {
+  const la = (lat * Math.PI) / 180;
+  const lo = (lon * Math.PI) / 180;
+  return new THREE.Vector3(Math.cos(lo) * Math.cos(la) * r, Math.sin(la) * r, -Math.sin(lo) * Math.cos(la) * r);
+};
+
+export const CAMZ = 10;
+export const camera = (() => {
+  const c = new THREE.PerspectiveCamera(FOV, W / H, 0.01, 100);
+  c.position.set(0, 0, CAMZ);
+  c.lookAt(0, 0, 0);
+  c.updateMatrixWorld();
+  c.updateProjectionMatrix();
+  return c;
+})();
+
+export type GlobeState = { lat: number; lon: number; dist: number; y: number };
+
+// حالة الكرة عبر الزمن (الثواني على الفويس أوفر)
+export const T = {
+  pullStart: 3.6,
+  pullEnd: 12.4,
+  endStart: 17.5,
+  endDone: 19.2,
+};
+const S0: GlobeState = { lat: 33.0, lon: 43.8, dist: 1.97, y: 0 };
+const S1: GlobeState = { lat: 33.0, lon: 43.8, dist: 1.8, y: 0 };
+const S2: GlobeState = { lat: 35, lon: 60, dist: 6.3, y: -0.38 };
+const S3: GlobeState = { lat: 36, lon: 64, dist: 6.0, y: -0.38 };
+// الختام: الكرة تنزل فيصير أعلاها أفقاً عند y≈1480
+const horizonY = (dist: number, target: number) => {
+  let lo = -3, hi = 0;
+  for (let i = 0; i < 40; i++) {
+    const gy = (lo + hi) / 2;
+    const pos = new THREE.Vector3(0, gy, CAMZ - dist);
+    let top = Infinity;
+    for (let k = 0; k <= 400; k++) {
+      const th = (k / 400) * Math.PI;
+      const p = new THREE.Vector3(0, Math.sin(th), Math.cos(th)).add(pos);
+      const n = p.clone().sub(pos);
+      if (n.dot(camera.position.clone().sub(p)) < 0) continue;
+      const q = p.project(camera);
+      top = Math.min(top, ((1 - q.y) / 2) * H);
+    }
+    if (top < target) hi = gy; else lo = gy;
+  }
+  return (lo + hi) / 2;
+};
+const ED = 2.7;
+const EY = horizonY(ED, 1480);
+const S4: GlobeState = { lat: -32, lon: 42, dist: ED, y: EY };
+const S5: GlobeState = { lat: -32, lon: 50, dist: ED, y: EY };
+
+const mix = (a: GlobeState, b: GlobeState, p: number): GlobeState => ({
+  lat: lerp(a.lat, b.lat, p),
+  lon: lerp(a.lon, b.lon, p),
+  dist: lerp(a.dist, b.dist, p),
+  y: lerp(a.y, b.y, p),
+});
+
+export const globeState = (t: number): GlobeState => {
+  if (t < T.pullStart) return mix(S0, S1, easeOut(t / T.pullStart));
+  if (t < T.pullEnd) {
+    const p = easeInOut(seg(t, T.pullStart, T.pullEnd));
+    // الابتعاد أبطأ في أوله: المسافة تتبع منحنى أسّياً حتى يبقى الإحساس بالسرعة ثابتاً
+    const d = S1.dist * Math.pow(S2.dist / S1.dist, p);
+    return { ...mix(S1, S2, p), dist: d };
+  }
+  if (t < T.endStart) return mix(S2, S3, seg(t, T.pullEnd, T.endStart));
+  if (t < T.endDone) return mix(S3, S4, easeInOut(seg(t, T.endStart, T.endDone)));
+  return mix(S4, S5, seg(t, T.endDone, TOTAL));
+};
+
+export const globeTransform = (s: GlobeState) => {
+  const euler = new THREE.Euler((s.lat * Math.PI) / 180, (-(90 + s.lon) * Math.PI) / 180, 0, "XYZ");
+  const pos = new THREE.Vector3(0, s.y, CAMZ - s.dist);
+  return { euler, pos };
+};
+
+export type Proj = { x: number; y: number; visible: boolean; depth: number };
+export const makeProjector = (s: GlobeState) => {
+  const { euler, pos } = globeTransform(s);
+  const C = camera.position;
+  return (local: THREE.Vector3): Proj => {
+    const p = local.clone().applyEuler(euler).add(pos);
+    // هل تحجبها الكرة؟
+    const d = p.clone().sub(C);
+    const L = d.length();
+    d.divideScalar(L);
+    const oc = C.clone().sub(pos);
+    const b = oc.dot(d);
+    const c = oc.lengthSq() - 1;
+    const disc = b * b - c;
+    let visible = true;
+    if (disc > 0) {
+      const t0 = -b - Math.sqrt(disc);
+      if (t0 > 0 && t0 < L - 1e-4) visible = false;
+    }
+    const n = p.clone().project(camera);
+    return { x: ((n.x + 1) / 2) * W, y: ((1 - n.y) / 2) * H, visible, depth: L };
+  };
+};
+
+// قوس الرحلة: دائرة عظمى مرفوعة عن السطح
+export const arcPoint = (a: THREE.Vector3, b: THREE.Vector3, s: number) => {
+  const ang = a.angleTo(b);
+  const sin = Math.sin(ang);
+  const p = a
+    .clone()
+    .multiplyScalar(Math.sin((1 - s) * ang) / sin)
+    .add(b.clone().multiplyScalar(Math.sin(s * ang) / sin));
+  const h = (0.03 + 0.22 * ang) * Math.sin(Math.PI * s);
+  return p.normalize().multiplyScalar(1 + h);
+};
+
+// مواعيد الرحلات: تنطلق كلها معاً تقريباً، والمدة حسب المسافة
+const A0 = ll2v(BAGHDAD.lat, BAGHDAD.lon);
+export const FLIGHTS = CITIES.map((c, i) => {
+  const B = ll2v(c.lat, c.lon);
+  const ang = A0.angleTo(B);
+  const start = 4.0 + ((i * 5) % 12) * 0.075;
+  const dur = 3.3 + 3.4 * Math.min(1, ang / 1.15);
+  return { city: c, A: A0, B, ang, start, end: start + dur };
+});
