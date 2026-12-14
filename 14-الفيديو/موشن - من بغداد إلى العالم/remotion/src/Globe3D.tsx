@@ -13,17 +13,9 @@ const atmoFrag = `
 uniform vec3 col; uniform float k; uniform float pw;
 varying vec3 vN; varying vec3 vP;
 void main(){ vec3 v = normalize(-vP); float f = pow(clamp(1.0 - abs(dot(vN, v)), 0.0, 1.0), pw); gl_FragColor = vec4(col * f * k, clamp(f * k, 0.0, 1.0)); }`;
-const haloFrag = `
-uniform vec3 col; uniform float k;
-varying vec3 vN; varying vec3 vP;
-void main(){ vec3 v = normalize(-vP); float d = dot(vN, v); float f = pow(clamp(d, 0.0, 1.0), 3.2); gl_FragColor = vec4(col * f * k, clamp(f * k, 0.0, 1.0)); }`;
 
 const Earth: React.FC<{ t: number }> = ({ t }) => {
-  const [day, bump, patch] = useLoader(THREE.TextureLoader, [
-    staticFile("earth.jpg"),
-    staticFile("topology.png"),
-    staticFile("patch.png"),
-  ]);
+  const [day, patch] = useLoader(THREE.TextureLoader, [staticFile("world.png"), staticFile("patch.png")]);
   useMemo(() => {
     day.colorSpace = THREE.SRGBColorSpace;
     patch.colorSpace = THREE.SRGBColorSpace;
@@ -33,15 +25,13 @@ const Earth: React.FC<{ t: number }> = ({ t }) => {
   const s = globeState(t);
   const { euler, pos } = globeTransform(s);
   const d2r = Math.PI / 180;
-  const atmoU = useMemo(() => ({ col: { value: new THREE.Color("#7fc4ff") }, k: { value: 1.25 }, pw: { value: 2.6 } }), []);
-  const rimU = useMemo(() => ({ col: { value: new THREE.Color("#8fd0ff") }, k: { value: 0.55 }, pw: { value: 3.5 } }), []);
-  const haloU = useMemo(() => ({ col: { value: new THREE.Color("#5fb4ff") }, k: { value: 0.9 } }), []);
-  return (
+    const rimU = useMemo(() => ({ col: { value: new THREE.Color("#bfe3c4") }, k: { value: 0.45 }, pw: { value: 3.2 } }), []);
+    return (
     <>
       <group position={pos} rotation={euler}>
         <mesh>
           <sphereGeometry args={[1, 192, 128]} />
-          <meshStandardMaterial map={day} bumpMap={bump} bumpScale={1.4} roughness={0.92} metalness={0} />
+          <meshStandardMaterial map={day} roughness={0.95} metalness={0} />
         </mesh>
         <mesh renderOrder={1}>
           <sphereGeometry
@@ -55,21 +45,13 @@ const Earth: React.FC<{ t: number }> = ({ t }) => {
               (PATCH.B1 - PATCH.B0) * d2r,
             ]}
           />
-          <meshStandardMaterial map={patch} transparent depthWrite={false} roughness={0.92} metalness={0} />
+          <meshStandardMaterial map={patch} transparent depthWrite={false} roughness={0.95} metalness={0} />
         </mesh>
       </group>
-      {/* هالة الغلاف الجوي */}
+      {/* حافة ضوء خفيفة على سطح الكرة فقط (بلا هالة خارجية) */}
       <mesh position={pos}>
         <sphereGeometry args={[1.003, 128, 96]} />
         <shaderMaterial vertexShader={atmoVert} fragmentShader={atmoFrag} uniforms={rimU} blending={THREE.AdditiveBlending} transparent depthWrite={false} />
-      </mesh>
-      <mesh position={pos}>
-        <sphereGeometry args={[1.11, 128, 96]} />
-        <shaderMaterial vertexShader={atmoVert} fragmentShader={haloFrag} uniforms={haloU} side={THREE.BackSide} blending={THREE.AdditiveBlending} transparent depthWrite={false} />
-      </mesh>
-      <mesh position={pos}>
-        <sphereGeometry args={[1.025, 128, 96]} />
-        <shaderMaterial vertexShader={atmoVert} fragmentShader={atmoFrag} uniforms={atmoU} side={THREE.BackSide} blending={THREE.AdditiveBlending} transparent depthWrite={false} />
       </mesh>
     </>
   );
@@ -86,8 +68,8 @@ export const Globe3D: React.FC = () => {
       gl={{ antialias: true, alpha: true }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[-4, 3, 8]} intensity={2.4} />
+      <ambientLight intensity={0.95} />
+      <directionalLight position={[-4, 3, 8]} intensity={1.7} />
       <directionalLight position={[5, -2, 3]} intensity={0.35} color="#ffe2a8" />
       <Earth t={t} />
     </ThreeCanvas>

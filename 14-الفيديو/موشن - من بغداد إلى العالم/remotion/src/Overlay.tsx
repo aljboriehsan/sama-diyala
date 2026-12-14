@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import iraq from "./data/iraq.json";
 import { FONT } from "./fonts";
 import {
-  BAGHDAD, FLIGHTS, FPS, H, T, W, arcPoint, clamp, easeOut, globeState, ll2v, makeProjector, seg,
+  BAGHDAD, FLIGHTS, LABEL_HOLD, FPS, H, T, W, arcPoint, clamp, easeOut, globeState, ll2v, makeProjector, seg,
 } from "./geo";
 
 const GOLD = "#C9A44C";
@@ -117,8 +117,9 @@ export const Overlay: React.FC = () => {
           if (!q.visible) return null;
           const pop = easeOut(a / 0.35);
           const ring = clamp(a / 0.9);
-          const lab = easeOut((a - 0.05) / 0.45);
-          const fs = 36 + 8 * zoom;
+          const last = f.city.b === 4;
+          const lab = easeOut((a - 0.05) / 0.45) * (last ? 1 : 1 - seg(a, LABEL_HOLD, LABEL_HOLD + 0.6));
+          const fs = 34 + 8 * zoom;
           return (
             <g key={"c" + i} opacity={endFade}>
               <circle cx={q.x} cy={q.y} r={10 + 40 * ring} fill="none" stroke={GOLD_L} strokeWidth={2.5} opacity={(1 - ring) * 0.9} />
