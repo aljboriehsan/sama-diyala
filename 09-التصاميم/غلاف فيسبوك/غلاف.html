@@ -13,6 +13,12 @@
   @font-face{font-family:Plex;font-weight:600;src:url("../../07-أدوات/خطوط/ibm-plex-sans-arabic-arabic-600-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
   @font-face{font-family:Plex;font-weight:600;src:url("../../07-أدوات/خطوط/ibm-plex-sans-arabic-latin-600-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 
+  @font-face{font-family:Tajawal;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+  @font-face{font-family:Tajawal;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+  @font-face{font-family:Tajawal;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+  @font-face{font-family:Tajawal;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+  @font-face{font-family:Tajawal;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+  @font-face{font-family:Tajawal;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
   :root{
     --green:#0E4D2C; --mid:#2F7A41; --gold:#C9A44C; --gold-dk:#A8862F; --light:#E9F2EA; --white:#FFFFFF;
     /* the slanted edge: x at the top and at the bottom of the canvas */
@@ -30,6 +36,7 @@
   .fade{position:absolute;inset:0;
         background:linear-gradient(100deg, rgba(14,77,44,.55) 0, rgba(14,77,44,.18) 52%, rgba(14,77,44,0) 70%)}
 
+  .waves{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
   .panel{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 30%,#17643A 0%,#0E4D2C 48%,#093A20 100%);
          clip-path:polygon(0 0,var(--top) 0,var(--bot) 100%,0 100%)}
   .stripe-gold{position:absolute;inset:0;background:linear-gradient(180deg,#F1DA95 0%,#D9B85F 35%,#C9A44C 60%,#A8862F 100%);
@@ -42,21 +49,23 @@
            display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--white)}
   /* our symbol first (right), a thin gold divider, then the Iraqi Airways bird, smaller */
   .logos{display:flex;align-items:center;gap:26px}
-  .logo{width:226px;height:226px;display:block;margin:-26px -14px -30px}
-  .divider{width:2px;height:96px;background:rgba(201,164,76,.7);border-radius:2px}
-  .ia{width:138px;display:block}
-  .name{font-family:Naskh;font-weight:700;font-size:46px;line-height:1.35;margin-top:10px;letter-spacing:0}
-  .badge{margin-top:22px;display:inline-flex;align-items:center;gap:10px;
+  .logo{width:196px;height:196px;display:block;margin:-24px -12px -28px}
+  .divider{width:2px;height:84px;background:rgba(201,164,76,.7);border-radius:2px}
+  .ia{width:120px;display:block}
+  .name{font-family:Tajawal;font-weight:800;font-size:40px;line-height:1.25;margin-top:6px;white-space:nowrap;letter-spacing:0}
+  .badge{margin-top:14px;display:inline-flex;align-items:center;gap:10px;
          background:linear-gradient(180deg,#F1DA95 0%,#DDBC66 40%,#C9A44C 62%,#AE8B34 100%);color:var(--green);border-radius:999px;padding:9px 24px 11px;
          position:relative;overflow:hidden;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(90,70,20,.28),0 4px 12px rgba(0,0,0,.25);
-         font-family:Plex;font-weight:600;font-size:21px;line-height:1.3;white-space:nowrap}
+         font-family:Tajawal;font-weight:700;font-size:18.5px;line-height:1.3;white-space:nowrap}
   .badge svg{width:22px;height:22px;flex:none}
-  .services{margin-top:22px;font-family:Plex;font-weight:500;font-size:25px;line-height:1.4;color:var(--light);white-space:nowrap}
+  .services{margin-top:14px;font-family:Tajawal;font-weight:500;font-size:27px;line-height:1.4;color:var(--light);white-space:nowrap}
   .services .dot{color:var(--gold);margin:0 12px}
-  .rule{width:300px;height:1px;background:rgba(201,164,76,.55);margin:20px 0 16px}
-  .phones{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .rule{width:300px;height:1px;background:rgba(201,164,76,.55);margin:14px 0 12px}
+  .phones{display:flex;flex-direction:column;align-items:flex-start;gap:6px;direction:ltr}
+  .ph .ics{display:flex;gap:8px;align-items:center}.ph .ics svg{width:27px;height:27px;fill:#fff}
   .ph{display:flex;align-items:center;gap:14px;direction:ltr;white-space:nowrap}
-  .ph b{font-family:Plex;font-weight:600;word-spacing:-4px;letter-spacing:1px;
+  .ph b{font-family:Tajawal;font-weight:700;font-size:35px;line-height:1.1;color:#fff;word-spacing:-4px;letter-spacing:1px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .ph-old{
         background:linear-gradient(180deg,#F6E3A8 0%,#E0BF68 45%,#C9A44C 70%,#A8862F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
         filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
   .ph.p1 b{font-size:46px;line-height:1.15}
@@ -68,13 +77,13 @@
   .panel::after{content:""}
   .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 22%,rgba(255,255,255,0) 38%);clip-path:polygon(0 0,var(--top) 0,var(--bot) 100%,0 100%)}
   .addr{margin-top:10px;display:inline-flex;align-items:center;gap:8px;
-        font-family:Plex;font-size:20px;line-height:1.5;color:rgba(233,242,234,.9);white-space:nowrap}
+        font-family:Tajawal;font-weight:500;font-size:22px;line-height:1.5;color:rgba(233,242,234,.9);white-space:nowrap}
   .addr svg{width:20px;height:20px;flex:none;color:var(--gold)}
-  .social{margin-top:16px;display:flex;align-items:center;gap:12px;direction:ltr}
+  .social{margin-top:12px;display:flex;align-items:center;gap:12px;direction:ltr}
   .social .ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
      background:linear-gradient(180deg,#F1DA95 0%,#D9B85F 45%,#B8943C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(0,0,0,.25)}
   .social .ic svg{width:20px;height:20px;fill:#0E4D2C}
-  .social .un{margin-left:6px;font-family:Plex;font-weight:600;font-size:27px;letter-spacing:.5px;color:#fff}
+  .social .un{margin-left:6px;font-family:Tajawal;font-weight:700;font-size:29px;letter-spacing:.5px;color:#fff}
   .social .un i{font-style:normal;color:#E2C67A}
 </style>
 </head>
@@ -82,6 +91,11 @@
 <div class="cover">
   <div class="photo"></div>
   <div class="fade"></div>
+  <svg class="waves" viewBox="0 0 1640 924" width="1640" height="924">
+    <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9A44C" stop-opacity="0"/><stop offset=".18" stop-color="#E7C977"/><stop offset=".6" stop-color="#C9A44C"/><stop offset="1" stop-color="#A8862F" stop-opacity=".9"/></linearGradient></defs>
+    <path d="M560 300 C 760 230, 900 360, 1100 290 S 1440 230, 1660 300" fill="none" stroke="url(#wg)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M560 326 C 760 256, 900 386, 1100 316 S 1440 256, 1660 326" fill="none" stroke="url(#wg)" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  </svg>
   <div class="panel"></div>
   <div class="sheen"></div>
   <div class="stripe-mid"></div>
@@ -89,20 +103,21 @@
 
   <div class="content">
     <div class="logos">
-      <img class="logo" src="الرمز - على الأخضر (شفاف).svg" alt="">
+      <img class="logo" src="../../01-الشعار/أحادي/الرمز - أبيض.svg" alt="">
       <div class="divider"></div>
       <img class="ia" src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أبيض.png" alt="">
     </div>
     <div class="name">سماء ديالى للسفر والسياحة</div>
     <div class="badge">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.2v-1.9l-8-5V3.5a1.5 1.5 0 0 0-3 0v4.8l-8 5v1.9l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5.3z"/></svg>
-      الوكيل العام للخطوط الجوية العراقية في ديالى
+      الوكيل العام للخطوط الجوية العراقية في محافظة ديالى
     </div>
     <div class="services">تذاكر الطيران<span class="dot">•</span>الفيزا<span class="dot">•</span>الرحلات السياحية</div>
     <div class="rule"></div>
     <div class="phones">
-      <div class="ph p1"><svg viewBox="0 0 32 32"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E3A8"/><stop offset=".55" stop-color="#C9A44C"/><stop offset="1" stop-color="#A8862F"/></linearGradient></defs><path fill="url(#gg)" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg><b>077 4177 7500</b></div>
-      <div class="ph p2"><svg viewBox="0 0 32 32" fill="#E9F2EA"><path d="M9.6 3.5c.8-.4 1.8-.2 2.3.6l2.8 4.3c.5.8.4 1.8-.3 2.4l-1.9 1.7c1.3 2.8 3.5 5.1 6.3 6.5l1.8-1.9c.6-.7 1.7-.8 2.4-.3l4.3 2.8c.8.5 1.1 1.5.6 2.4l-1.3 2.6c-.7 1.4-2.2 2.2-3.8 2C13.7 27.8 4.2 18.3 3.4 9.2c-.1-1.6.6-3.1 2-3.8z"/></svg><b>077 0756 4440</b></div>
+      <div class="ph"><span class="ics"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg><svg viewBox="0 0 32 32"><path d="M9.6 3.5c.8-.4 1.8-.2 2.3.6l2.8 4.3c.5.8.4 1.8-.3 2.4l-1.9 1.7c1.3 2.8 3.5 5.1 6.3 6.5l1.8-1.9c.6-.7 1.7-.8 2.4-.3l4.3 2.8c.8.5 1.1 1.5.6 2.4l-1.3 2.6c-.7 1.4-2.2 2.2-3.8 2C13.7 27.8 4.2 18.3 3.4 9.2c-.1-1.6.6-3.1 2-3.8z"/></svg></span><b>0774 1777 500</b></div>
+      <div class="ph"><span class="ics"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg><svg viewBox="0 0 32 32"><path d="M9.6 3.5c.8-.4 1.8-.2 2.3.6l2.8 4.3c.5.8.4 1.8-.3 2.4l-1.9 1.7c1.3 2.8 3.5 5.1 6.3 6.5l1.8-1.9c.6-.7 1.7-.8 2.4-.3l4.3 2.8c.8.5 1.1 1.5.6 2.4l-1.3 2.6c-.7 1.4-2.2 2.2-3.8 2C13.7 27.8 4.2 18.3 3.4 9.2c-.1-1.6.6-3.1 2-3.8z"/></svg></span><b>077 0006 9900</b></div>
+      <div class="ph"><span class="ics"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg><svg viewBox="0 0 32 32"><path d="M9.6 3.5c.8-.4 1.8-.2 2.3.6l2.8 4.3c.5.8.4 1.8-.3 2.4l-1.9 1.7c1.3 2.8 3.5 5.1 6.3 6.5l1.8-1.9c.6-.7 1.7-.8 2.4-.3l4.3 2.8c.8.5 1.1 1.5.6 2.4l-1.3 2.6c-.7 1.4-2.2 2.2-3.8 2C13.7 27.8 4.2 18.3 3.4 9.2c-.1-1.6.6-3.1 2-3.8z"/></svg></span><b>077 0756 4440</b></div>
     </div>
     <div class="addr">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>
