@@ -136,6 +136,9 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 14px;margin-top:24px;scrollbar-width:thin}
 .card{flex:0 0 min(84vw,320px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.13);display:flex;flex-direction:column}
 .card .ph{height:200px;background-size:cover;background-position:center;position:relative}
+.card .ph.art{display:grid;place-items:center;background:repeating-linear-gradient(-60deg,transparent 0 46px,rgba(201,164,76,.16) 46px 52px),linear-gradient(135deg,#0E4D2C,#1d6a3d)}
+.card .ph.art b{direction:ltr;color:var(--gd);font-size:40px;font-weight:800;letter-spacing:2px}
+.card .ph.art .tag{background:var(--gd);color:var(--g)}
 .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(14,77,44,.88);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
 .card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3,.vcard h3{font-size:22px;font-weight:800;color:var(--g);line-height:1.25}
@@ -220,7 +223,7 @@ footer .brand small{color:var(--gd)}
       <img src="assets/logo-green.svg" alt="">
       <span><b data-t="brand">سماء ديالى</b><small data-t="agent">الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</small></span>
     </a>
-    <nav><a href="#book" data-t="navBook">احجز تذكرة</a><a href="#offers" data-t="navOffers">العروض</a><a href="#visas" data-t="navVisas">الفيزا</a><a href="#services" data-t="navServices">خدماتنا</a><a href="#offices" data-t="navOffices">للمكاتب</a><a href="#contact" data-t="navContact">تواصل معنا</a></nav>
+    <nav><a href="#book" data-t="navBook">احجز تذكرة</a><a href="#offers" data-t="navOffers">البرامج السياحية</a><a href="#visas" data-t="navVisas">الفيزا</a><a href="#services" data-t="navServices">خدماتنا</a><a href="#offices" data-t="navOffices">للمكاتب</a><a href="#contact" data-t="navContact">تواصل معنا</a></nav>
     <div class="tools">
       <button class="lang" id="lang" type="button" lang="en">English</button>
       <a class="btn wa" href="https://wa.me/9647741777500" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg><span data-t="wa">واتساب</span></a>
@@ -285,7 +288,7 @@ footer .brand small{color:var(--gd)}
 <section class="band" id="offers">
   <div class="in">
     <div class="head2">
-      <div><h2 data-t="offersH">عروض الموسم</h2><p class="lead" data-t="offersP">برامج رأس السنة والرحلات الجديدة، والتفاصيل كاملة عند التواصل.</p></div>
+      <div><h2 data-t="offersH">البرامج السياحية</h2><p class="lead" data-t="offersP">برامج رأس السنة والرحلات السياحية، والتفاصيل كاملة عند التواصل.</p></div>
       <div class="nav2"><button type="button" id="prev" data-ta="prev" aria-label="السابق">→</button><button type="button" id="next" data-ta="next" aria-label="التالي">←</button></div>
     </div>
     <div class="row" id="row"></div>
@@ -361,7 +364,7 @@ footer .brand small{color:var(--gd)}
 {
 const T={
 ar:{title:'سماء ديالى للسفر والسياحة',brand:'سماء ديالى',agent:'الوكيل العام للخطوط الجوية العراقية في محافظة ديالى',
-navBook:'احجز تذكرة',navOffers:'العروض',navVisas:'الفيزا',navServices:'خدماتنا',navOffices:'للمكاتب',navContact:'تواصل معنا',langBtn:'English',wa:'واتساب',
+navBook:'احجز تذكرة',navOffers:'البرامج السياحية',navVisas:'الفيزا',navServices:'خدماتنا',navOffices:'للمكاتب',navContact:'تواصل معنا',langBtn:'English',wa:'واتساب',
 hero:'كل الخطوط إلى كل الوجهات،<br>وتذكرتك من <em>سماء ديالى</em>',
 bookH:'احجز تذكرتك برسالة واحدة',bookP:'اختر رحلتك، فيفتح واتساب برسالة جاهزة، ونرد عليك بالخيارات والسعر.',
 tripA:'نوع التذكرة',ow:'ذهاب',rt:'ذهاب وإياب',from:'من',to:'إلى',ph:'المدينة أو المطار أو الرمز',swap:'بدّل بين الانطلاق والوجهة',
@@ -370,7 +373,7 @@ minus:'إنقاص',plus:'زيادة',stubP:'تصلك تذكرتك على هات�
 noRes:'لا نتائج. اكتب اسم المدينة كما هو، ونكمل معك على واتساب.',
 errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',errDep:'اختر تاريخ الذهاب.',errRetReq:'اختر تاريخ العودة، أو اختر «مرن».',pickD:'اختر التاريخ',flexL:'مرن',flexV:'عودة مرنة',flexM:'مرن',
 days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
-offersH:'عروض الموسم',offersP:'برامج رأس السنة والرحلات الجديدة، والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
+offersH:'البرامج السياحية',offersP:'برامج رأس السنة والرحلات السياحية، والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
 visasH:'الفيزا',visasP:'نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.',
 servicesH:'خدماتنا',s1h:'تذاكر الطيران',s1p:'الخطوط الجوية العراقية وفلاي بغداد وباقي الخطوط، ذهاباً أو ذهاباً وإياباً.',
 s2h:'الفيزا',s2p:'نجهّز طلبك ونتابعه حتى الإصدار، والمطلوب منك في أغلب الحالات جوازك فقط.',
@@ -383,7 +386,7 @@ fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
 offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: '},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
-navBook:'Book a flight',navOffers:'Offers',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
+navBook:'Book a flight',navOffers:'Tour packages',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
 hero:'Every airline to every destination,<br>and your ticket from <em>Samaa Diyala</em>',
 bookH:'Book your ticket in one message',bookP:'Choose your trip and WhatsApp opens with a ready message. We reply with the options and the price.',
 tripA:'Trip type',ow:'One way',rt:'Round trip',from:'From',to:'To',ph:'City, airport or code',swap:'Swap origin and destination',
@@ -392,7 +395,7 @@ minus:'Decrease',plus:'Increase',stubP:'Your ticket is sent to your phone, and y
 noRes:'No match. Type the city name and we will take it from there on WhatsApp.',
 errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',errDep:'Please choose a departure date.',errRetReq:'Please choose a return date, or select “Flexible”.',pickD:'Choose a date',flexL:'Flexible',flexV:'Flexible return',flexM:'flexible',
 days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-offersH:'Seasonal offers',offersP:'New Year packages and new routes. Full details when you contact us.',prev:'Previous',next:'Next',
+offersH:'Tour packages',offersP:'New Year packages and holiday trips. Full details when you contact us.',prev:'Previous',next:'Next',
 visasH:'Visas',visasP:'We apply for your visa and follow it up until it is issued. Prices are per person.',
 servicesH:'Our services',s1h:'Flight tickets',s1p:'Iraqi Airways, Fly Baghdad and every other airline, one way or round trip.',
 s2h:'Visas',s2p:'We prepare your application and follow it up until the visa is issued. In most cases we only need your passport.',
@@ -420,9 +423,15 @@ const offers=[
  {img:'assets/istanbul.jpg',code:'BGW → IST',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في إسطنبول',en:'New Year in Istanbul'},
   items:{ar:['4 أو 5 أو 6 أو 8 أيام','على متن طيران فلاي بغداد','فنادق 3 و4 نجوم'],en:['4, 5, 6 or 8 days','On Fly Baghdad','3- and 4-star hotels']},price:725000,from:true},
  {img:'assets/georgia.jpg',code:'BGW → TBS',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في جورجيا',en:'New Year in Georgia'},
-  items:{ar:['تبليسي وباتومي، 8 أيام','الانطلاق 26 كانون الأول','على متن الخطوط الجوية العراقية','يشمل التذاكر والفيزا والفنادق'],en:['Tbilisi and Batumi, 8 days','Departs 26 December','On Iraqi Airways','Includes tickets, visa and hotels']},price:1680000},
- {img:'assets/frankfurt.jpg',code:'BGW → FRA',tag:{ar:'طيران مباشر',en:'Direct flight'},title:{ar:'بغداد – فرانكفورت',en:'Baghdad – Frankfurt'},
-  items:{ar:['كل خميس على طيران أور','أول رحلة 17 كانون الأول','23 كغم أمتعة و7 كغم حقيبة يد'],en:['Every Thursday on UR Airlines','First flight 17 December','23 kg checked bag and 7 kg cabin bag']},price:0}
+  items:{ar:['تبليسي وباتومي، 8 أيام','الانطلاق 26 كانون الأول','على متن الخطوط الجوية العراقية','يشمل التذاكر والفيزا والفنادق','برنامج الجولات اختياري'],en:['Tbilisi and Batumi, 8 days','Departs 26 December','On Iraqi Airways','Flights, visa and hotels included','Optional tours package']},price:1680000},
+ {img:'assets/beirut.jpg',code:'BGW → BEY',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في بيروت',en:'New Year in Beirut'},
+  items:{ar:['من 4 إلى 8 أيام','طيران مباشر على طيران أور','فنادق في الحمرا والروشة'],en:['4 to 8 days','Direct flight on UR Airlines','Hotels in Hamra and Raouche']},price:700000,from:true},
+ {img:'assets/malaysia.jpg',code:'BGW → KUL',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في ماليزيا',en:'New Year in Malaysia'},
+  items:{ar:['10 أيام و8 ليالٍ','على متن الخطوط الجوية العراقية','فندق 5 نجوم في كوالالمبور','يشمل التذاكر والاستقبال والتوديع'],en:['10 days, 8 nights','On Iraqi Airways','5-star hotel in Kuala Lumpur','Flights and airport transfers included']}},
+ {art:'IST → ALY',code:'IST → ALY → IST',tag:{ar:'رحلة بحرية',en:'Cruise'},title:{ar:'رحلة بحرية من إسطنبول',en:'Cruise from Istanbul'},
+  items:{ar:['8 أيام و7 ليالٍ على سفينة أرويا','إسطنبول، الإسكندرية، مرمريس، كوشاداسي','الرحلة القادمة 19 كانون الأول'],en:['8 days, 7 nights on the Aroya','Istanbul, Alexandria, Marmaris, Kusadasi','Next sailing 19 December']},price:960000,from:true},
+ {art:'NJF → KIH',code:'NJF → KIH',tag:{ar:'رحلة سياحية',en:'Holiday'},title:{ar:'جزيرة كيش',en:'Kish Island'},
+  items:{ar:['5 أو 8 أيام، الانطلاق من النجف','على الخطوط الإيرانية','فنادق 4 و5 نجوم'],en:['5 or 8 days from Najaf','On Iran Airlines','4- and 5-star hotels']},price:450000,from:true}
 ];
 const visas=[
  {img:'assets/petra.jpg',code:'IRQ → JOR',title:{ar:'فيزا الأردن',en:'Jordan visa'},
@@ -436,7 +445,7 @@ function renderCards(){
  if(!$('row'))return;
  $('row').innerHTML=offers.map(o=>`
  <article class="card">
-  <div class="ph" style="background-image:url(${esc(o.img)})"><span class="tag">${esc(o.tag[lang])}</span></div>
+  ${o.img?`<div class="ph" style="background-image:url(${esc(o.img)})">`:`<div class="ph art"><b>${esc(o.art)}</b>`}<span class="tag">${esc(o.tag[lang])}</span></div>
   <div class="bd">
    <div class="code">${esc(o.code)}</div>
    <h3>${esc(o.title[lang])}</h3>
