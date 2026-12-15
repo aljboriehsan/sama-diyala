@@ -13,6 +13,11 @@ for w in (500, 700, 800):
 s = re.sub(r'<link rel="preconnect"[^>]*>\n?', '', s)
 s = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>\n?', '', s)
 s = s.replace('<style>', '<style>\n' + ff, 1)
+# بيانات المطارات تُضمَّن نصاً داخل الصفحة
+js = (here / 'assets' / 'airports.js').read_text(encoding='utf-8')
+tag = '<script src="assets/airports.js"></script>'
+assert tag in s, 'وسم المطارات غير موجود'
+s = s.replace(tag, '<script>\n' + js + '</script>')
 mime = {'.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml'}
 for f in sorted((here / 'assets').iterdir()):
     key = 'assets/' + f.name
