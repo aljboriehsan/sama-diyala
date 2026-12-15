@@ -147,8 +147,9 @@
   const d=k=>{let s='';for(let x=X0;x<=X1;x+=2)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
   const cr=[];for(let a=0;a<3;a++)for(let b=a+1;b<3;b++){let prev=y(a,X0)-y(b,X0);for(let x=X0+1;x<=X1;x++){const v=y(a,x)-y(b,x);if(Math.sign(v)!==Math.sign(prev))cr.push({x,a,b});prev=v}}
   cr.sort((p,q)=>p.x-q.x);
-  const g=document.createElementNS(NS,'g');g.setAttribute('mask','url(#fm)');svg.appendChild(g);
-  const line=(k,clip)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke','url(#g'+k+')');p.setAttribute('stroke-width',base[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
+  const g=document.createElementNS(NS,'g');g.setAttribute('opacity','0.7'); // شفافية واحدة للمجموعة كلها فلا تتراكم عند التقاطعات
+  svg.appendChild(g);
+  const line=(k,clip)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke',base[k].c);p.setAttribute('stroke-width',base[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
   [0,1,2].forEach(k=>g.appendChild(line(k)));
   const last=[0,0,0]; // تناوب فوق/تحت لكل خط كالضفيرة الحقيقية
   cr.forEach((c,i)=>{
