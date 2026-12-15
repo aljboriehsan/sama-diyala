@@ -137,10 +137,10 @@
   const own=base.map(()=>smooth(3));
   const y=(k,x)=>{const i=Math.round(x-X0);return Y+14*mean(x)+(19+9*amp(x))*Math.sin(ph[i]+k*TAU/3)+5*own[k](x)};
   let defs='<defs><linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/></linearGradient><mask id="fm"><rect x="0" y="0" width="1640" height="924" fill="url(#fadeL)"/></mask>';
-  base.forEach((b,k)=>{ // شفافية متدرجة بنعومة على الطول (منحنى ناعم بنقاط متقاربة)
+  base.forEach((b,k)=>{ // شفافية واحدة 70% لكل الخطوط (بطلب إحسان)
     const op=smooth(3);
     defs+='<linearGradient id="g'+k+'" gradientUnits="userSpaceOnUse" x1="'+X0+'" x2="'+X1+'" y1="0" y2="0">';
-    for(let o=0;o<=1.0001;o+=0.02){const x=X0+o*(X1-X0);defs+='<stop offset="'+o.toFixed(2)+'" stop-color="'+b.c+'" stop-opacity="'+(0.68+0.32*op(x)).toFixed(3)+'"/>'}
+    for(let o=0;o<=1.0001;o+=0.02){const x=X0+o*(X1-X0);defs+='<stop offset="'+o.toFixed(2)+'" stop-color="'+b.c+'" stop-opacity="'+'0.7'+'"/>'}
     defs+='</linearGradient>';
   });
   svg.innerHTML=defs+'</defs>';
