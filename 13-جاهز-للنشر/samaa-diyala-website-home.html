@@ -92,6 +92,22 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .cd{direction:ltr;unicode-bidi:isolate;flex:none;min-width:50px;text-align:center;font-weight:800;color:var(--gdk);letter-spacing:1px;background:#fbf6e8;border-radius:8px;padding:4px 6px;font-size:15px}
 .nm b{display:block;color:var(--g);font-weight:800;line-height:1.3}
 .nm small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.dbox{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 12px;background:#f6faf7;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.dbox:focus-within{outline:2px solid var(--gd);outline-offset:1px}
+.dbox:has(input[aria-invalid=true]){border-color:#b3261e;background:#fdf3f2}
+.dbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;padding:0;border:0}
+.dbox svg{width:22px;height:22px;flex:none;color:var(--gd)}
+.dv{font:500 16px Tajawal,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv.ph{color:var(--mut)}
+.dv b{font-weight:800;color:var(--g)}
+.dbox.flexon{background:var(--lt);cursor:default}
+.dbox.flexon input{pointer-events:none}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.lrow .lbl{margin:0}
+.flx{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.flx input{position:absolute;opacity:0;width:1px;height:1px}
+.flx:has(input:checked){background:var(--g);border-color:var(--g);color:#fff}
+.flx:has(input:focus-visible){outline:2px solid var(--gd);outline-offset:2px}
 .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(max-width:520px){.dates{grid-template-columns:minmax(0,1fr)}}
 .paxh{margin-top:12px}
@@ -239,8 +255,8 @@ footer .brand small{color:var(--gd)}
         </div>
 
         <div class="dates">
-          <div><label class="lbl" for="date" data-t="dep">تاريخ الذهاب</label><input type="date" id="date"></div>
-          <div id="retWrap" hidden><label class="lbl" for="ret" data-t="ret">تاريخ العودة</label><input type="date" id="ret"></div>
+          <div><div class="lrow"><label class="lbl" for="date" data-t="dep">تاريخ الذهاب</label></div><div class="dbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="dateV" aria-hidden="true"></span><input type="date" id="date" required></div></div>
+          <div id="retWrap" hidden><div class="lrow"><label class="lbl" for="ret" data-t="ret">تاريخ العودة</label><label class="flx"><input type="checkbox" id="retFlex"><span data-t="flexL">مرن</span></label></div><div class="dbox" id="retBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="retV" aria-hidden="true"></span><input type="date" id="ret"></div></div>
         </div>
 
         <span class="lbl paxh" data-t="paxH">المسافرون</span>
@@ -348,7 +364,8 @@ tripA:'نوع التذكرة',ow:'ذهاب',rt:'ذهاب وإياب',from:'من'
 dep:'تاريخ الذهاب',ret:'تاريخ العودة',paxH:'المسافرون',ad:'بالغون',adS:'12 سنة فأكثر',ch:'أطفال',chS:'من 2 إلى 11 سنة',inf:'رضّع',infS:'أقل من سنتين',
 minus:'إنقاص',plus:'زيادة',stubP:'تصلك تذكرتك على هاتفك، وتدفع عند تأكيد الحجز.',send:'أرسل الطلب عبر واتساب',
 noRes:'لا نتائج. اكتب اسم المدينة كما هو، ونكمل معك على واتساب.',
-errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',
+errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',errDep:'اختر تاريخ الذهاب.',errRetReq:'اختر تاريخ العودة، أو اختر «مرن».',pickD:'اختر التاريخ',flexL:'مرن',flexV:'العودة مرنة، نحددها معك لاحقاً',flexM:'مرن',
+days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
 offersH:'عروض الموسم',offersP:'برامج رأس السنة والرحلات الجديدة، والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
 visasH:'الفيزا',visasP:'نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.',
 servicesH:'خدماتنا',s1h:'تذاكر الطيران',s1p:'الخطوط الجوية العراقية وفلاي بغداد وباقي الخطوط، ذهاباً أو ذهاباً وإياباً.',
@@ -369,7 +386,8 @@ tripA:'Trip type',ow:'One way',rt:'Round trip',from:'From',to:'To',ph:'City, air
 dep:'Departure date',ret:'Return date',paxH:'Passengers',ad:'Adults',adS:'12 years and over',ch:'Children',chS:'2 to 11 years',inf:'Infants',infS:'Under 2 years',
 minus:'Decrease',plus:'Increase',stubP:'Your ticket is sent to your phone, and you pay when the booking is confirmed.',send:'Send request on WhatsApp',
 noRes:'No match. Type the city name and we will take it from there on WhatsApp.',
-errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',
+errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',errDep:'Please choose a departure date.',errRetReq:'Please choose a return date, or select “Flexible”.',pickD:'Choose a date',flexL:'Flexible',flexV:'Flexible return, we will set it with you later',flexM:'flexible',
+days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 offersH:'Seasonal offers',offersP:'New Year packages and new routes. Full details when you contact us.',prev:'Previous',next:'Next',
 visasH:'Visas',visasP:'We apply for your visa and follow it up until it is issued. Prices are per person.',
 servicesH:'Our services',s1h:'Flight tickets',s1p:'Iraqi Airways, Fly Baghdad and every other airline, one way or round trip.',
@@ -523,8 +541,20 @@ document.querySelectorAll('input[name=trip]').forEach(r=>r.addEventListener('cha
 }));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=iso(new Date());$('date').min=today;$('ret').min=today;
-$('date').addEventListener('input',()=>{$('ret').min=$('date').value||today;clearErr();upd()});
-$('ret').addEventListener('input',()=>{clearErr();upd()});
+const dParts=d=>{const [y,m,dd]=d.split('-').map(Number);return {y,m,dd,w:new Date(y,m-1,dd).getDay()}};
+function showD(inp,out){
+ const v=inp.value;out.classList.toggle('ph',!v);
+ if(!v){out.textContent=t('pickD');return}
+ const p=dParts(v);out.innerHTML=lang==='ar'?`<b>${t('days')[p.w]}</b>، ${p.dd} ${t('months')[p.m-1]} ${p.y}`:`<b>${t('days')[p.w]}</b>, ${p.dd} ${t('months')[p.m-1]} ${p.y}`;
+}
+function showDates(){
+ showD($('date'),$('dateV'));
+ const fl=$('retFlex').checked;$('retBox').classList.toggle('flexon',fl);$('ret').disabled=fl;
+ if(fl){$('retV').classList.remove('ph');$('retV').textContent=t('flexV')}else showD($('ret'),$('retV'));
+}
+['date','ret'].forEach(id=>{const i=$(id);i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}});
+ i.addEventListener('input',()=>{if(id==='date')$('ret').min=i.value||today;clearErr();showDates();upd()})});
+$('retFlex').addEventListener('change',()=>{clearErr();showDates();upd()});
 
 const pax={ad:1,ch:0,in:0};
 function renderPax(){
@@ -544,13 +574,13 @@ $('pax').addEventListener('click',e=>{
 
 /* ---------- الرسالة والتحقق ---------- */
 const val=inp=>{const a=byCode[inp.dataset.code];return a?label(a):inp.value.trim()};
-const fmt=d=>{if(!d)return '';const [y,m,dd]=d.split('-');return `${+dd}/${+m}/${y}`};
+const fmt=d=>{if(!d)return '';const p=dParts(d);return `${t('days')[p.w]} ${p.dd}/${p.m}/${p.y}`};
 function upd(){
  $('rFrom').textContent=from.dataset.code||(from.value.trim()?'···':'???');
  $('rTo').textContent=to.dataset.code||(to.value.trim()?'···':'???');
  const p=[];if(pax.ad)p.push(`${t('ad')}: ${pax.ad}`);if(pax.ch)p.push(`${t('ch')}: ${pax.ch}`);if(pax.in)p.push(`${t('inf')}: ${pax.in}`);
- const lines=[t('hello'),t('mFrom')+(val(from)||t('flex')),t('mTo')+(val(to)||t('flex')),t('mType')+t(isRt()?'rt':'ow'),t('mDep')+(fmt($('date').value)||t('flex'))];
- if(isRt())lines.push(t('mRet')+(fmt($('ret').value)||t('flex')));
+ const lines=[t('hello'),t('mFrom')+(val(from)||t('flex')),t('mTo')+(val(to)||t('flex')),t('mType')+t(isRt()?'rt':'ow'),t('mDep')+fmt($('date').value)];
+ if(isRt())lines.push(t('mRet')+($('retFlex').checked?t('flexM'):fmt($('ret').value)));
  lines.push(t('mPax')+p.join(t('sep')));
  $('send').href=wa(lines.join('\n'));
 }
@@ -558,7 +588,11 @@ function check(){
  if(!val(from))return['errFrom',from];
  if(!val(to))return['errTo',to];
  if(from.dataset.code&&from.dataset.code===to.dataset.code)return['errSame',to];
- if(isRt()&&$('date').value&&$('ret').value&&$('ret').value<$('date').value)return['errRet',$('ret')];
+ if(!$('date').value)return['errDep',$('date')];
+ if(isRt()&&!$('retFlex').checked){
+  if(!$('ret').value)return['errRetReq',$('ret')];
+  if($('ret').value<$('date').value)return['errRet',$('ret')];
+ }
  return null;
 }
 let errKey=null;
@@ -581,7 +615,7 @@ function applyLang(){
  $('prev').textContent=lang==='ar'?'→':'←';$('next').textContent=lang==='ar'?'←':'→';
  [from,to].forEach(i=>{const a=byCode[i.dataset.code];if(a)i.value=label(a)});
  if(errKey)$('err').textContent=t(errKey);
- renderCards();renderNums();renderPax();upd();
+ renderCards();renderNums();renderPax();showDates();upd();
 }
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sd-lang',lang)}catch(e){}applyLang()};
 applyLang();
