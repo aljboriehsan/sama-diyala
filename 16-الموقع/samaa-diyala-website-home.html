@@ -104,9 +104,15 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .dbox.flexon input{pointer-events:none}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .lrow .lbl{margin:0}
-.flx{margin-inline-start:auto;z-index:2;flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.flx{margin-inline-start:auto;z-index:2;flex:0 0 40%;align-self:stretch;margin-block:-4px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;border-radius:10px;border:1.5px solid var(--gd);background:#fbf6e8;color:var(--gdk);font-size:15px;font-weight:800;cursor:pointer;position:relative}
 .flx input{position:absolute;opacity:0;width:1px;height:1px}
 .flx:has(input:checked){background:var(--g);border-color:var(--g);color:#fff}
+.flx::before{content:'';width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.flx:has(input:checked)::before{content:'✓';border:0;background:var(--gd);color:#fff;font-size:12px;line-height:16px;text-align:center}
+.dv{flex:1;min-width:0}
+#retWrap.off{opacity:.5}
+#retWrap.off .dbox{background:#eef1ef;border-style:dashed;cursor:not-allowed}
+#retWrap.off .dbox input,#retWrap.off .flx{pointer-events:none}
 .flx:has(input:focus-visible){outline:2px solid var(--gd);outline-offset:2px}
 .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(max-width:520px){.dates{grid-template-columns:minmax(0,1fr)}}
@@ -256,7 +262,7 @@ footer .brand small{color:var(--gd)}
 
         <div class="dates">
           <div><div class="lrow"><label class="lbl" for="date" data-t="dep">تاريخ الذهاب</label></div><div class="dbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="dateV" aria-hidden="true"></span><input type="date" id="date" required></div></div>
-          <div id="retWrap" hidden><div class="lrow"><label class="lbl" for="ret" data-t="ret">تاريخ العودة</label></div><div class="dbox" id="retBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="retV" aria-hidden="true"></span><input type="date" id="ret"><label class="flx"><input type="checkbox" id="retFlex"><span data-t="flexL">مرن</span></label></div></div>
+          <div id="retWrap" class="off"><div class="lrow"><label class="lbl" for="ret" data-t="ret">تاريخ العودة</label></div><div class="dbox" id="retBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="retV" aria-hidden="true"></span><input type="date" id="ret"><label class="flx"><input type="checkbox" id="retFlex"><span data-t="flexL">مرن</span></label></div></div>
         </div>
 
         <span class="lbl paxh" data-t="paxH">المسافرون</span>
@@ -429,6 +435,7 @@ const visas=[
   notes:{ar:['يُسترجع المبلغ بالكامل إذا رُفضت التأشيرة'],en:['Full refund if the visa is refused']}}
 ];
 function renderCards(){
+ if(!$('row'))return;
  $('row').innerHTML=offers.map(o=>`
  <article class="card">
   <div class="ph" style="background-image:url(${esc(o.img)})"><span class="tag">${esc(o.tag[lang])}</span></div>
@@ -453,13 +460,16 @@ function renderCards(){
  </article>`).join('');
 }
 const row=$('row');
+if(row){
 const step=d=>row.scrollBy({left:d*(document.dir==='rtl'?-1:1)*(row.firstElementChild.offsetWidth+16),behavior:'smooth'});
 $('next').onclick=()=>step(1);
 $('prev').onclick=()=>step(-1);
 row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')row.scrollBy({left:-300,behavior:'smooth'});if(e.key==='ArrowRight')row.scrollBy({left:300,behavior:'smooth'})});
+}
 
 const numRow=(n,disp)=>`<div class="num"><b>${disp}</b><span class="ics"><a href="https://wa.me/964${n.slice(1)}" target="_blank" rel="noopener" aria-label="${t('waL')} ${disp}"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a><a href="tel:${n}" aria-label="${t('callL')} ${disp}"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg></a></span></div>`;
 function renderNums(){
+ if(!$('ctNums'))return;
  $('ctNums').innerHTML=[['07741777500','0774 1777 500'],['07700069900','077 0006 9900'],['07707564440','077 0756 4440']].map(a=>numRow(...a)).join('');
  $('b2bNums').innerHTML=[['07700069900','077 0006 9900'],['07707564440','077 0756 4440']].map(a=>numRow(...a)).join('');
 }
@@ -537,7 +547,7 @@ $('swap').onclick=()=>{
 const isRt=()=>document.querySelector('input[name=trip]:checked').value==='rt';
 document.querySelectorAll('input[name=trip]').forEach(r=>r.addEventListener('change',()=>{
  $('lOw').classList.toggle('on',!isRt());$('lRt').classList.toggle('on',isRt());
- $('retWrap').hidden=!isRt();clearErr();upd();
+ clearErr();showDates();upd();
 }));
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=iso(new Date());$('date').min=today;$('ret').min=today;
@@ -549,8 +559,10 @@ function showD(inp,out){
 }
 function showDates(){
  showD($('date'),$('dateV'));
- const fl=$('retFlex').checked;$('retBox').classList.toggle('flexon',fl);$('ret').disabled=fl;
- if(fl){$('retV').classList.remove('ph');$('retV').textContent=t('flexV')}else showD($('ret'),$('retV'));
+ const rt=isRt(),fl=rt&&$('retFlex').checked;
+ $('retWrap').classList.toggle('off',!rt);$('retBox').setAttribute('aria-disabled',String(!rt));$('retFlex').disabled=!rt;
+ $('retBox').classList.toggle('flexon',fl);$('ret').disabled=!rt||fl;
+ if(!rt){$('retV').classList.add('ph');$('retV').textContent=t('pickD')}else if(fl){$('retV').classList.remove('ph');$('retV').textContent=t('flexV')}else showD($('ret'),$('retV'));
 }
 ['date','ret'].forEach(id=>{const i=$(id);i.addEventListener('click',()=>{try{i.showPicker()}catch(e){}});
  i.addEventListener('input',()=>{if(id==='date')$('ret').min=i.value||today;clearErr();showDates();upd()})});
@@ -611,16 +623,16 @@ function applyLang(){
  document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
  document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
  document.querySelectorAll('[data-talt]').forEach(el=>el.alt=t(el.dataset.talt));
- const lb=$('lang');lb.textContent=t('langBtn');lb.lang=lang==='ar'?'en':'ar';
- $('prev').textContent=lang==='ar'?'→':'←';$('next').textContent=lang==='ar'?'←':'→';
+ const lb=$('lang');if(lb){lb.textContent=t('langBtn');lb.lang=lang==='ar'?'en':'ar'}
+ if($('prev')){$('prev').textContent=lang==='ar'?'→':'←';$('next').textContent=lang==='ar'?'←':'→'}
  [from,to].forEach(i=>{const a=byCode[i.dataset.code];if(a)i.value=label(a)});
  if(errKey)$('err').textContent=t(errKey);
  renderCards();renderNums();renderPax();showDates();upd();
 }
-$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sd-lang',lang)}catch(e){}applyLang()};
+if($('lang'))$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sd-lang',lang)}catch(e){}applyLang()};
 applyLang();
 /* يختفي الزر العائم حين يظهر زر الإرسال حتى لا يغطيه */
-if('IntersectionObserver' in window){const fab=document.querySelector('.fab');new IntersectionObserver(es=>es.forEach(en=>fab.classList.toggle('off',en.isIntersecting)),{threshold:.1}).observe($('send'))}
+if('IntersectionObserver' in window&&document.querySelector('.fab')){const fab=document.querySelector('.fab');new IntersectionObserver(es=>es.forEach(en=>fab.classList.toggle('off',en.isIntersecting)),{threshold:.1}).observe($('send'))}
 }
 </script>
 </body>
