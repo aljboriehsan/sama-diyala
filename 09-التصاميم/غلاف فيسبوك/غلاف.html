@@ -123,35 +123,42 @@
   </div>
 </div>
 <script>
-// ثلاثة خطوط متموجة حرّة (أخضر وذهبي وأبيض) بلا نمط ثابت، وشفافية متغيرة على طولها، وتتجادل عند التقاطعات
+// ثلاثة خطوط متموجة (أخضر وذهبي وأبيض) مجدولة كضفيرة: الطور والسعة والإيقاع يتغيرون على الطول فلا نمط ثابت،
+// والشفافية متدرجة بنعومة، والتجادل منتظم: كل خط يمر فوق ثم تحت بالتناوب
 (function(){
   const NS='http://www.w3.org/2000/svg', svg=document.getElementById('waves');
   let seed=20261215; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-  const X0=560, X1=1660, Y=300;
-  const base=[{c:[30,107,58],w:5},{c:[201,164,76],w:5},{c:[255,255,255],w:4}];
-  // لكل خط مجموع موجات بأطوال وسعات وأطوار عشوائية
-  const comps=base.map(()=>Array.from({length:4},(_,j)=>({a:(j?6:14)+rnd()*(j?10:16),L:180+rnd()*520,p:rnd()*6.283})));
-  const off=[-6,4,10].map(v=>v+(rnd()-.5)*10);
-  const y=(k,x)=>Y+off[k]+comps[k].reduce((s,c)=>s+c.a*Math.sin(2*Math.PI*(x-X0)/c.L+c.p),0)*0.9;
+  const X0=560, X1=1660, Y=300, TAU=2*Math.PI;
+  const base=[{c:'rgb(30,107,58)',w:5},{c:'#D7B463',w:5},{c:'#FFFFFF',w:4}];
+  const smooth=n=>{const cs=Array.from({length:n},(_,j)=>({L:260+rnd()*700,p:rnd()*TAU,a:1/(j+1)}));const t=cs.reduce((s,c)=>s+c.a,0);return x=>cs.reduce((s,c)=>s+c.a*Math.sin(TAU*(x-X0)/c.L+c.p),0)/t};
+  // إيقاع الضفيرة متغير: الطور يتراكم بسرعة تختلف على الطول
+  const rate=smooth(3), amp=smooth(3), mean=smooth(2);
+  const ph=[0]; for(let x=X0+1;x<=X1;x++) ph.push(ph[ph.length-1]+TAU/430*(1+0.45*rate(x)));
+  const own=base.map(()=>smooth(3));
+  const y=(k,x)=>{const i=Math.round(x-X0);return Y+14*mean(x)+(19+9*amp(x))*Math.sin(ph[i]+k*TAU/3)+5*own[k](x)};
   let defs='<defs><linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/></linearGradient><mask id="fm"><rect x="0" y="0" width="1640" height="924" fill="url(#fadeL)"/></mask>';
-  base.forEach((b,k)=>{ // شفافية متغيرة على طول كل خط
+  base.forEach((b,k)=>{ // شفافية متدرجة بنعومة على الطول (منحنى ناعم بنقاط متقاربة)
+    const op=smooth(3);
     defs+='<linearGradient id="g'+k+'" gradientUnits="userSpaceOnUse" x1="'+X0+'" x2="'+X1+'" y1="0" y2="0">';
-    let o=0;while(o<=1.0001){const a=(0.3+rnd()*0.7).toFixed(2);const col=k===1?(rnd()<.5?'#E9CD80':'#C9A44C'):'rgb('+b.c.join(',')+')';defs+='<stop offset="'+o.toFixed(3)+'" stop-color="'+col+'" stop-opacity="'+a+'"/>';o+=0.06+rnd()*0.14}
+    for(let o=0;o<=1.0001;o+=0.02){const x=X0+o*(X1-X0);defs+='<stop offset="'+o.toFixed(2)+'" stop-color="'+b.c+'" stop-opacity="'+(0.68+0.32*op(x)).toFixed(3)+'"/>'}
     defs+='</linearGradient>';
   });
   svg.innerHTML=defs+'</defs>';
-  const d=k=>{let s='';for(let x=X0;x<=X1;x+=3)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
+  const d=k=>{let s='';for(let x=X0;x<=X1;x+=2)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
   const cr=[];for(let a=0;a<3;a++)for(let b=a+1;b<3;b++){let prev=y(a,X0)-y(b,X0);for(let x=X0+1;x<=X1;x++){const v=y(a,x)-y(b,x);if(Math.sign(v)!==Math.sign(prev))cr.push({x,a,b});prev=v}}
   cr.sort((p,q)=>p.x-q.x);
   const g=document.createElementNS(NS,'g');g.setAttribute('mask','url(#fm)');svg.appendChild(g);
-  const line=(k,clip,w)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke','url(#g'+k+')');p.setAttribute('stroke-width',w||base[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
+  const line=(k,clip)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke','url(#g'+k+')');p.setAttribute('stroke-width',base[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
   [0,1,2].forEach(k=>g.appendChild(line(k)));
-  cr.forEach((c,i)=>{ // فوق مرة وتحت مرة، بلا ترتيب ثابت
-    const top=rnd()<.5?c.a:c.b;
+  const last=[0,0,0]; // تناوب فوق/تحت لكل خط كالضفيرة الحقيقية
+  cr.forEach((c,i)=>{
+    const top=(last[c.a]<=0&&last[c.b]>=0)?c.a:(last[c.b]<=0&&last[c.a]>=0)?c.b:(last[c.a]<last[c.b]?c.a:c.b);
+    const bot=top===c.a?c.b:c.a; last[top]=1; last[bot]=-1;
     const id='cp'+i, cp=document.createElementNS(NS,'clipPath');cp.id=id;
-    const r=document.createElementNS(NS,'rect');r.setAttribute('x',c.x-20);r.setAttribute('y',0);r.setAttribute('width',40);r.setAttribute('height',924);cp.appendChild(r);svg.querySelector('defs').appendChild(cp);
+    const r=document.createElementNS(NS,'rect');r.setAttribute('x',c.x-22);r.setAttribute('y',0);r.setAttribute('width',44);r.setAttribute('height',924);cp.appendChild(r);svg.querySelector('defs').appendChild(cp);
     g.appendChild(line(top,'url(#'+id+')'));g.appendChild(line(top,'url(#'+id+')'));
   });
+  window.__cross=cr.length;
 })();
 </script>
 </body>
