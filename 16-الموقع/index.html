@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>موقع سماء ديالى</title>
+<meta name="claude:search" content="نموذج أولي للصفحة الرئيسية لموقع شركة سفر وسياحة عراقية، الوكيل العام للخطوط الجوية العراقية. فيه نموذج حجز تذكرة يرسل الطلب عبر واتساب، وعروض رأس السنة والفيزا بشكل بطاقات صعود، وقسم للمكاتب وأرقام التواصل. بألوان خضراء وذهبية وصورة واجهة المكتب ليلاً.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#0E4D2C;--g2:#2F7A41;--gd:#C9A44C;--gdk:#A8862F;--lt:#E9F2EA;--ink:#13261b;--mut:#4d6355}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:#fff;color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.in{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h2{font-size:clamp(28px,4.2vw,42px);line-height:1.15;font-weight:800;color:var(--g)}
+.lead{color:var(--mut);margin-top:8px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.wa{background:linear-gradient(180deg,#F1DA95,#C9A44C 62%,#AE8B34);color:var(--g);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(0,0,0,.18)}
+.ghost{border:1.5px solid rgba(255,255,255,.8);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e3ece5;
+  padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:46px;height:46px}
+.brand b{display:block;font-size:22px;line-height:1.1;font-weight:800;color:var(--g)}
+.brand small{display:block;font-size:12px;color:var(--gdk);font-weight:500;line-height:1.3}
+nav{display:flex;gap:22px;font-weight:500}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--g)}
+.hd .wa{min-height:42px;padding:8px 16px;font-size:15px}
+@media(max-width:900px){nav{display:none}}
+@media(max-width:420px){.brand small{display:none}.hd .wa span{display:none}.hd .wa{padding:8px 12px}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 20%,#17643A 0%,#0E4D2C 50%,#093A20 100%);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);border:2px solid rgba(201,164,76,.55)}
+.hero figure img{width:100%;aspect-ratio:4/4.2;object-fit:cover;object-position:50% 18%}
+.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#F1DA95,#C9A44C 62%,#AE8B34);color:var(--g);font-weight:700;font-size:clamp(11.5px,3.2vw,14px);border-radius:999px;padding:6px 14px 7px;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap}
+.badge svg{width:18px;height:18px;flex:none}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.15;font-weight:800;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--gd)}
+.hero p{font-size:clamp(17px,2vw,20px);margin-top:12px;color:#d9e9de;max-width:44ch}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:#cfe3d5;font-size:15px}
+.trust span::before{content:"✓";color:var(--gd);font-weight:800;margin-inline-end:6px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}.hero figure img{aspect-ratio:4/3;object-position:50% 12%}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stripes{height:14px;background:linear-gradient(180deg,var(--gd) 0 5px,#fff 5px 7px,var(--g2) 7px 12px,#fff 12px)}
+
+/* booking pass */
+.bookwrap{background:var(--lt)}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 230px;background:#fff;border-radius:22px;box-shadow:0 18px 40px rgba(14,77,44,.12);overflow:hidden;margin-top:26px}
+.pass .main{padding:clamp(18px,3vw,30px)}
+.route{display:flex;align-items:center;gap:12px;color:var(--g);font-weight:800;font-size:clamp(28px,4vw,40px);direction:ltr;justify-content:flex-end}
+.route svg{width:34px;height:34px;color:var(--gd)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--gdk);margin-bottom:4px}
+input,select{width:100%;font:500 16px Tajawal,sans-serif;color:var(--ink);background:#f6faf7;border:1.5px solid #d5e4d9;border-radius:12px;min-height:48px;padding:8px 12px}
+.stub{background:var(--g);color:#fff;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-inline-start:2px dashed rgba(255,255,255,.35);position:relative}
+.stub p{font-size:15px;color:#d7e8dc;line-height:1.5}
+.stub .btn{width:100%}
+@media(max-width:720px){.pass{grid-template-columns:minmax(0,1fr)}.stub{border-inline-start:0;border-top:2px dashed #cfe0d3}}
+
+/* offers */
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 14px;margin-top:24px;scrollbar-width:thin}
+.card{flex:0 0 min(84vw,320px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.13);display:flex;flex-direction:column}
+.card .ph{height:210px;background-size:cover;background-position:center;position:relative}
+.card .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(14,77,44,.88);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px;font-weight:800;color:var(--g);line-height:1.25}
+.code{direction:ltr;text-align:right;font-weight:800;color:var(--gdk);letter-spacing:1px;font-size:14px}
+.card ul{list-style:none;padding:0;color:var(--mut);font-size:15px}
+.card li::before{content:"•";color:var(--gd);margin-inline-end:6px}
+.price{margin-top:auto;padding-top:10px;border-top:1.5px dashed #d8e5db;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.price small{color:var(--mut);font-size:13px}
+.price b{font-size:24px;color:var(--g);font-weight:800;white-space:nowrap}
+.card .btn{margin-top:10px;min-height:44px;font-size:15px}
+.nav2{display:flex;gap:8px;margin-top:6px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:20px;cursor:pointer}
+.head2{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px}
+.svc div{background:var(--lt);border-radius:18px;padding:22px}
+.svc svg{width:40px;height:40px;color:var(--g2)}
+.svc h3{font-size:20px;color:var(--g);margin-top:10px;font-weight:800}
+.svc p{color:var(--mut);font-size:15px;margin-top:4px}
+
+/* B2B */
+.b2b{background:var(--g);color:#fff}
+.b2b .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.b2b h2{color:#fff}
+.b2b .lead{color:#cfe3d5}
+.big{font-size:clamp(64px,11vw,120px);font-weight:800;line-height:1;color:var(--gd);direction:ltr;text-align:right}
+.big small{display:block;font-size:18px;color:#e6f0e8;font-weight:500;direction:rtl;margin-top:6px}
+.nums{display:grid;gap:10px;margin-top:18px}
+.num{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(201,164,76,.45);border-radius:14px;padding:10px 14px}
+.num b{direction:ltr;font-size:22px;letter-spacing:.5px}
+.ics{display:flex;gap:8px}.ics a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.ics svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:820px){.b2b .in{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.ct img{border-radius:22px;box-shadow:0 14px 34px rgba(14,77,44,.16);aspect-ratio:3/2;object-fit:cover;width:100%}
+.ct .num{background:var(--lt);border-color:#d2e2d6;color:var(--g)}
+.ct .ics a{background:#fff;color:var(--g)}
+.addr{display:flex;gap:8px;align-items:center;margin-top:16px;color:var(--mut)}
+.addr svg{width:22px;height:22px;color:var(--gd);flex:none}
+.soc{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F1DA95,#C9A44C 62%,#AE8B34);color:var(--g)}
+.soc svg{width:22px;height:22px;fill:currentColor}
+.soc span{font-weight:700;color:var(--g);direction:ltr}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#082f1b;color:#cfe3d5;font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer .brand b{color:#fff}
+footer .brand small{color:var(--gd)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in hd">
+    <a class="brand" href="#top" aria-label="سماء ديالى">
+      <img src="assets/logo-green.svg" alt="">
+      <span><b>سماء ديالى</b><small>الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</small></span>
+    </a>
+    <nav><a href="#book">احجز تذكرة</a><a href="#offers">العروض</a><a href="#services">خدماتنا</a><a href="#offices">للمكاتب</a><a href="#contact">تواصل معنا</a></nav>
+    <a class="btn wa" href="https://wa.me/9647741777500"><svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg><span>واتساب</span></a>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="in">
+    <div>
+      <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-plane"/></svg>الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</span>
+      <h1>تذكرتك على كل الخطوط، <em>من الوكيل العام للعراقية</em></h1>
+      <p>نحجز تذكرتك ونصدرها ونرسلها إلى هاتفك من أي محافظة، مع الفيزا والرحلات السياحية.</p>
+      <div class="cta">
+        <a class="btn wa" href="#book"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-plane"/></svg>احجز تذكرتك</a>
+        <a class="btn ghost" href="https://wa.me/9647741777500"><svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg><span dir="ltr">0774 1777 500</span></a>
+      </div>
+      <div class="trust"><span>العراقية وفلاي بغداد وباقي الخطوط</span><span>التذكرة على هاتفك</span><span>إصدار رسمي من الوكيل العام</span></div>
+    </div>
+    <figure><img src="assets/hero.jpg" alt="واجهة مكتب سماء ديالى ليلاً، الوكيل العام للخطوط الجوية العراقية"></figure>
+  </div>
+</section>
+<div class="stripes" aria-hidden="true"></div>
+
+<section class="band bookwrap" id="book">
+  <div class="in">
+    <h2>احجز تذكرتك برسالة واحدة</h2>
+    <p class="lead">املأ رحلتك، فيفتح واتساب برسالة جاهزة، ونرد عليك بالخيارات والسعر.</p>
+    <form class="pass" id="f" autocomplete="off">
+      <div class="main">
+        <div class="route" aria-hidden="true"><span id="rFrom">BGW</span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-plane"/></svg><span id="rTo">???</span></div>
+        <div class="fields">
+          <div><label for="from">من</label><input id="from" value="بغداد"></div>
+          <div><label for="to">إلى</label><input id="to" placeholder="مثلاً إسطنبول" list="dests"></div>
+          <div><label for="date">تاريخ السفر</label><input id="date" type="date"></div>
+          <div><label for="trip">نوع التذكرة</label><select id="trip"><option>ذهاب وإياب</option><option>ذهاب فقط</option></select></div>
+          <div><label for="pax">عدد المسافرين</label><select id="pax"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 أو أكثر</option></select></div>
+        </div>
+        <datalist id="dests"><option value="إسطنبول"><option value="أنقرة"><option value="أنطاليا"><option value="عمّان"><option value="بيروت"><option value="القاهرة"><option value="دبي"><option value="مسقط"><option value="موسكو"><option value="دلهي"><option value="باكو"><option value="فرانكفورت"><option value="دوسلدورف"></datalist>
+      </div>
+      <div class="stub">
+        <p>تصلك تذكرتك على هاتفك، وتدفع عند تأكيد الحجز.</p>
+        <a class="btn wa" id="send" href="https://wa.me/9647741777500"><svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg>أرسل الطلب عبر واتساب</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="offers">
+  <div class="in">
+    <div class="head2">
+      <div><h2>عروض الموسم</h2><p class="lead">برامج رأس السنة والفيزا والرحلات الجديدة، والتفاصيل كاملة عند التواصل.</p></div>
+      <div class="nav2"><button type="button" id="prev" aria-label="السابق">→</button><button type="button" id="next" aria-label="التالي">←</button></div>
+    </div>
+    <div class="row" id="row"></div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="in">
+    <h2>خدماتنا</h2>
+    <div class="svc">
+      <div><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-plane"/></svg><h3>تذاكر الطيران</h3><p>الخطوط الجوية العراقية وفلاي بغداد وباقي الخطوط، ذهاباً أو ذهاباً وإياباً.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/></svg><h3>الفيزا</h3><p>نجهّز طلبك ونتابعه حتى الإصدار، والمطلوب منك في أغلب الحالات جوازك فقط.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><h3>الرحلات السياحية</h3><p>برامج جاهزة تشمل الطيران والفندق والاستقبال والتوديع.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2M4 12h16"/></svg><h3>الإصدار للمكاتب</h3><p>إصدار تذاكر العراقية لمكاتب السفر بعمولة واضحة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band b2b" id="offices">
+  <div class="in">
+    <div>
+      <h2>لمكاتب السفر والسياحة</h2>
+      <p class="lead">يمكنكم الإصدار الآن على تذاكر الخطوط الجوية العراقية من الوكيل العام مباشرة.</p>
+      <div class="nums" id="b2bNums"></div>
+      <p class="addr" style="color:#cfe3d5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span dir="ltr">samaa_dyala1@yahoo.com</span></p>
+    </div>
+    <div class="big">6.5%<small>عمولة الإصدار على تذاكر الخطوط الجوية العراقية</small></div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in ct">
+    <div>
+      <h2>تواصل معنا</h2>
+      <p class="lead">بالواتساب أو الاتصال على أي رقم، أو زورونا في المكتب.</p>
+      <div class="nums" id="ctNums"></div>
+      <a class="addr" href="https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%85%D8%A7%D8%A1+%D8%AF%D9%8A%D8%A7%D9%84%D9%89+%D9%84%D9%84%D8%B3%D9%81%D8%B1+%D8%A8%D8%B9%D9%82%D9%88%D8%A8%D8%A9"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>ديالى – بعقوبة، قرب كراج البحيرة</a>
+      <div class="soc">
+        <a href="https://facebook.com/SamaaDiyala" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a>
+        <a href="https://instagram.com/samaadiyala" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm4.9-8.9a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1zM12 3c-2.4 0-2.8 0-3.7.1C5 3.2 3.2 5 3.1 8.3 3 9.2 3 9.6 3 12s0 2.8.1 3.7c.1 3.3 1.9 5.1 5.2 5.2.9.1 1.3.1 3.7.1s2.8 0 3.7-.1c3.3-.1 5.1-1.9 5.2-5.2.1-.9.1-1.3.1-3.7s0-2.8-.1-3.7c-.1-3.3-1.9-5.1-5.2-5.2C14.8 3 14.4 3 12 3zm0 1.6c2.4 0 2.7 0 3.6.1 2.4.1 3.5 1.2 3.6 3.6.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.2 3.5-3.6 3.6-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.5-1.2-3.6-3.6-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.9 5.9 6 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1z"/></svg></a>
+        <span>@SamaaDiyala</span>
+      </div>
+    </div>
+    <img src="assets/office.jpg" alt="صالة مكتب سماء ديالى وجدار الخطوط الجوية العراقية">
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="in">
+    <span class="brand"><img src="assets/logo-white.svg" alt="" style="width:40px;height:40px"><span><b>شركة سماء ديالى للسفر والسياحة</b><small>الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</small></span></span>
+    <span>نموذج أولي للمراجعة · كانون الأول 2026</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.5 15.2v-1.9l-8-5V3.5a1.5 1.5 0 0 0-3 0v4.8l-8 5v1.9l8-2.5v5.3l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5v-5.3z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.1 16 5.1s10.9 4.8 10.9 10.7S22 26.4 16 26.4zm6-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a9 9 0 0 1-2.6-1.6 9.8 9.8 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2.7 1 3.2.8 3.8.8s1.9-.8 2.2-1.5.3-1.3.2-1.5-.3-.2-.6-.4z"/></symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+</svg>
+
+<script>
+{
+const WA='9647741777500';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const offers=[
+ {img:'istanbul.jpg',tag:'رأس السنة',code:'BGW → IST',title:'رأس السنة في إسطنبول',items:['4 أو 5 أو 6 أو 8 أيام','على متن طيران فلاي بغداد','فنادق 3 و4 نجوم'],from:true,price:'725,000 د.ع'},
+ {img:'georgia.jpg',tag:'رأس السنة',code:'BGW → TBS',title:'رأس السنة في جورجيا',items:['تبليسي وباتومي، 8 أيام','الانطلاق 26 كانون الأول','على متن الخطوط الجوية العراقية','يشمل التذاكر والفيزا والفنادق'],price:'1,680,000 د.ع'},
+ {img:'petra.jpg',tag:'فيزا',code:'IRQ → JOR',title:'فيزا الأردن',items:['العادية: 10 – 14 يوم عمل','العاجلة: 210,000 د.ع خلال 24 ساعة عمل','المطلوب جواز سفرك فقط'],from:true,price:'40,000 د.ع'},
+ {img:'egypt.jpg',tag:'فيزا',code:'IRQ → EGY',title:'تأشيرة مصر',items:['الإصدار خلال يوم عمل واحد','يُسترجع المبلغ إذا رُفضت التأشيرة'],price:'120,000 د.ع'},
+ {img:'frankfurt.jpg',tag:'طيران مباشر',code:'BGW → FRA',title:'بغداد – فرانكفورت',items:['كل خميس على طيران أور','أول رحلة 17 كانون الأول','23 كغم أمتعة و7 كغم حقيبة يد'],price:'',note:'السعر عند التواصل'}
+];
+document.getElementById('row').innerHTML=offers.map(o=>`
+ <article class="card">
+  <div class="ph" style="background-image:url(assets/${esc(o.img)})"><span class="tag">${esc(o.tag)}</span></div>
+  <div class="bd">
+   <div class="code">${esc(o.code)}</div>
+   <h3>${esc(o.title)}</h3>
+   <ul>${o.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+   <div class="price"><small>${o.price?(o.from?'ابتداءً من':'السعر للشخص'):esc(o.note)}</small><b>${esc(o.price)}</b></div>
+   <a class="btn wa" href="${wa('مرحبا، أريد تفاصيل عرض: '+o.title)}"><svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg>اسأل عن العرض</a>
+  </div>
+ </article>`).join('');
+
+const row=document.getElementById('row');
+const step=d=>row.scrollBy({left:d*(row.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('next').onclick=()=>step(-1);
+document.getElementById('prev').onclick=()=>step(1);
+row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+const numRow=(n,disp)=>`<div class="num"><b>${disp}</b><span class="ics"><a href="https://wa.me/964${n.slice(1)}" aria-label="واتساب ${disp}"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a><a href="tel:${n}" aria-label="اتصال ${disp}"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg></a></span></div>`;
+document.getElementById('ctNums').innerHTML=[['07741777500','0774 1777 500'],['07700069900','077 0006 9900'],['07707564440','077 0756 4440']].map(a=>numRow(...a)).join('');
+document.getElementById('b2bNums').innerHTML=[['07700069900','077 0006 9900'],['07707564440','077 0756 4440']].map(a=>numRow(...a)).join('');
+
+const $=id=>document.getElementById(id);
+const codes={'بغداد':'BGW','البصرة':'BSR','أربيل':'EBL','النجف':'NJF','السليمانية':'ISU','إسطنبول':'IST','أنقرة':'ESB','أنطاليا':'AYT','عمّان':'AMM','عمان':'AMM','بيروت':'BEY','القاهرة':'CAI','دبي':'DXB','مسقط':'MCT','موسكو':'VKO','دلهي':'DEL','باكو':'GYD','فرانكفورت':'FRA','دوسلدورف':'DUS'};
+const upd=()=>{
+  const f=$('from').value.trim()||'بغداد', t=$('to').value.trim();
+  $('rFrom').textContent=codes[f]||'···'; $('rTo').textContent=t?(codes[t]||'···'):'???';
+  let d=$('date').value; if(d){const [y,m,dd]=d.split('-');d=`${+dd}/${+m}/${y}`}
+  const msg=`مرحبا، أريد حجز تذكرة طيران:\n- من: ${f}\n- إلى: ${t||'(لم أحدد بعد)'}\n- التاريخ: ${d||'(مرن)'}\n- النوع: ${$('trip').value}\n- عدد المسافرين: ${$('pax').value}`;
+  $('send').href=wa(msg);
+};
+['from','to','date','trip','pax'].forEach(i=>$(i).addEventListener('input',upd));
+$('f').addEventListener('submit',e=>e.preventDefault());
+const n=new Date();$('date').min=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+upd();
+}
+</script>
+</body>
+</html>
