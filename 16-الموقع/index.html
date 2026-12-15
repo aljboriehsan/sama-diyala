@@ -255,15 +255,15 @@ const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const offers=[
- {img:'istanbul.jpg',tag:'رأس السنة',code:'BGW → IST',title:'رأس السنة في إسطنبول',items:['4 أو 5 أو 6 أو 8 أيام','على متن طيران فلاي بغداد','فنادق 3 و4 نجوم'],from:true,price:'725,000 د.ع'},
- {img:'georgia.jpg',tag:'رأس السنة',code:'BGW → TBS',title:'رأس السنة في جورجيا',items:['تبليسي وباتومي، 8 أيام','الانطلاق 26 كانون الأول','على متن الخطوط الجوية العراقية','يشمل التذاكر والفيزا والفنادق'],price:'1,680,000 د.ع'},
- {img:'petra.jpg',tag:'فيزا',code:'IRQ → JOR',title:'فيزا الأردن',items:['العادية: 10 – 14 يوم عمل','العاجلة: 210,000 د.ع خلال 24 ساعة عمل','المطلوب جواز سفرك فقط'],from:true,price:'40,000 د.ع'},
- {img:'egypt.jpg',tag:'فيزا',code:'IRQ → EGY',title:'تأشيرة مصر',items:['الإصدار خلال يوم عمل واحد','يُسترجع المبلغ إذا رُفضت التأشيرة'],price:'120,000 د.ع'},
- {img:'frankfurt.jpg',tag:'طيران مباشر',code:'BGW → FRA',title:'بغداد – فرانكفورت',items:['كل خميس على طيران أور','أول رحلة 17 كانون الأول','23 كغم أمتعة و7 كغم حقيبة يد'],price:'',note:'السعر عند التواصل'}
+ {img:'assets/istanbul.jpg',tag:'رأس السنة',code:'BGW → IST',title:'رأس السنة في إسطنبول',items:['4 أو 5 أو 6 أو 8 أيام','على متن طيران فلاي بغداد','فنادق 3 و4 نجوم'],from:true,price:'725,000 د.ع'},
+ {img:'assets/georgia.jpg',tag:'رأس السنة',code:'BGW → TBS',title:'رأس السنة في جورجيا',items:['تبليسي وباتومي، 8 أيام','الانطلاق 26 كانون الأول','على متن الخطوط الجوية العراقية','يشمل التذاكر والفيزا والفنادق'],price:'1,680,000 د.ع'},
+ {img:'assets/petra.jpg',tag:'فيزا',code:'IRQ → JOR',title:'فيزا الأردن',items:['العادية: 10 – 14 يوم عمل','العاجلة: 210,000 د.ع خلال 24 ساعة عمل','المطلوب جواز سفرك فقط'],from:true,price:'40,000 د.ع'},
+ {img:'assets/egypt.jpg',tag:'فيزا',code:'IRQ → EGY',title:'تأشيرة مصر',items:['الإصدار خلال يوم عمل واحد','يُسترجع المبلغ إذا رُفضت التأشيرة'],price:'120,000 د.ع'},
+ {img:'assets/frankfurt.jpg',tag:'طيران مباشر',code:'BGW → FRA',title:'بغداد – فرانكفورت',items:['كل خميس على طيران أور','أول رحلة 17 كانون الأول','23 كغم أمتعة و7 كغم حقيبة يد'],price:'',note:'السعر عند التواصل'}
 ];
 document.getElementById('row').innerHTML=offers.map(o=>`
  <article class="card">
-  <div class="ph" style="background-image:url(assets/${esc(o.img)})"><span class="tag">${esc(o.tag)}</span></div>
+  <div class="ph" style="background-image:url(${esc(o.img)})"><span class="tag">${esc(o.tag)}</span></div>
   <div class="bd">
    <div class="code">${esc(o.code)}</div>
    <h3>${esc(o.title)}</h3>
