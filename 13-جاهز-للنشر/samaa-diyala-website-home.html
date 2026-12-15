@@ -104,7 +104,7 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .dbox.flexon input{pointer-events:none}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .lrow .lbl{margin:0}
-.flx{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.flx{margin-inline-start:auto;z-index:2;flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:13px;font-weight:700;cursor:pointer;position:relative}
 .flx input{position:absolute;opacity:0;width:1px;height:1px}
 .flx:has(input:checked){background:var(--g);border-color:var(--g);color:#fff}
 .flx:has(input:focus-visible){outline:2px solid var(--gd);outline-offset:2px}
@@ -256,7 +256,7 @@ footer .brand small{color:var(--gd)}
 
         <div class="dates">
           <div><div class="lrow"><label class="lbl" for="date" data-t="dep">تاريخ الذهاب</label></div><div class="dbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="dateV" aria-hidden="true"></span><input type="date" id="date" required></div></div>
-          <div id="retWrap" hidden><div class="lrow"><label class="lbl" for="ret" data-t="ret">تاريخ العودة</label><label class="flx"><input type="checkbox" id="retFlex"><span data-t="flexL">مرن</span></label></div><div class="dbox" id="retBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="retV" aria-hidden="true"></span><input type="date" id="ret"></div></div>
+          <div id="retWrap" hidden><div class="lrow"><label class="lbl" for="ret" data-t="ret">تاريخ العودة</label></div><div class="dbox" id="retBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dv ph" id="retV" aria-hidden="true"></span><input type="date" id="ret"><label class="flx"><input type="checkbox" id="retFlex"><span data-t="flexL">مرن</span></label></div></div>
         </div>
 
         <span class="lbl paxh" data-t="paxH">المسافرون</span>
@@ -364,7 +364,7 @@ tripA:'نوع التذكرة',ow:'ذهاب',rt:'ذهاب وإياب',from:'من'
 dep:'تاريخ الذهاب',ret:'تاريخ العودة',paxH:'المسافرون',ad:'بالغون',adS:'12 سنة فأكثر',ch:'أطفال',chS:'من 2 إلى 11 سنة',inf:'رضّع',infS:'أقل من سنتين',
 minus:'إنقاص',plus:'زيادة',stubP:'تصلك تذكرتك على هاتفك، وتدفع عند تأكيد الحجز.',send:'أرسل الطلب عبر واتساب',
 noRes:'لا نتائج. اكتب اسم المدينة كما هو، ونكمل معك على واتساب.',
-errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',errDep:'اختر تاريخ الذهاب.',errRetReq:'اختر تاريخ العودة، أو اختر «مرن».',pickD:'اختر التاريخ',flexL:'مرن',flexV:'العودة مرنة، نحددها معك لاحقاً',flexM:'مرن',
+errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',errDep:'اختر تاريخ الذهاب.',errRetReq:'اختر تاريخ العودة، أو اختر «مرن».',pickD:'اختر التاريخ',flexL:'مرن',flexV:'عودة مرنة',flexM:'مرن',
 days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
 offersH:'عروض الموسم',offersP:'برامج رأس السنة والرحلات الجديدة، والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
 visasH:'الفيزا',visasP:'نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.',
@@ -386,7 +386,7 @@ tripA:'Trip type',ow:'One way',rt:'Round trip',from:'From',to:'To',ph:'City, air
 dep:'Departure date',ret:'Return date',paxH:'Passengers',ad:'Adults',adS:'12 years and over',ch:'Children',chS:'2 to 11 years',inf:'Infants',infS:'Under 2 years',
 minus:'Decrease',plus:'Increase',stubP:'Your ticket is sent to your phone, and you pay when the booking is confirmed.',send:'Send request on WhatsApp',
 noRes:'No match. Type the city name and we will take it from there on WhatsApp.',
-errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',errDep:'Please choose a departure date.',errRetReq:'Please choose a return date, or select “Flexible”.',pickD:'Choose a date',flexL:'Flexible',flexV:'Flexible return, we will set it with you later',flexM:'flexible',
+errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',errDep:'Please choose a departure date.',errRetReq:'Please choose a return date, or select “Flexible”.',pickD:'Choose a date',flexL:'Flexible',flexV:'Flexible return',flexM:'flexible',
 days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 offersH:'Seasonal offers',offersP:'New Year packages and new routes. Full details when you contact us.',prev:'Previous',next:'Next',
 visasH:'Visas',visasP:'We apply for your visa and follow it up until it is issued. Prices are per person.',
@@ -545,7 +545,7 @@ const dParts=d=>{const [y,m,dd]=d.split('-').map(Number);return {y,m,dd,w:new Da
 function showD(inp,out){
  const v=inp.value;out.classList.toggle('ph',!v);
  if(!v){out.textContent=t('pickD');return}
- const p=dParts(v);out.innerHTML=lang==='ar'?`<b>${t('days')[p.w]}</b>، ${p.dd} ${t('months')[p.m-1]} ${p.y}`:`<b>${t('days')[p.w]}</b>, ${p.dd} ${t('months')[p.m-1]} ${p.y}`;
+ const p=dParts(v);out.innerHTML=`<b>${t('days')[p.w]}</b>${lang==='ar'?'،':','} <bdi>${p.dd}/${p.m}/${p.y}</bdi>`;
 }
 function showDates(){
  showD($('date'),$('dateV'));
