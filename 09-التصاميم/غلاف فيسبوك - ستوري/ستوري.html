@@ -22,7 +22,7 @@
   :root{
     --green:#0E4D2C; --mid:#2F7A41; --gold:#C9A44C; --gold-dk:#A8862F; --light:#E9F2EA; --white:#FFFFFF;
     /* the slanted edge: x at the top and at the bottom of the canvas */
-    --tl:960px; --tr:850px;
+    --tl:840px; --tr:735px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1920px;overflow:hidden;background:var(--green)}
@@ -42,6 +42,8 @@
          clip-path:polygon(0 var(--tl),100% var(--tr),100% 100%,0 100%)}
   .stripe-gold{position:absolute;inset:0;background:linear-gradient(180deg,#F1DA95 0%,#D9B85F 35%,#C9A44C 60%,#A8862F 100%);
          clip-path:polygon(0 calc(var(--tl) - 16px),100% calc(var(--tr) - 16px),100% var(--tr),0 var(--tl))}
+  .stripe-white{position:absolute;inset:0;background:linear-gradient(180deg,#FFFFFF 0%,#DCE9DF 100%);
+         clip-path:polygon(0 calc(var(--tl) + 46px),100% calc(var(--tr) + 46px),100% calc(var(--tr) + 56px),0 calc(var(--tl) + 56px))}
   .stripe-mid{position:absolute;inset:0;background:linear-gradient(180deg,#4E9A5E 0%,#2F7A41 55%,#235E32 100%);
          clip-path:polygon(0 calc(var(--tl) + 22px),100% calc(var(--tr) + 22px),100% calc(var(--tr) + 34px),0 calc(var(--tl) + 34px))}
 
@@ -96,7 +98,9 @@
   <svg class="waves" id="waves" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
   <div class="panel"></div>
   <div class="sheen"></div>
-  <svg class="sep" id="sep" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+  <div class="stripe-gold"></div>
+  <div class="stripe-mid"></div>
+  <div class="stripe-white"></div>
 
   <div class="content">
     <div class="logos">
@@ -161,40 +165,6 @@
     g.appendChild(line(top,'url(#'+id+')'));g.appendChild(line(top,'url(#'+id+')'));
   });
   window.__cross=cr.length;
-})();
-</script>
-<script>
-// الفاصل بين الصورة والأخضر: ثلاثة خطوط متموجة (أخضر وذهبي وأبيض) مجدولة، واللوح الأخضر يتبع تموجها
-(function(){
-  const NS='http://www.w3.org/2000/svg', svg=document.getElementById('sep');
-  let seed=20261216; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-  const X0=-20, X1=1100, TAU=2*Math.PI, TL=860, TR=760;
-  const cols=[{c:'#2F8A4C',w:9},{c:'#D7B463',w:9},{c:'#FFFFFF',w:7}];
-  const smooth=n=>{const cs=Array.from({length:n},(_,j)=>({L:260+rnd()*700,p:rnd()*TAU,a:1/(j+1)}));const t=cs.reduce((s,c)=>s+c.a,0);return x=>cs.reduce((s,c)=>s+c.a*Math.sin(TAU*(x-X0)/c.L+c.p),0)/t};
-  const rate=smooth(3), amp=smooth(3), mean=smooth(2);
-  const ph=[0]; for(let x=X0+1;x<=X1;x++) ph.push(ph[ph.length-1]+TAU/470*(1+0.4*rate(x)));
-  const own=cols.map(()=>smooth(3));
-  const mid=x=>TL+(TR-TL)*x/1080+12*mean(x);
-  const y=(k,x)=>{const i=Math.max(0,Math.min(ph.length-1,Math.round(x-X0)));return mid(x)+(15+6*amp(x))*Math.sin(ph[i]+k*TAU/3)+4*own[k](x)};
-  // حافة اللوح الأخضر تمر تحت مركز الضفيرة قليلاً فلا تظهر فجوة
-  const pts=[];for(let x=0;x<=1080;x+=6)pts.push(x+'px '+(mid(x)+2).toFixed(1)+'px');
-  const clip='polygon('+pts.join(',')+',1080px 1920px,0 1920px)';
-  document.querySelectorAll('.panel,.sheen').forEach(e=>e.style.clipPath=clip);
-  const d=k=>{let s='';for(let x=X0;x<=X1;x+=2)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
-  const cr=[];for(let a=0;a<3;a++)for(let b=a+1;b<3;b++){let prev=y(a,X0)-y(b,X0);for(let x=X0+1;x<=X1;x++){const v=y(a,x)-y(b,x);if(Math.sign(v)!==Math.sign(prev))cr.push({x,a,b});prev=v}}
-  cr.sort((p,q)=>p.x-q.x);
-  let defs='<defs>';
-  const g=document.createElementNS(NS,'g');
-  const line=(k,clip)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke',cols[k].c);p.setAttribute('stroke-width',cols[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
-  [0,1,2].forEach(k=>g.appendChild(line(k)));
-  const last=[0,0,0];
-  cr.forEach((c,i)=>{
-    const top=(last[c.a]<=0&&last[c.b]>=0)?c.a:(last[c.b]<=0&&last[c.a]>=0)?c.b:(last[c.a]<last[c.b]?c.a:c.b);
-    const bot=top===c.a?c.b:c.a; last[top]=1; last[bot]=-1;
-    defs+='<clipPath id="sc'+i+'"><rect x="'+(c.x-24)+'" y="0" width="48" height="1920"/></clipPath>';
-    g.appendChild(line(top,'url(#sc'+i+')'));
-  });
-  svg.innerHTML=defs+'</defs>'; svg.appendChild(g);
 })();
 </script>
 </body>
