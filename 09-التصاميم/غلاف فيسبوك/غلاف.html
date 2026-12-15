@@ -123,29 +123,34 @@
   </div>
 </div>
 <script>
-// ثلاثة خطوط متموجة (أخضر وذهبي وأبيض) تتجادل: عند كل تقاطع يتبدّل الأعلى
+// ثلاثة خطوط متموجة حرّة (أخضر وذهبي وأبيض) بلا نمط ثابت، وشفافية متغيرة على طولها، وتتجادل عند التقاطعات
 (function(){
   const NS='http://www.w3.org/2000/svg', svg=document.getElementById('waves');
-  const X0=560, X1=1660, Y=300, A=26, L=420, ph=[0,2*Math.PI/3,4*Math.PI/3];
-  const cols=[{c:'#1E6B3A',w:5},{c:'url(#wgold)',w:5},{c:'#FFFFFF',w:4}];
-  svg.innerHTML='<defs><linearGradient id="wgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DC98"/><stop offset=".55" stop-color="#C9A44C"/><stop offset="1" stop-color="#A8862F"/></linearGradient>'+
-    '<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/></linearGradient><mask id="fm"><rect x="0" y="0" width="1640" height="924" fill="url(#fadeL)"/></mask></defs>';
-  const y=(k,x)=>Y+A*Math.sin(2*Math.PI*(x-X0)/L+ph[k]);
-  const d=k=>{let s='';for(let x=X0;x<=X1;x+=4)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
-  // التقاطعات بين كل زوج
+  let seed=20261215; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+  const X0=560, X1=1660, Y=300;
+  const base=[{c:[30,107,58],w:5},{c:[201,164,76],w:5},{c:[255,255,255],w:4}];
+  // لكل خط مجموع موجات بأطوال وسعات وأطوار عشوائية
+  const comps=base.map(()=>Array.from({length:4},(_,j)=>({a:(j?6:14)+rnd()*(j?10:16),L:180+rnd()*520,p:rnd()*6.283})));
+  const off=[-6,4,10].map(v=>v+(rnd()-.5)*10);
+  const y=(k,x)=>Y+off[k]+comps[k].reduce((s,c)=>s+c.a*Math.sin(2*Math.PI*(x-X0)/c.L+c.p),0)*0.9;
+  let defs='<defs><linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".1" stop-color="#fff"/></linearGradient><mask id="fm"><rect x="0" y="0" width="1640" height="924" fill="url(#fadeL)"/></mask>';
+  base.forEach((b,k)=>{ // شفافية متغيرة على طول كل خط
+    defs+='<linearGradient id="g'+k+'" gradientUnits="userSpaceOnUse" x1="'+X0+'" x2="'+X1+'" y1="0" y2="0">';
+    let o=0;while(o<=1.0001){const a=(0.3+rnd()*0.7).toFixed(2);const col=k===1?(rnd()<.5?'#E9CD80':'#C9A44C'):'rgb('+b.c.join(',')+')';defs+='<stop offset="'+o.toFixed(3)+'" stop-color="'+col+'" stop-opacity="'+a+'"/>';o+=0.06+rnd()*0.14}
+    defs+='</linearGradient>';
+  });
+  svg.innerHTML=defs+'</defs>';
+  const d=k=>{let s='';for(let x=X0;x<=X1;x+=3)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
   const cr=[];for(let a=0;a<3;a++)for(let b=a+1;b<3;b++){let prev=y(a,X0)-y(b,X0);for(let x=X0+1;x<=X1;x++){const v=y(a,x)-y(b,x);if(Math.sign(v)!==Math.sign(prev))cr.push({x,a,b});prev=v}}
   cr.sort((p,q)=>p.x-q.x);
   const g=document.createElementNS(NS,'g');g.setAttribute('mask','url(#fm)');svg.appendChild(g);
-  const line=(k,clip)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke',cols[k].c);p.setAttribute('stroke-width',cols[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
-  // الطبقة الأساسية ثم فوق كل تقاطع يُعاد رسم الخط الأعلى مع حدّ يقطع الأسفل
+  const line=(k,clip,w)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke','url(#g'+k+')');p.setAttribute('stroke-width',w||base[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
   [0,1,2].forEach(k=>g.appendChild(line(k)));
-  cr.forEach((c,i)=>{
-    const slope=k=>y(k,c.x+1)-y(k,c.x-1);
-    let top=(slope(c.a)<0)?c.a:c.b; if(i%2) top=(top===c.a)?c.b:c.a;
+  cr.forEach((c,i)=>{ // فوق مرة وتحت مرة، بلا ترتيب ثابت
+    const top=rnd()<.5?c.a:c.b;
     const id='cp'+i, cp=document.createElementNS(NS,'clipPath');cp.id=id;
-    const r=document.createElementNS(NS,'rect');r.setAttribute('x',c.x-22);r.setAttribute('y',0);r.setAttribute('width',44);r.setAttribute('height',924);cp.appendChild(r);svg.querySelector('defs').appendChild(cp);
-    const gap=line(top,'url(#'+id+')');gap.setAttribute('stroke','rgba(10,40,24,.22)');gap.setAttribute('stroke-width',cols[top].w+4);g.appendChild(gap);
-    g.appendChild(line(top,'url(#'+id+')'));
+    const r=document.createElementNS(NS,'rect');r.setAttribute('x',c.x-20);r.setAttribute('y',0);r.setAttribute('width',40);r.setAttribute('height',924);cp.appendChild(r);svg.querySelector('defs').appendChild(cp);
+    g.appendChild(line(top,'url(#'+id+')'));g.appendChild(line(top,'url(#'+id+')'));
   });
 })();
 </script>
