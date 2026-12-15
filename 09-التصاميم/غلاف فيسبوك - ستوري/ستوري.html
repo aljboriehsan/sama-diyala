@@ -29,13 +29,14 @@
   .cover{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--green)}
 
   /* photo: scaled to 0.75 (1500 x 1001), placed so the sign, staff and customer sit on the right */
-  .photo{position:absolute;left:-418px;top:0;width:1498px;height:1000px;
+  .photo{position:absolute;left:-418px;top:-110px;width:1498px;height:1000px;
          background:url("../../08-الصور/المكتب - الواجهة (نهائية بإضاءة سينمائية).jpg") 0 0/100% 100% no-repeat;
 }
   /* soft green fade from the panel into the photo */
   .fade{position:absolute;inset:0;
         background:linear-gradient(180deg, rgba(14,77,44,.35) 0, rgba(14,77,44,0) 22%, rgba(14,77,44,0) 70%, rgba(14,77,44,.45) 100%)}
 
+  .sep{position:absolute;left:0;top:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
   .waves{position:absolute;left:0;top:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
   .panel{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 30%,#17643A 0%,#0E4D2C 48%,#093A20 100%);
          clip-path:polygon(0 var(--tl),100% var(--tr),100% 100%,0 100%)}
@@ -45,27 +46,27 @@
          clip-path:polygon(0 calc(var(--tl) + 22px),100% calc(var(--tr) + 22px),100% calc(var(--tr) + 34px),0 calc(var(--tl) + 34px))}
 
   /* text block — kept inside the band that desktop shows (y 150–774) */
-  .content{position:absolute;left:0;width:1080px;top:965px;height:700px;
+  .content{position:absolute;left:0;width:1080px;top:870px;height:840px;
            display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--white)}
   /* our symbol first (right), a thin gold divider, then the Iraqi Airways bird, smaller */
   .content>*{flex-shrink:0}
   .logos{display:flex;align-items:center;gap:26px}
-  .logo{width:250px;height:250px;display:block;margin:-34px -16px -38px}
-  .divider{width:2px;height:106px;background:rgba(201,164,76,.7);border-radius:2px}
-  .ia{width:150px;display:block}
-  .name{font-family:Tajawal;font-weight:800;font-size:54px;line-height:1.25;margin-top:6px;white-space:nowrap;letter-spacing:0}
-  .badge{margin-top:16px;display:inline-flex;align-items:center;gap:10px;
+  .logo{width:280px;height:280px;display:block;margin:-38px -18px -42px}
+  .divider{width:2px;height:118px;background:rgba(201,164,76,.7);border-radius:2px}
+  .ia{width:168px;display:block}
+  .name{font-family:Tajawal;font-weight:800;font-size:61px;line-height:1.25;margin-top:16px;white-space:nowrap;letter-spacing:0}
+  .badge{margin-top:26px;display:inline-flex;align-items:center;gap:10px;
          background:linear-gradient(180deg,#F1DA95 0%,#DDBC66 40%,#C9A44C 62%,#AE8B34 100%);color:var(--green);border-radius:999px;padding:9px 24px 11px;
          position:relative;overflow:hidden;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(90,70,20,.28),0 4px 12px rgba(0,0,0,.25);
-         font-family:Tajawal;font-weight:700;font-size:25px;line-height:1.3;white-space:nowrap}
-  .badge svg{width:28px;height:28px;flex:none}
-  .services{margin-top:14px;font-family:Tajawal;font-weight:500;font-size:35px;line-height:1.4;color:var(--light);white-space:nowrap}
+         font-family:Tajawal;font-weight:700;font-size:28.5px;line-height:1.3;white-space:nowrap}
+  .badge svg{width:32px;height:32px;flex:none}
+  .services{margin-top:24px;font-family:Tajawal;font-weight:500;font-size:40px;line-height:1.4;color:var(--light);white-space:nowrap}
   .services .dot{color:var(--gold);margin:0 12px}
-  .rule{width:420px;height:1px;background:rgba(201,164,76,.55);margin:14px 0 12px}
-  .phones{display:flex;flex-direction:column;align-items:flex-start;gap:6px;direction:ltr}
-  .ph .ics{display:flex;gap:8px;align-items:center}.ph .ics svg{width:36px;height:36px;fill:#fff}
+  .rule{width:480px;height:1px;background:rgba(201,164,76,.55);margin:26px 0 22px}
+  .phones{display:flex;flex-direction:column;align-items:flex-start;gap:16px;direction:ltr}
+  .ph .ics{display:flex;gap:8px;align-items:center}.ph .ics svg{width:41px;height:41px;fill:#fff}
   .ph{display:flex;align-items:center;gap:14px;direction:ltr;white-space:nowrap}
-  .ph b{font-family:Tajawal;font-weight:700;font-size:47px;line-height:1.12;color:#fff;word-spacing:-5px;letter-spacing:1px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+  .ph b{font-family:Tajawal;font-weight:700;font-size:54px;line-height:1.12;color:#fff;word-spacing:-6px;letter-spacing:1px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
   .ph-old{
         background:linear-gradient(180deg,#F6E3A8 0%,#E0BF68 45%,#C9A44C 70%,#A8862F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
         filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
@@ -77,14 +78,14 @@
   .rule{background:linear-gradient(90deg,rgba(201,164,76,0),#C9A44C 50%,rgba(201,164,76,0))!important}
   .panel::after{content:""}
   .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 22%,rgba(255,255,255,0) 38%);clip-path:polygon(0 var(--tl),100% var(--tr),100% 100%,0 100%)}
-  .addr{margin-top:10px;display:inline-flex;align-items:center;gap:8px;
-        font-family:Tajawal;font-weight:500;font-size:29px;line-height:1.5;color:rgba(233,242,234,.9);white-space:nowrap}
-  .addr svg{width:26px;height:26px;flex:none;color:var(--gold)}
-  .social{margin-top:12px;display:flex;align-items:center;gap:12px;direction:ltr}
-  .social .ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  .addr{margin-top:22px;display:inline-flex;align-items:center;gap:8px;
+        font-family:Tajawal;font-weight:500;font-size:33px;line-height:1.5;color:rgba(233,242,234,.9);white-space:nowrap}
+  .addr svg{width:30px;height:30px;flex:none;color:var(--gold)}
+  .social{margin-top:22px;display:flex;align-items:center;gap:12px;direction:ltr}
+  .social .ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
      background:linear-gradient(180deg,#F1DA95 0%,#D9B85F 45%,#B8943C 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(0,0,0,.25)}
-  .social .ic svg{width:26px;height:26px;fill:#0E4D2C}
-  .social .un{margin-left:6px;font-family:Tajawal;font-weight:700;font-size:38px;letter-spacing:.5px;color:#fff}
+  .social .ic svg{width:29px;height:29px;fill:#0E4D2C}
+  .social .un{margin-left:6px;font-family:Tajawal;font-weight:700;font-size:43px;letter-spacing:.5px;color:#fff}
   .social .un i{font-style:normal;color:#E2C67A}
 </style>
 </head>
@@ -95,8 +96,7 @@
   <svg class="waves" id="waves" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
   <div class="panel"></div>
   <div class="sheen"></div>
-  <div class="stripe-mid"></div>
-  <div class="stripe-gold"></div>
+  <svg class="sep" id="sep" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
 
   <div class="content">
     <div class="logos">
@@ -129,7 +129,7 @@
 (function(){
   const NS='http://www.w3.org/2000/svg', svg=document.getElementById('waves');
   let seed=20261215; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
-  const X0=-30, X1=1110, Y=336, TAU=2*Math.PI;
+  const X0=-30, X1=1110, Y=226, TAU=2*Math.PI;
   const base=[{c:'rgb(30,107,58)',w:5},{c:'#D7B463',w:5},{c:'#FFFFFF',w:4}];
   const smooth=n=>{const cs=Array.from({length:n},(_,j)=>({L:260+rnd()*700,p:rnd()*TAU,a:1/(j+1)}));const t=cs.reduce((s,c)=>s+c.a,0);return x=>cs.reduce((s,c)=>s+c.a*Math.sin(TAU*(x-X0)/c.L+c.p),0)/t};
   // إيقاع الضفيرة متغير: الطور يتراكم بسرعة تختلف على الطول
@@ -161,6 +161,40 @@
     g.appendChild(line(top,'url(#'+id+')'));g.appendChild(line(top,'url(#'+id+')'));
   });
   window.__cross=cr.length;
+})();
+</script>
+<script>
+// الفاصل بين الصورة والأخضر: ثلاثة خطوط متموجة (أخضر وذهبي وأبيض) مجدولة، واللوح الأخضر يتبع تموجها
+(function(){
+  const NS='http://www.w3.org/2000/svg', svg=document.getElementById('sep');
+  let seed=20261216; const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+  const X0=-20, X1=1100, TAU=2*Math.PI, TL=860, TR=760;
+  const cols=[{c:'#2F8A4C',w:9},{c:'#D7B463',w:9},{c:'#FFFFFF',w:7}];
+  const smooth=n=>{const cs=Array.from({length:n},(_,j)=>({L:260+rnd()*700,p:rnd()*TAU,a:1/(j+1)}));const t=cs.reduce((s,c)=>s+c.a,0);return x=>cs.reduce((s,c)=>s+c.a*Math.sin(TAU*(x-X0)/c.L+c.p),0)/t};
+  const rate=smooth(3), amp=smooth(3), mean=smooth(2);
+  const ph=[0]; for(let x=X0+1;x<=X1;x++) ph.push(ph[ph.length-1]+TAU/470*(1+0.4*rate(x)));
+  const own=cols.map(()=>smooth(3));
+  const mid=x=>TL+(TR-TL)*x/1080+12*mean(x);
+  const y=(k,x)=>{const i=Math.max(0,Math.min(ph.length-1,Math.round(x-X0)));return mid(x)+(15+6*amp(x))*Math.sin(ph[i]+k*TAU/3)+4*own[k](x)};
+  // حافة اللوح الأخضر تمر تحت مركز الضفيرة قليلاً فلا تظهر فجوة
+  const pts=[];for(let x=0;x<=1080;x+=6)pts.push(x+'px '+(mid(x)+2).toFixed(1)+'px');
+  const clip='polygon('+pts.join(',')+',1080px 1920px,0 1920px)';
+  document.querySelectorAll('.panel,.sheen').forEach(e=>e.style.clipPath=clip);
+  const d=k=>{let s='';for(let x=X0;x<=X1;x+=2)s+=(x===X0?'M':'L')+x+' '+y(k,x).toFixed(2)+' ';return s};
+  const cr=[];for(let a=0;a<3;a++)for(let b=a+1;b<3;b++){let prev=y(a,X0)-y(b,X0);for(let x=X0+1;x<=X1;x++){const v=y(a,x)-y(b,x);if(Math.sign(v)!==Math.sign(prev))cr.push({x,a,b});prev=v}}
+  cr.sort((p,q)=>p.x-q.x);
+  let defs='<defs>';
+  const g=document.createElementNS(NS,'g');
+  const line=(k,clip)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d(k));p.setAttribute('fill','none');p.setAttribute('stroke',cols[k].c);p.setAttribute('stroke-width',cols[k].w);p.setAttribute('stroke-linecap','round');if(clip)p.setAttribute('clip-path',clip);return p};
+  [0,1,2].forEach(k=>g.appendChild(line(k)));
+  const last=[0,0,0];
+  cr.forEach((c,i)=>{
+    const top=(last[c.a]<=0&&last[c.b]>=0)?c.a:(last[c.b]<=0&&last[c.a]>=0)?c.b:(last[c.a]<last[c.b]?c.a:c.b);
+    const bot=top===c.a?c.b:c.a; last[top]=1; last[bot]=-1;
+    defs+='<clipPath id="sc'+i+'"><rect x="'+(c.x-24)+'" y="0" width="48" height="1920"/></clipPath>';
+    g.appendChild(line(top,'url(#sc'+i+')'));
+  });
+  svg.innerHTML=defs+'</defs>'; svg.appendChild(g);
 })();
 </script>
 </body>
