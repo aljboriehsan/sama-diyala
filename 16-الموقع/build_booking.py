@@ -23,4 +23,7 @@ css = (".hrow{grid-template-columns:var(--lw) minmax(0,1fr) minmax(var(--lw),aut
        ".hlang{position:absolute;top:8px;inset-inline-end:max(5vw,16px);min-height:28px;padding:2px 10px;font-size:12px}}")
 s, n = re.subn(r'</style>', css + '</style>', s, count=1)
 assert n == 1
+# البطاقات والفيزا غير معروضة هنا، فتُفرَّغ قوائمها حتى لا تُضمَّن صورها
+s, n = re.subn(r'const offers=\[.*?\n\];\nconst visas=\[.*?\n\];', 'const offers=[];\nconst visas=[];', s, count=1, flags=re.S)
+assert n == 1, 'لم يُعثر على: قوائم البطاقات'
 embed(s, 'samaa-diyala-booking.html')

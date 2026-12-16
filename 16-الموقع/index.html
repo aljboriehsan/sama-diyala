@@ -382,7 +382,7 @@ s4h:'الإصدار للمكاتب',s4p:'إصدار تذاكر العراقية 
 offH:'لمكاتب السفر والسياحة',offP:'يمكنكم الإصدار الآن على تذاكر الخطوط الجوية العراقية من الوكيل العام مباشرة.',bigS:'عمولة الإصدار على تذاكر الخطوط الجوية العراقية',
 ctH:'تواصل معنا',ctP:'بالواتساب أو الاتصال على أي رقم، أو زورونا في المكتب.',addr:'ديالى – بعقوبة، قرب كراج البحيرة',
 officeAlt:'صالة مكتب سماء ديالى وجدار الخطوط الجوية العراقية',footName:'شركة سماء ديالى للسفر والسياحة',footNote:'نموذج أولي للمراجعة · كانون الأول 2026',
-fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask:'اسأل عن العرض',apply:'قدّم على الفيزا',fromP:'ابتداءً من',perP:'السعر للشخص',onReq:'السعر عند التواصل',iqd:'د.ع',
+fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask:'اسأل عن العرض',apply:'قدّم على الفيزا',fromP:'ابتداءً من',perP:'السعر للشخص',onReq:'اسأل عن السعر',iqd:'د.ع',
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
 offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: '},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
@@ -404,7 +404,7 @@ s4h:'Ticketing for agencies',s4p:'Iraqi Airways ticketing for travel agencies wi
 offH:'For travel agencies',offP:'You can issue Iraqi Airways tickets now, directly from the General Agent.',bigS:'Ticketing commission on Iraqi Airways tickets',
 ctH:'Contact us',ctP:'WhatsApp or call any of our numbers, or visit our office.',addr:'Baqubah, Diyala – near Al-Buhaira Garage',
 officeAlt:'Samaa Diyala office hall and the Iraqi Airways wall',footName:'Samaa Diyala Travel & Tourism',footNote:'Prototype for review · December 2026',
-fab:'Message us on WhatsApp',waL:'WhatsApp',callL:'Call',ask:'Ask about this offer',apply:'Apply for this visa',fromP:'From',perP:'Per person',onReq:'Price on request',iqd:'IQD',
+fab:'Message us on WhatsApp',waL:'WhatsApp',callL:'Call',ask:'Ask about this offer',apply:'Apply for this visa',fromP:'From',perP:'Per person',onReq:'Ask for price',iqd:'IQD',
 hello:'Hello, I would like to book a flight:',mFrom:'- From: ',mTo:'- To: ',mType:'- Trip: ',mDep:'- Departure: ',mRet:'- Return: ',mPax:'- Passengers: ',flex:'(flexible)',sep:', ',
 offerMsg:'Hello, I would like details about: ',visaMsg:'Hello, I would like to apply for: '}
 };
@@ -420,18 +420,20 @@ const WAI='<svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg
 
 /* ---------- العروض والفيزا ---------- */
 const offers=[
- {img:'assets/istanbul.jpg',code:'BGW → IST',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في إسطنبول',en:'New Year in Istanbul'},
-  items:{ar:['4 أو 5 أو 6 أو 8 أيام','على متن طيران فلاي بغداد','فنادق 3 و4 نجوم'],en:['4, 5, 6 or 8 days','On Fly Baghdad','3- and 4-star hotels']},price:725000,from:true},
- {img:'assets/georgia.jpg',code:'BGW → TBS',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في جورجيا',en:'New Year in Georgia'},
-  items:{ar:['تبليسي وباتومي، 8 أيام','الانطلاق 26 كانون الأول','على متن الخطوط الجوية العراقية','يشمل التذاكر والفيزا والفنادق','برنامج الجولات اختياري'],en:['Tbilisi and Batumi, 8 days','Departs 26 December','On Iraqi Airways','Flights, visa and hotels included','Optional tours package']},price:1680000},
- {img:'assets/beirut.jpg',code:'BGW → BEY',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في بيروت',en:'New Year in Beirut'},
-  items:{ar:['من 4 إلى 8 أيام','طيران مباشر على طيران أور','فنادق في الحمرا والروشة'],en:['4 to 8 days','Direct flight on UR Airlines','Hotels in Hamra and Raouche']},price:700000,from:true},
- {img:'assets/malaysia.jpg',code:'BGW → KUL',tag:{ar:'رأس السنة',en:'New Year'},title:{ar:'رأس السنة في ماليزيا',en:'New Year in Malaysia'},
-  items:{ar:['10 أيام و8 ليالٍ','على متن الخطوط الجوية العراقية','فندق 5 نجوم في كوالالمبور','يشمل التذاكر والاستقبال والتوديع'],en:['10 days, 8 nights','On Iraqi Airways','5-star hotel in Kuala Lumpur','Flights and airport transfers included']}},
- {art:'IST → ALY',code:'IST → ALY → IST',tag:{ar:'رحلة بحرية',en:'Cruise'},title:{ar:'رحلة بحرية من إسطنبول',en:'Cruise from Istanbul'},
-  items:{ar:['8 أيام و7 ليالٍ على سفينة أرويا','إسطنبول، الإسكندرية، مرمريس، كوشاداسي','الرحلة القادمة 19 كانون الأول'],en:['8 days, 7 nights on the Aroya','Istanbul, Alexandria, Marmaris, Kusadasi','Next sailing 19 December']},price:960000,from:true},
- {art:'NJF → KIH',code:'NJF → KIH',tag:{ar:'رحلة سياحية',en:'Holiday'},title:{ar:'جزيرة كيش',en:'Kish Island'},
-  items:{ar:['5 أو 8 أيام، الانطلاق من النجف','على الخطوط الإيرانية','فنادق 4 و5 نجوم'],en:['5 or 8 days from Najaf','On Iran Airlines','4- and 5-star hotels']},price:450000,from:true}
+ {"img": "assets/kish.jpg", "code": "NJF → KIH", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "جزيرة كيش", "en": "Kish Island"}, "items": {"ar": ["4 أو 5 أو 8 أيام، الانطلاق من النجف", "على الخطوط الإيرانية", "فنادق 4 نجوم", "برنامج رأس السنة متوفر"], "en": ["4, 5 or 8 days from Najaf", "On Iran Airlines", "4-star hotels", "New Year program available"]}, "price": 450000, "from": true},
+ {"img": "assets/beirut.jpg", "code": "BGW → BEY", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "بيروت", "en": "Beirut"}, "items": {"ar": ["من 4 إلى 8 أيام", "على الخطوط الجوية العراقية أو طيران أور", "يشمل التذكرة والفندق مع الإفطار والاستقبال والتوديع", "برنامج رأس السنة متوفر"], "en": ["4 to 8 days", "On Iraqi Airways or UR Airlines", "Flight, hotel with breakfast and airport transfers", "New Year program available"]}, "price": 535000, "from": true},
+ {"img": "assets/istanbul.jpg", "code": "BGW → IST", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "إسطنبول", "en": "Istanbul"}, "items": {"ar": ["من 4 إلى 15 يوماً", "على طيران فلاي بغداد أو الخطوط الجوية العراقية", "برنامج رأس السنة متوفر"], "en": ["4 to 15 days", "On Fly Baghdad or Iraqi Airways", "New Year program available"]}, "price": 565000, "from": true},
+ {"img": "assets/muscat.jpg", "code": "BGW → MCT", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "مسقط", "en": "Muscat"}, "items": {"ar": ["4 أو 5 أو 6 أو 8 أيام", "على طيران السلام، مباشر من بغداد", "يشمل الفيزا والتذاكر والفندق والاستقبال والتوديع", "برنامج رأس السنة متوفر"], "en": ["4, 5, 6 or 8 days", "On SalamAir, direct from Baghdad", "Visa, flights, hotel and airport transfers", "New Year program available"]}, "price": 640000, "from": true},
+ {"img": "assets/dubai.jpg", "code": "BGW → DXB", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "دبي", "en": "Dubai"}, "items": {"ar": ["4 أو 5 أو 8 أيام", "على طيران فلاي بغداد، مباشر من بغداد", "فنادق في منطقة ديرة", "برنامج رأس السنة متوفر"], "en": ["4, 5 or 8 days", "On Fly Baghdad, direct from Baghdad", "Hotels in Deira", "New Year program available"]}, "price": 860000, "from": true},
+ {"img": "assets/trabzon.jpg", "code": "BGW → TZX", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "طرابزون وإسطنبول", "en": "Trabzon and Istanbul"}, "items": {"ar": ["8 أو 10 أو 11 أو 15 يوماً", "ليالٍ في طرابزون وليالٍ في إسطنبول", "على طيران فلاي بغداد"], "en": ["8, 10, 11 or 15 days", "Nights in Trabzon and in Istanbul", "On Fly Baghdad"]}, "price": 1100000, "from": true},
+ {"img": "assets/supercup.jpg", "code": "BGW → IST", "tag": {"ar": "كرة القدم", "en": "Football"}, "title": {"ar": "كأس السوبر الإسباني", "en": "Spanish Super Cup"}, "items": {"ar": ["8 أو 10 أو 15 يوماً في إسطنبول", "الانطلاق من 27 كانون الثاني 2027", "على الخطوط الجوية العراقية", "تذاكر المباراة عند التواصل"], "en": ["8, 10 or 15 days in Istanbul", "Departures from 27 January 2027", "On Iraqi Airways", "Match tickets on request"]}, "price": 1100000, "from": true},
+ {"img": "assets/cruise.jpg", "code": "CAI → IST", "tag": {"ar": "رحلة بحرية", "en": "Cruise"}, "title": {"ar": "رحلة بحرية من القاهرة إلى إسطنبول", "en": "Cruise from Cairo to Istanbul"}, "items": {"ar": ["8 أو 10 أيام", "القاهرة، الإسكندرية، مرمريس، كوشاداسي، إسطنبول", "على الخطوط الجوية العراقية", "يشمل الطيران والسفينة والاستقبال والتوديع"], "en": ["8 or 10 days", "Cairo, Alexandria, Marmaris, Kusadasi, Istanbul", "On Iraqi Airways", "Flights, cruise and airport transfers"]}, "price": 2250000, "from": true},
+ {"img": "assets/maldives.jpg", "code": "BGW → MLE", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "جزر المالديف", "en": "Maldives"}, "items": {"ar": ["5 أيام و4 ليالٍ، كل سبت", "على طيران العربية", "يشمل الطيران والمنتجع والوجبات والنقل بالقارب"], "en": ["5 days, 4 nights, every Saturday", "On Air Arabia", "Flights, resort, meals and boat transfers"]}, "price": 3025000, "from": true},
+ {"img": "assets/cairo.jpg", "code": "BGW → CAI", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "القاهرة", "en": "Cairo"}, "items": {"ar": ["8 أيام و7 ليالٍ، كل سبت", "على الخطوط الجوية العراقية", "فنادق 3 و4 نجوم"], "en": ["8 days, 7 nights, every Saturday", "On Iraqi Airways", "3- and 4-star hotels"]}},
+ {"img": "assets/sharm.jpg", "code": "BGW → SSH", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "شرم الشيخ", "en": "Sharm El Sheikh"}, "items": {"ar": ["8 أيام، كل خميس", "على الخطوط الجوية العراقية، مباشر", "منتجعات 4 و5 نجوم", "برنامج رأس السنة متوفر"], "en": ["8 days, every Thursday", "On Iraqi Airways, direct", "4- and 5-star resorts", "New Year program available"]}},
+ {"img": "assets/hurghada.jpg", "code": "BGW → HRG", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "الغردقة", "en": "Hurghada"}, "items": {"ar": ["8 أيام", "منتجعات 4 و5 نجوم مع 3 وجبات", "يشمل الاستقبال والتوديع", "الطيران حسب الطلب"], "en": ["8 days", "4- and 5-star resorts with 3 meals", "Airport transfers included", "Flights on request"]}},
+ {"img": "assets/bangkok.jpg", "code": "BGW → BKK", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "تايلند", "en": "Thailand"}, "items": {"ar": ["بانكوك، أو بانكوك وبوكيت", "10 أو 12 يوماً", "على طيران العربية", "برنامج رأس السنة متوفر"], "en": ["Bangkok, or Bangkok and Phuket", "10 or 12 days", "On Air Arabia", "New Year program available"]}},
+ {"img": "assets/malaysia.jpg", "code": "BGW → KUL", "tag": {"ar": "برنامج سياحي", "en": "Holiday"}, "title": {"ar": "ماليزيا", "en": "Malaysia"}, "items": {"ar": ["10 أيام و8 ليالٍ", "على الخطوط الجوية العراقية", "يشمل التذاكر والاستقبال والتوديع", "برنامج رأس السنة متوفر"], "en": ["10 days, 8 nights", "On Iraqi Airways", "Flights and airport transfers included", "New Year program available"]}}
 ];
 const visas=[
  {img:'assets/petra.jpg',code:'IRQ → JOR',title:{ar:'فيزا الأردن',en:'Jordan visa'},
@@ -450,7 +452,7 @@ function renderCards(){
    <div class="code">${esc(o.code)}</div>
    <h3>${esc(o.title[lang])}</h3>
    <ul>${o.items[lang].map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
-   <div class="price"><small>${o.price?(o.from?t('fromP'):t('perP')):t('onReq')}</small><b>${o.price?money(o.price):''}</b></div>
+   <div class="price"><small>${o.price?(o.from?t('fromP'):t('perP')):''}</small><b>${o.price?money(o.price):t('onReq')}</b></div>
    <a class="btn wa" href="${wa(t('offerMsg')+o.title[lang])}" target="_blank" rel="noopener">${WAI}${t('ask')}</a>
   </div>
  </article>`).join('');
