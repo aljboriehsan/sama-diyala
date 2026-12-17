@@ -8,18 +8,19 @@ import subprocess, os, json
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(os.path.dirname(D))
 L = os.path.join(R, '14-الفيديو/مقاطع/المكتب')
 FPS, W, H = 30, 1080, 1920
-VO = os.path.join(D, 'صوت/الفويس أوفر 2 - الأصل مع إزالة الضجيج فقط.wav')   # 2nd recording as recorded: light afftdn + 5 dB gain only (Ihsan rejected the de-reverb/compression chain)
-VO_SS, VO_AT = 1.05, 0.35   # skip the lead-in of the file; the voice starts 0.35 s into the video (first frame is the full façade)
-VO_LAST = 21.43             # end of the last word, in file time
+VO = os.path.join(D, 'صوت/الفويس أوفر 3 - ElevenLabs Osama.mp3')   # 3rd voice-over (17 Dec 2026): ElevenLabs, voice Osama, script with pronunciation marks; the 2nd recording version is kept in 'build_vo - الفويس أوفر 2.py'
+VO_GAIN = 1.6               # dB, brings it to the level of the 2nd recording (~-20 LUFS)
+VO_SS, VO_AT = 0.0, 0.30    # the voice starts 0.09 s into the file, so ~0.39 s into the video (first frame is the full façade)
+VO_LAST = 20.29             # end of the last word, in file time
 # (clip, start, dur, gain dB, blur boxes, source end for a slowed tail)
 segs = [
- ('المكتب - الواجهة من الخارج والدخول.mov',  0.00, 6.6, 0,  []),     # "تذكرتك تطلع بدقيقة، من شركة سماء ديالى…" (cut in the pause 6.39–6.92)
+ ('المكتب - الواجهة من الخارج والدخول.mov',  0.00, 7.45, 0, []),     # "تذكرتك تطلع بدقيقة، من شركة سماء ديالى…" (cut in the pause 7.22–7.75)
  ('المكتب - الحجز على الكيبورد.mov',         0.60, 1.0, 10, [('mask', 'عناصر/قناع الشاشة.png', 20)]),  # "حجزك مضمون…"
  ('المكتب - الطابعة تخرج التذكرة.mov',      0.25, 0.85, 6, [(400, 1030, 420, 280, 7)]),
- ('المكتب - ختم التذكرة.mov',               0.95, 0.9, 7,  [(330, 630, 440, 140, 6), (160, 770, 790, 150, 6)]),
- ('المكتب - وضع التذكرة في الغلاف.mov',     2.20, 1.6, 11, []),     # "شرّفنا بموقع الشركة…" (from 9.35)
- ('المكتب - تسليم التذكرة للزبون.mov',      0.00, 2.4, 11, []),
- ('المكتب - جولة في القاعة وجدار العراقية (بديلة).mov', 0.00, 3.5, 4, []),   # "أو احجز وادفع وانت ببيتك…" (13.35–16.85)
+ ('المكتب - ختم التذكرة.mov',               0.95, 0.95, 7,  [(330, 630, 440, 140, 6), (160, 770, 790, 150, 6)]),
+ ('المكتب - وضع التذكرة في الغلاف.mov',     2.20, 1.6, 11, []),     # "شرّفنا بموقع الشركة…" (from 10.25, pause 9.98–10.51)
+ ('المكتب - تسليم التذكرة للزبون.mov',      0.00, 1.95, 11, []),
+ ('المكتب - جولة في القاعة وجدار العراقية (بديلة).mov', 0.00, 3.5, 4, []),   # "أو احجز وادفع وانت ببيتك…" (13.8–17.3; pause 16.77–17.35)
 ]
 t_end = sum(s[2] for s in segs)                    # end card starts here (17.5 s), under "تواصل ويانا…"
 vo_len = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', VO], capture_output=True, text=True).stdout)
@@ -27,11 +28,11 @@ total = round(VO_AT + VO_LAST - VO_SS + 1.6, 2)     # 1.6 s of end card after th
 EC = round(total - t_end, 2)
 segs.append(('المكتب - جولة في القاعة وجدار العراقية (بديلة).mov', 3.50, EC, 4, [], 8.75))   # rest of the pan, slightly slowed, under the end card
 # captions: (start, end, text) in video time = voice-over phrase times + VO_AT
-CAPS = [   # video time = file time - 0.70
- (3.00, 6.45, 'من شركة سماء ديالى<br>الوكيل العام للخطوط الجوية العراقية في ديالى'),
- (6.88, 9.20, 'حجزك مضمون، وبالأسعار الرسمية'),
- (9.55, 13.30, 'شرّفنا بموقع الشركة في بعقوبة<br>قرب كراج البحيرة'),
- (13.45, 16.70, 'أو احجز وادفع وانت ببيتك<br>من أي محافظة'),
+CAPS = [   # video time = file time + 0.30
+ (3.00, 7.30, 'من شركة سماء ديالى، الوكيل العام<br>للخطوط الجوية العراقية في محافظة ديالى'),
+ (7.70, 10.15, 'حجزك مضمون، وبالأسعار الرسمية'),
+ (10.45, 13.70, 'شرّفنا بموقع الشركة في بعقوبة<br>قرب كراج البحيرة'),
+ (14.00, 16.95, 'أو احجز وادفع وانت ببيتك<br>من أي محافظة'),
 ]
 MUSIC = os.path.join(R, '14-الفيديو/موسيقى/lexin_music-inspiring-cinematic-ambient-116199.mp3'); M_START = 5.0   # calm ambient bed under the voice (asked by Ihsan)
 CACHE = os.path.join(D, '.cache'); os.makedirs(CACHE, exist_ok=True)
@@ -107,7 +108,7 @@ fv.append(f"[{cur}][ec]overlay=0:0:eof_action=repeat,format=yuv420p[vout]")
 
 vo_end = VO_AT + VO_LAST - VO_SS
 fa.append(f"[orig]volume=0.32[od]")                                         # office sounds low under the voice
-fa.append(f'[{vo_i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(VO_AT*1000)}|{int(VO_AT*1000)},volume=1.0[vo]')
+fa.append(f'[{vo_i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(VO_AT*1000)}|{int(VO_AT*1000)},volume={VO_GAIN}dB[vo]')
 fa.append(f"[{mus_i}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.8,"
           f"volume='if(lt(t,{vo_end:.2f}),0.15,0.15+0.3*min(1,(t-{vo_end:.2f})/0.6))':eval=frame,afade=t=out:st={total-1.4:.2f}:d=1.4[mu]")   # audible calm bed under the voice (~-24 LUFS), rises after the last word, fades out at the end
 fa.append('[od][vo][mu]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.89[aout]')
