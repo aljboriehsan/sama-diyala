@@ -10,21 +10,20 @@ V=[
  dict(key='مسقط', title='تأشيرة مسقط', img='صور الريل (أرسلها إحسان)/مسقط - المدينة والبحر.jpg', pos='50% 62%',
       opts=[('10 أيام','الإصدار خلال 1 إلى 3 أيام عمل',40000),('30 يوماً','الإصدار خلال 1 إلى 3 أيام عمل',110000)]),
  dict(key='الأردن', title='تأشيرة الأردن', img='الأردن - الخزنة في البتراء نهاراً (الأصل).jpg', pos='50% 40%',
-      opts=[('إلكترونية','12 إلى 14 يوماً',45000),('عادية','8 إلى 10 أيام عمل',65000),('متعددة الدخول لسنة','20 إلى 25 يوم عمل',80000),
-            ('سريعة','6 أيام عمل',95000),('عاجلة','5 أيام عمل',115000),('فورية','خلال 24 ساعة',215000)]),
+      opts=[('الفيزا الإلكترونية','الإصدار خلال 12 إلى 14 يوماً',40000)]),
  dict(key='تايلند', title='تأشيرة تايلند', img='بانكوك - معبد وات أرون (أرسلها إحسان).jpg', pos='50% 45%',
       opts=[('عادية','20 إلى 25 يوم عمل',90000),('سريعة','7 إلى 10 أيام',180000),('عاجلة','خلال 48 ساعة',265000)]),
  dict(key='مصر', title='تأشيرة مصر', img='مصر - الأهرامات والجمل بسماء زرقاء (أرسلها إحسان).png', pos='50% 58%',
-      opts=[('الفيزا','خلال 24 ساعة',120000),('موافقة باركود','3 إلى 5 أيام عمل',195000)]),
+      opts=[('الفيزا','الإصدار خلال 24 ساعة',120000)]),
  dict(key='دبي', title='تأشيرة دبي', img='دبي - برج خليفة عند الغروب (الأصل).jpg', pos='50% 70%',
-      opts=[('شهر، دخول واحد','الإصدار خلال 1 إلى 3 أيام عمل',135000),('شهر، متعدد الدخول','الإصدار خلال 1 إلى 3 أيام عمل',215000),
-            ('شهران، دخول واحد','الإصدار خلال 1 إلى 3 أيام عمل',215000),('شهران، متعدد الدخول','الإصدار خلال 1 إلى 3 أيام عمل',335000)]),
+      big=135000, frm=False, suf='للبالغ',
+      opts=[('البالغ','شهر، الإصدار خلال 1 إلى 3 أيام عمل',135000),('الطفل','شهر، الإصدار خلال 1 إلى 3 أيام عمل',35000)]),
 ]
 N=len(V)+1
 pages=[]
 
 # 1 — cover
-rows=''.join(f'<div class="r"><span class="d">{v["key"]}</span><span class="p"><small>ابتداءً من</small>{money(v["opts"][0][2])} <em>د.ع</em></span></div>' for v in V)
+rows=''.join(f'<div class="r"><span class="d">{v["key"]}</span><span class="p">{'<small>ابتداءً من</small>' if v.get('frm',len(v['opts'])>1) else ''}{money(v.get('big',v['opts'][0][2]))} <em>د.ع</em>{('<small>'+v['suf']+'</small>') if v.get('suf') else ''}</span></div>' for v in V)
 pages.append(page(f'''<div class="s cov">{brand(True)}<div class="pg" style="color:{GOLD}">1/{N}</div>
 <div class="k">فيزا سفرك</div>
 <div class="t">تأشيرتك <span>من عندنا</span></div>
@@ -49,8 +48,8 @@ pages.append(page(f'''<div class="s cov">{brand(True)}<div class="pg" style="col
 
 # 2..6 — one slide per visa
 for i,v in enumerate(V, start=2):
-    many=len(v['opts'])>1
-    lo=v['opts'][0][2]
+    many=v.get('frm',len(v['opts'])>1)
+    lo=v.get('big',v['opts'][0][2])
     opts=''.join(f'<div class="o"><div class="on"><b>{n}</b><small>{d}</small></div><div class="op">{money(p)} <em>د.ع</em></div></div>' for n,d,p in v['opts'])
     k=len(v['opts'])
     rh=86 if k>4 else 100
@@ -58,7 +57,7 @@ for i,v in enumerate(V, start=2):
     pages.append(page(f'''<div class="s vs"><div class="ph" style="height:{ph}px;background-image:url('{PHOTOS}{v["img"]}');background-position:{v["pos"]}"></div>
 <div class="shade" style="height:{ph}px"></div>{brand(True)}<div class="pg" style="color:#fff">{i}/{N}</div>
 <div class="ti" style="top:{top-262}px">{v["title"]}</div>
-<div class="pr" style="top:{top-128}px">{'<small>ابتداءً من</small>' if many else ''}<b>{money(lo)}</b><em>د.ع</em></div>
+<div class="pr" style="top:{top-128}px">{'<small>ابتداءً من</small>' if many else ''}<b>{money(lo)}</b><em>د.ع</em>{('<small>'+v['suf']+'</small>') if v.get('suf') else ''}</div>
 <div class="card" style="top:{top}px"><div class="ch"><span>نوع التأشيرة</span><span>السعر للشخص</span></div>{opts}</div>
 {numbers(True, bg=G)}</div>''', f'''
 .vs{{background:{G}}}
