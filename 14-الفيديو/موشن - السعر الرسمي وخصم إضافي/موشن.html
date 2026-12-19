@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>السعر الرسمي وخصم إضافي</title>
+<style>
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--dgold:#A8862F;--light:#E9F2EA;--red:#C0392B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:var(--green);background:#fff}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 85% 60% at 50% 45%,#FFFFFF 0%,#F6FAF6 55%,#E4EFE6 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.09) 0 3px,transparent 3px 90px)}
+.abs{position:absolute}
+.stripes{left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:#3E9A57}
+.top{left:0;right:0;top:150px;display:flex;justify-content:center;align-items:center;gap:14px}
+.top img{height:64px} .top b{font-weight:800;font-size:48px;transform:translateY(3px)}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 44px 20px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);font-weight:800;font-size:54px;white-space:nowrap;box-shadow:0 12px 28px rgba(14,77,44,.22),inset 0 2px 0 rgba(255,255,255,.6)}
+.cen{left:0;right:0;display:flex;justify-content:center}
+.sh{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;pointer-events:none;border-radius:inherit}
+/* hook */
+#hook{left:0;right:0;top:600px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#hook .a{font-weight:800;font-size:150px;line-height:1.1}
+#hook .b{font-weight:800;font-size:124px;line-height:1.15}
+#hstamp{margin-top:56px;position:relative}
+#hstamp .pill{font-size:84px;padding:20px 64px 30px;transform:rotate(-4deg)}
+#ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:6px solid var(--gold)}
+#arc{left:0;top:330px;width:1080px;height:260px}
+/* cards */
+#hdr{left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#hdr img{height:96px;margin-bottom:14px}
+#hdr .k{font-weight:800;font-size:62px;color:var(--dgold)}
+#hdr .t{font-weight:800;font-size:58px;margin-top:4px}
+.card{position:absolute;left:110px;top:650px;width:860px;height:650px;border-radius:44px;background:#fff;border:3px solid rgba(201,164,76,.8);box-shadow:0 30px 70px rgba(14,77,44,.18);overflow:hidden;transform-origin:50% 50%;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center}
+.card .bd{width:100%;height:120px;background:var(--green);display:flex;align-items:center;justify-content:space-between;padding:0 50px;color:#fff;direction:ltr}
+.card .bd b{font-weight:800;font-size:56px;letter-spacing:4px}
+.card .bd .ln{flex:1;margin:0 30px;height:4px;background-image:linear-gradient(90deg,var(--gold) 55%,transparent 55%);background-size:16px 4px;position:relative}
+.card .bd .ln svg{position:absolute;left:50%;top:50%;width:50px;height:50px;transform:translate(-50%,-50%) rotate(90deg);fill:var(--gold)}
+.card .nm{margin-top:34px;font-weight:800;font-size:132px;line-height:1.05}
+.card .ol{margin-top:26px;display:flex;align-items:baseline;gap:18px;color:#7D8F83}
+.card .ol i{font-style:normal;font-weight:700;font-size:34px}
+.card .ol span{position:relative;font-weight:700;font-size:64px;direction:ltr}
+.card .ol span u{position:absolute;left:-8px;right:-8px;top:52%;height:7px;border-radius:4px;background:var(--red);transform-origin:0 50%;transform:rotate(-8deg) scaleX(0)}
+.card .nw{margin-top:8px;display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+.card .nw b{font-weight:800;font-size:150px;line-height:1;color:var(--dgold);direction:ltr}
+.card .nw em{font-style:normal;font-weight:800;font-size:56px}
+.card .nt{margin-top:14px;font-weight:700;font-size:38px;color:var(--mid)}
+#rt{left:0;right:0;top:1400px;display:flex;justify-content:center}
+#dots{left:0;right:0;top:1515px;display:flex;justify-content:center;gap:16px}
+#dots i{width:18px;height:18px;border-radius:50%;background:rgba(14,77,44,.18)}
+/* agent */
+#ag{left:0;right:0;top:500px;display:flex;flex-direction:column;align-items:center}
+.lock{display:flex;align-items:center;gap:22px}
+.lock img{height:150px} .lock b{font-weight:800;font-size:112px;transform:translateY(7px)}
+.tg{margin-top:16px;display:flex;flex-direction:column;align-items:center;font-weight:500;line-height:1.35;white-space:nowrap}
+#ag .dv{margin-top:56px;width:240px;height:3px;background:var(--gold);border-radius:2px}
+#ag .bird{margin-top:44px;height:120px}
+#direct{left:0;right:0;top:1330px;display:flex;justify-content:center}
+/* phone */
+#ph-t{left:0;right:0;top:290px;text-align:center;font-weight:800;font-size:70px}
+#phone{left:210px;top:440px;width:660px;height:860px;border-radius:78px;background:linear-gradient(160deg,#1d2a24,#0a120e);box-shadow:0 40px 80px rgba(14,77,44,.3),inset 0 0 0 3px rgba(255,255,255,.08);padding:16px}
+.scr{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#EEF3EF}
+.notch{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:140px;height:34px;border-radius:18px;background:#0a120e;z-index:5}
+.hd{position:absolute;top:0;left:0;right:0;height:170px;background:var(--green);display:flex;align-items:flex-end;gap:16px;padding:0 28px 20px;z-index:4;color:#fff}
+.av{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.av img{width:52px}
+.hn{font-weight:800;font-size:36px;line-height:1.1}
+.hs{font-weight:500;font-size:21px;color:#BFD8C6;margin-top:4px;white-space:nowrap}
+.on{display:inline-block;width:11px;height:11px;border-radius:50%;background:#7BE08F;margin-left:8px}
+#chat{position:absolute;left:0;right:0;top:170px;bottom:40px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 14px;overflow:hidden}
+.w{overflow:hidden;flex:none}
+.msg{max-width:500px;padding:18px 26px 14px;border-radius:28px;font-weight:500;font-size:38px;line-height:1.4;color:#163524;box-shadow:0 2px 0 rgba(0,0,0,.06);margin-top:14px;transform-origin:bottom right}
+.me{margin-right:0;margin-left:auto;background:#F4E6BE;border-bottom-right-radius:8px}
+.us{margin-left:0;margin-right:auto;background:#fff;border-bottom-left-radius:8px;transform-origin:bottom left}
+.meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:21px;color:#6E8B77;margin-top:4px;direction:ltr}
+.meta svg{width:26px;height:16px}
+.dt{display:inline-flex;gap:9px;padding:6px 4px}
+.dt i{width:14px;height:14px;border-radius:50%;background:#8FA99A}
+.att{display:flex;align-items:center;gap:16px}
+.tk{width:110px;height:138px;border-radius:12px;background:linear-gradient(180deg,var(--green) 0 34%,#fff 34%);position:relative;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tk::after{content:"";position:absolute;left:12px;right:12px;bottom:16px;height:24px;border-radius:5px;background:var(--gold)}
+.at1{font-weight:800;font-size:38px;color:var(--green)} .at2{font-weight:500;font-size:26px;color:#6E8B77}
+#prov{left:0;right:0;top:1370px;display:flex;justify-content:center}
+/* visa */
+#vs-t{left:0;right:0;top:280px;text-align:center}
+#vs-t .a{font-weight:800;font-size:82px;line-height:1.1}
+#vs-t .b{font-weight:700;font-size:54px;color:var(--dgold);margin-top:6px}
+#pp{left:150px;top:520px;width:780px;height:760px;border-radius:14px 30px 30px 14px;background:linear-gradient(135deg,#FBF6E6,#EFE6CB);box-shadow:0 30px 70px rgba(14,77,44,.22);overflow:hidden}
+#pp::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,rgba(14,77,44,.07) 0 2px,transparent 2px 14px)}
+#pp .bn{position:absolute;right:0;top:0;bottom:0;width:34px;background:linear-gradient(90deg,#0B3F25,#14603A)}
+#pp .h{position:absolute;top:34px;left:0;right:34px;text-align:center;color:#6E8B77;font-weight:700;font-size:28px;letter-spacing:6px;direction:ltr}
+.stp{position:absolute;width:320px;height:200px;border:7px solid currentColor;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6),inset 0 0 0 7px currentColor;background:rgba(255,255,255,.25)}
+.stp .v1{font-weight:800;font-size:28px;letter-spacing:8px;direction:ltr}
+.stp .v2{font-weight:800;font-size:66px;line-height:1}
+.stp .v3{font-weight:800;font-size:36px;margin-top:4px;direction:rtl;white-space:nowrap}
+#mt{left:120px;top:1110px;width:420px;height:210px;border-radius:26px;display:flex;box-shadow:0 20px 44px rgba(14,77,44,.3);overflow:hidden;opacity:0}
+#mt .m{flex:1;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-left:3px dashed rgba(14,77,44,.3)}
+#mt .m b{font-weight:800;font-size:46px;letter-spacing:3px;direction:ltr}
+#mt .m span{font-weight:700;font-size:24px;color:#5E7F68}
+#mt .s{width:120px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);display:flex;align-items:center;justify-content:center}
+#mt .s img{width:74px}
+#one{left:0;right:0;top:1380px;display:flex;justify-content:center}
+#one .pill{font-size:50px}
+/* end */
+#end{inset:0;opacity:0}
+.ec{position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center}
+#end .lock img{height:124px} #end .lock b{font-weight:800;font-size:94px;transform:translateY(6px)}
+.e1{margin-top:86px;font-weight:800;font-size:72px;text-align:center}
+.num3{margin-top:24px;width:800px;display:flex;align-items:center;justify-content:center;gap:26px;direction:ltr;padding:18px 30px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);box-shadow:0 10px 26px rgba(14,77,44,.22),inset 0 2px 0 rgba(255,255,255,.6)}
+#n0{margin-top:50px}
+.num3 b{font-weight:800;font-size:66px;letter-spacing:1px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--green)} .iw{width:54px;height:54px} .ip{width:44px;height:44px}
+.e2{margin-top:50px;font-weight:800;font-size:58px;color:var(--dgold)}
+</style></head><body>
+<div id="S">
+  <div class="lines"></div>
+  <div class="abs top" id="top"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><b>سماء ديالى</b></div>
+
+  <!-- 0 hook -->
+  <svg class="abs" id="arc" viewBox="0 0 1080 260">
+    <defs><mask id="am" maskUnits="userSpaceOnUse"><path id="ap" d="M1000 210 Q 540 -40 80 150" fill="none" stroke="#fff" stroke-width="14"/></mask></defs>
+    <path mask="url(#am)" d="M1000 210 Q 540 -40 80 150" fill="none" stroke="#C9A44C" stroke-width="6" stroke-dasharray="16 14" stroke-linecap="round"/>
+    <g id="apl"><path d="M0 -26 L6 -8 L28 4 L28 10 L6 4 L4 20 L12 26 L12 30 L0 27 L-12 30 L-12 26 L-4 20 L-6 4 L-28 10 L-28 4 L-6 -8 Z" fill="#0E4D2C"/></g>
+  </svg>
+  <div class="abs" id="hook">
+    <div class="a" id="ha">تذكرتك</div>
+    <div class="b" id="hb">بالسعر الرسمي</div>
+    <div id="hstamp"><div id="ring"></div><span class="pill" id="hp">وبخصمٍ إضافي</span></div>
+  </div>
+
+  <!-- 1 cards -->
+  <div class="abs" id="hdr">
+    <img src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png" alt="">
+    <div class="k">خصومات جديدة</div>
+    <div class="t">على رحلات الخطوط الجوية العراقية</div>
+  </div>
+  <div id="cards"></div>
+  <div class="abs" id="rt"><span class="pill">ذهاب وإياب</span></div>
+  <div class="abs" id="dots"><i></i><i></i><i></i><i></i></div>
+
+  <!-- 2 agent -->
+  <div class="abs" id="ag">
+    <div class="lock" id="lock1"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><b>سماء ديالى</b></div>
+    <div class="tg" id="tg1"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div>
+    <div class="dv"></div>
+    <img class="bird" src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png" alt="">
+  </div>
+  <div class="abs" id="direct"><span class="pill">مباشرةً، ومن دون وسيط<i class="sh"></i></span></div>
+
+  <!-- 3 phone -->
+  <div class="abs" id="ph-t">احجز وادفع وأنت في بيتك</div>
+  <div class="abs" id="phone"><div class="scr">
+    <div class="notch"></div>
+    <div class="hd"><div class="av"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""></div>
+      <div><div class="hn">سماء ديالى</div><div class="hs"><span class="on"></span>الوكيل العام للخطوط الجوية العراقية</div></div></div>
+    <div id="chat">
+      <div class="w" id="w1"><div class="msg me">مرحبا، أريد تذكرة بغداد – إسطنبول<div class="meta">10:42 <svg viewBox="0 0 26 16" fill="none" stroke="#C9A44C" stroke-width="2.4" stroke-linecap="round"><path d="M2 9l4 4 9-10M10 12l1.5 1.5 9-10"/></svg></div></div></div>
+      <div class="w" id="w2"><div class="msg us"><span class="dt"><i></i><i></i><i></i></span></div></div>
+      <div class="w" id="w3"><div class="msg us"><div class="att"><div class="tk"></div><div><div class="at1">تذكرتك جاهزة</div><div class="at2">بغداد – إسطنبول · PDF</div></div></div><div class="meta">10:43</div></div></div>
+    </div>
+  </div></div>
+  <div class="abs" id="prov"><span class="pill">من أيّ محافظة</span></div>
+
+  <!-- 4 visa -->
+  <div class="abs" id="vs-t"><div class="a">تأشيرة الدخول</div><div class="b">أيضاً عن طريقنا</div></div>
+  <div class="abs" id="pp">
+    <div class="bn"></div><div class="h">VISAS · التأشيرات</div>
+    <div class="stp" id="st0" style="left:46px;top:110px;color:#1F6B45;--r:-8deg"><div class="v1">VISA</div><div class="v2">الأردن</div><div class="v3">40,000 د.ع</div></div>
+    <div class="stp" id="st1" style="left:390px;top:250px;color:#8E6F22;--r:7deg"><div class="v1">VISA</div><div class="v2">مصر</div><div class="v3">120,000 د.ع</div></div>
+    <div class="stp" id="st2" style="left:80px;top:420px;color:#2F7A41;--r:-4deg"><div class="v1">VISA</div><div class="v2">دبي</div><div class="v3">135,000 د.ع</div></div>
+  </div>
+  <div class="abs" id="mt"><div class="m"><b>BGW → IST</b><span>تذكرة طيران</span></div><div class="s"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""></div></div>
+  <div class="abs" id="one"><span class="pill">التأشيرة والتذكرة في مكانٍ واحد</span></div>
+
+  <!-- 5 end -->
+  <div class="abs" id="end"><div class="ec" id="ec">
+    <div class="lock" id="lock2"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><b>سماء ديالى</b></div>
+    <div class="tg" id="tg2"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div>
+    <div class="e1" id="e1">راسلنا الآن على الواتساب</div>
+    <div id="nums"></div>
+    <div class="e2" id="e2">وتذكرتك جاهزة خلال دقيقة</div>
+  </div></div>
+  <div class="abs stripes"><i></i><i></i></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+const PLANE='<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+const $=id=>document.getElementById(id);
+$('nums').innerHTML=['0774 1777 500','077 0006 9900','077 0756 4440'].map((n,i)=>'<div class="num3" id="n'+i+'"><span class="ics">'+WA+PH+'</span><b>'+n+'</b></div>').join('');
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const CARDS=[
+  {n:'إسطنبول',c:'IST',o:589000,p:570000},
+  {n:'عمّان',c:'AMM',o:596000,p:580000},
+  {n:'مسقط',c:'MCT',o:618000,p:600000},
+  {n:'غوانزو',c:'CAN',o:2672000,p:2590000,note:'مفتوحة العودة'}];
+$('cards').innerHTML=CARDS.map((d,i)=>'<div class="card" id="c'+i+'"><div class="bd"><b>BGW</b><span class="ln">'+PLANE+'</span><b>'+d.c+'</b></div>'+
+  '<div class="nm">'+d.n+'</div><div class="ol"><i>بدلاً من</i><span>'+fmt(d.o)+'<u></u></span></div>'+
+  '<div class="nw"><b id="p'+i+'">'+fmt(d.o)+'</b><em>د.ع</em></div>'+(d.note?'<div class="nt">'+d.note+'</div>':'')+'<i class="sh"></i></div>').join('');
+
+// timing (video seconds; voice-over starts at 0.3)
+const B=0.50485, K=4.0;                      // music onset lands at 4.0
+const S1=K, S2=K+20*B, S3=K+28*B, S4=K+40*B, S5=K+51*B; window.TOTAL=37.5;
+const CD=5*B;                                 // each card
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const win=(t,a,b,fi=.35,fo=.3)=>t<a||t>b?0:Math.min(E((t-a)/fi),cl((b-t)/fo));
+function show(id,a,b,dy=50,fi=.35,fo=.3,t){const el=$(id),o=win(t,a,b,fi,fo);el.style.opacity=o;
+  el.style.transform='translateY('+((1-E((t-a)/fi))*dy-(t>b-fo?E((t-b+fo)/fo)*30:0))+'px)';return o;}
+function pop(id,a,b,t,base=''){const el=$(id);el.style.opacity=t<a||t>b?0:Math.min(cl((t-a)/.12),cl((b-t)/.3));
+  el.style.transform=base+' scale('+(t<a?.6:.6+.4*back((t-a)/.4))+')';}
+function bubble(id,t0,t1,t){const w=$(id);const p=(t-t0)/.3, q=t1?(t-t1)/.2:0;
+  const on=t>=t0&&(!t1||t<t1+.2);w.style.display=on?'block':'none';if(!on)return;
+  const m=w.firstElementChild;const s=t1&&t>t1?1-E(q):back(p);m.style.transform='scale('+s+')';m.style.opacity=cl(p*3)*(t1&&t>t1?1-cl(q):1);}
+
+window.seek=function(t){
+  // top lockup: hidden on agent and end scenes
+  $('top').style.opacity=1-Math.max(win(t,S2-.1,S3,.3,.3),E((t-S5)/.4));
+  // 0 hook (fully visible from the first frame)
+  const hOut=E((t-S1+.3)/.3);
+  $('hook').style.opacity=1-hOut; $('arc').style.opacity=1-hOut;
+  $('hook').style.transform='translateY('+(-hOut*80)+'px) scale('+(1.03-.03*E(t/1.2))+')';
+  const ap=$('ap'),L=ap.getTotalLength(),pr=E(t/3.4);
+  ap.style.strokeDasharray=L;ap.style.strokeDashoffset=L*(1-pr);
+  const P=ap.getPointAtLength(L*pr),Q=ap.getPointAtLength(Math.min(L,L*pr+2));
+  $('apl').setAttribute('transform','translate('+P.x+' '+P.y+') rotate('+(Math.atan2(Q.y-P.y,Q.x-P.x)*180/Math.PI+90)+') scale(1.4)');
+  $('apl').style.opacity=1-cl((pr-.94)/.06);
+  const st=2.29, sp=(t-st)/.32;
+  $('hp').style.opacity=t<st?0:1; $('hp').style.transform='rotate(-4deg) scale('+(t<st?2.2:2.2-1.2*back(sp))+')';
+  {const k=cl((t-st-.2)/.7);$('ring').style.opacity=t<st+.2?0:.8*(1-k);$('ring').style.transform='scale('+(1+k*3.2)+')';}
+  $('hp').querySelector('.sh')||$('hp').insertAdjacentHTML('beforeend','<i class="sh"></i>');
+  $('hp').querySelector('.sh').style.backgroundPosition=(150-200*cl((t-3.0)/.7))+'% 0';
+  // 1 cards
+  show('hdr',S1,S2,-40,.35,.3,t);
+  CARDS.forEach((d,i)=>{const a=S1+i*CD,b=i<3?a+CD:S2,c=$('c'+i);
+    const pin=cl((t-a)/.36), pout=i<3?cl((t-b+.3)/.3):cl((t-b+.3)/.3);
+    if(t<a||t>b){c.style.opacity=0;return;}
+    c.style.opacity=1;
+    const ry=i<3? (t>b-.3?-90*E(pout):90*(1-E(pin))) : 90*(1-E(pin));
+    const sc=i===3&&t>b-.3?1-.1*E(pout):1;
+    c.style.transform='perspective(1800px) rotateY('+ry+'deg) scale('+sc+')';
+    if(i===3) c.style.opacity=1-E(pout);
+    const s0=a+.5; c.querySelector('u').style.transform='rotate(-8deg) scaleX('+E((t-s0)/.3)+')';
+    $('p'+i).textContent=fmt(Math.round((d.o-(d.o-d.p)*E((t-a-.75)/1.0))/1000)*1000);
+    c.querySelector('.sh').style.backgroundPosition=(150-200*cl((t-a-1.85)/.6))+'% 0';});
+  [...$('dots').children].forEach((el,i)=>{const on=t>=S1+i*CD;el.style.background=on?'#C9A44C':'rgba(14,77,44,.18)';el.style.transform='scale('+(on&&t<S1+i*CD+.3?1+.5*(1-E((t-S1-i*CD)/.3)):1)+')';});
+  $('dots').style.opacity=win(t,S1,S2,.3,.3);
+  pop('rt',7.87,S2,t); $('rt').style.opacity=Math.min($('rt').style.opacity,cl((S2-t)/.3));
+  // 2 agent
+  show('ag',S2,S3,60,.45,.3,t);
+  pop('direct',15.95,S3,t);
+  $('direct').querySelector('.sh').style.backgroundPosition=(150-200*cl((t-16.7)/.7))+'% 0';
+  // 3 phone
+  show('ph-t',S3,S4,-40,.35,.3,t);
+  {const o=win(t,S3,S4,.4,.3);$('phone').style.opacity=o;$('phone').style.transform='translateY('+((1-E((t-S3)/.45))*500)+'px)';}
+  bubble('w1',18.7,0,t); bubble('w2',19.6,20.6,t); bubble('w3',20.8,0,t);
+  [...document.querySelectorAll('#w2 .dt i')].forEach((d,k)=>{d.style.transform='translateY('+(-8*Math.max(0,Math.sin((t*7-k*.9))))+'px)';});
+  pop('prov',22.6,S4,t);
+  // 4 visa
+  show('vs-t',S4,S5,-40,.35,.3,t);
+  {const o=win(t,S4,S5,.35,.3);$('pp').style.opacity=o;$('pp').style.transform='translateY('+((1-E((t-S4)/.45))*400)+'px) rotate('+(-2*E((t-27.3)/.5))+'deg)';}
+  [0,1,2].forEach(i=>{const a=S4+(2+i)*B,el=$('st'+i),r=getComputedStyle(el).getPropertyValue('--r');
+    el.style.opacity=t<a?0:1;el.style.transform='rotate('+r+') scale('+(t<a?2.3:2.3-1.3*back((t-a)/.28))+')';});
+  {const a=27.3,o=win(t,a,S5,.3,.3);$('mt').style.opacity=o;$('mt').style.transform='translate('+((1-E((t-a)/.45))*-300)+'px,0) rotate(-5deg)';}
+  pop('one',27.5,S5,t);
+  // 5 end
+  const e=E((t-S5)/.45); $('end').style.opacity=e;
+  $('ec').style.transform='translateY('+((1-E((t-S5)/.5))*50)+'px)';
+  [['e1',29.95],['e2',31.75]].forEach(([id,a])=>{const p=(t-a)/.4;$(id).style.opacity=cl(p);$(id).style.transform='translateY('+((1-E(p))*40)+'px)';});
+  for(let i=0;i<3;i++){const a=30.35+i*.2,p=(t-a)/.45,n=$('n'+i);n.style.opacity=cl(p/.6);
+    const pu=i===0&&t>32.2?1+.03*Math.max(0,Math.sin((t-32.2)*Math.PI/B/2)):1;
+    n.style.transform='scale('+(t<a?.7:(.7+.3*back(p))*pu)+')';}
+};
+function fit(lock,tg){const l=$(lock),g=$(tg),a=g.firstElementChild,W=l.getBoundingClientRect().width;let f=60;g.style.fontSize=f+'px';
+  while(a.getBoundingClientRect().width>W&&f>10){f-=.25;g.style.fontSize=f+'px';}
+  let ws=0;for(let i=0;i<60;i++){const d=W-a.getBoundingClientRect().width;if(Math.abs(d)<.4)break;ws+=d/4*.9;a.style.wordSpacing=ws+'px';}}
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{
+  $('ag').style.opacity=1;$('end').style.opacity=1;fit('lock1','tg1');fit('lock2','tg2');
+  // shrink a long price to fit its card
+  CARDS.forEach((d,i)=>{const nw=$('p'+i).parentElement;let f=150;while(nw.getBoundingClientRect().width>780&&f>80){f-=2;$('p'+i).style.fontSize=f+'px';}});
+  window.seek(0);document.body.dataset.ready='1';});
+</script>
+</body></html>
