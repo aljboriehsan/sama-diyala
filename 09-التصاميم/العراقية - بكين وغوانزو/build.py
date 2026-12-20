@@ -75,6 +75,20 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .stripes i:nth-child(1){background:#C9A44C}.stripes i:nth-child(2){background:#2F7A41}
 '''
 
+# new route style (approved direction, 20 Dec 2026): Arabic city on top and larger, airport code under it,
+# route centred in the white part, two opposite arrows (out and back) for round trips
+ARROWS2='<svg class="a2" viewBox="0 0 120 30"><line x1="20" y1="8" x2="116" y2="8" stroke="#C9A44C" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M3 8 L18 2 L14 8 L18 14 Z" fill="#C9A44C"/><line x1="4" y1="22" x2="100" y2="22" stroke="#2F7A41" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M117 22 L102 16 L106 22 L102 28 Z" fill="#2F7A41"/></svg>'
+NEWROUTE='''
+.row1{position:relative;justify-content:center;min-height:86px}
+.bplogo{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.route{align-items:center;gap:22px}
+.pt{text-align:center}
+.city2{font-weight:800;font-size:46px;line-height:1.1;white-space:nowrap}
+.code2{font-weight:700;font-size:24px;letter-spacing:3px;color:#4E7A5B;direction:ltr;margin-top:2px}
+.route svg.a2{width:var(--arw,120px);height:30px;margin:0;flex:none}
+.fields{margin-top:22px}
+'''
+
 # story 1080x1920: header top:196 apart from the destination, pass bottom:340, numbers bottom:268
 STORY='''
 html,body{height:1920px}
@@ -102,7 +116,7 @@ let c=50,aw=78;const room=()=>m.clientWidth-68-lg.getBoundingClientRect().width-
 while(r.getBoundingClientRect().width>room()&&c>34){c-=1;aw=Math.max(44,aw-2);r.style.setProperty('--code',c+'px');r.style.setProperty('--arw',aw+'px');}
 document.body.dataset.ready='1'})</script>'''
 
-def page(d, story=False):
+def page(d, story=False, new_route=False):
     dark=d['dark']
     ink='#FFFFFF' if dark else '#0E4D2C'
     accent='#C9A44C' if dark else '#A8862F'
@@ -110,10 +124,13 @@ def page(d, story=False):
            else 'linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.3) 60%,rgba(255,255,255,0) 100%)')
     logo='../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - '+('أبيض' if dark else 'أخضر')+'.svg'
     bird='../../06-مصادر-الشعار/العراقية/طائر العراقية - '+('أبيض' if dark else 'أخضر')+'.png'
-    route=ARROW.join(f'<div><div class="code">{c}</div><div class="city">{n}</div></div>' for c,n in d['route'])
+    if new_route:
+        route=ARROWS2.join(f'<div class="pt"><div class="city2">{n}</div><div class="code2">{c}</div></div>' for c,n in d['route'])
+    else:
+        route=ARROW.join(f'<div><div class="code">{c}</div><div class="city">{n}</div></div>' for c,n in d['route'])
     nums='<span class="sp"></span>'.join(f'<span class="n">{wa("#C9A44C")}{n}</span>' for n in NUMBERS)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بغداد – {d['key']} – الخطوط الجوية العراقية</title>
-<style>{FONTS}:root{{--ink:{ink};--accent:{accent};--gold:#C9A44C;--img:url("{d['base'].replace('.jpg',' - ستوري.jpg') if story else d['base']}");--shade:{shade}}}{CSS}{STORY if story else ''}</style></head><body>
+<style>{FONTS}:root{{--ink:{ink};--accent:{accent};--gold:#C9A44C;--img:url("{d['base'].replace('.jpg',' - ستوري.jpg') if story else d['base']}");--shade:{shade}}}{CSS}{STORY if story else ''}{NEWROUTE if new_route else ''}</style></head><body>
 <div class="ad">
   <div class="photo"></div><div class="shade-top"></div><div class="shade-bot"></div>
   <div class="head">
@@ -152,3 +169,5 @@ def page(d, story=False):
 for d in DESTS:
     fn=f"إعلان - {d['key']}.html"; open(fn,'w').write(page(d)); print(fn)
     fn=f"ستوري - {d['key']}.html"; open(fn,'w').write(page(d,True)); print(fn)
+    if d['key']=='غوانزو':
+        fn=f"إعلان - {d['key']} - المسار الجديد.html"; open(fn,'w').write(page(d,new_route=True)); print(fn)
