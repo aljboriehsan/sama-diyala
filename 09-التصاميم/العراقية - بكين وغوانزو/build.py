@@ -9,11 +9,11 @@ DESTS=[
  dict(key='بكين', base='أساس - بكين.jpg', dark=False,
       kicker='من بغداد، مروراً بالبصرة',
       route=[('BGW','بغداد'),('BSR','البصرة'),('PEK','بكين')],
-      ow='1,130,000', rt='2,050,000', path='عبر البصرة'),
+      ow='1,130,000', rt='2,050,000', ow0='1,185,000', rt0='2,130,000', path='عبر البصرة'),
  dict(key='غوانزو', base='أساس - غوانزو.jpg', dark=True,
       kicker='رحلات مباشرة من بغداد',
       route=[('BGW','بغداد'),('CAN','غوانزو')],
-      ow='1,420,000', rt='2,550,000', path='رحلة مباشرة'),
+      ow='1,420,000', rt='2,550,000', ow0='1,490,000', rt0='2,675,000', path='رحلة مباشرة'),
 ]
 
 CSS='''
@@ -33,16 +33,20 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .tg span{display:block}
 .vd{width:2px;height:96px;background:var(--gold)}
 .bird{height:54px;display:block}
-.kicker{margin-top:40px;font-weight:700;font-size:44px;line-height:1.2;color:var(--accent)}
+.kicker{margin-top:34px;font-weight:700;font-size:44px;line-height:1.2;color:var(--accent)}
 .dest{font-weight:800;font-size:158px;line-height:1.05;margin-top:2px}
 .prices{margin-top:22px;display:flex;align-items:stretch;gap:44px}
 .pc{display:flex;flex-direction:column;align-items:center}
 .pc .lb{font-weight:700;font-size:34px;line-height:1.2}
-.pc .pr{display:flex;align-items:baseline;gap:10px;color:var(--accent);margin-top:2px}
+.pc .old{position:relative;display:flex;align-items:baseline;gap:7px;margin-top:4px;font-weight:700;opacity:.85}
+.pc .old .on{font-size:38px;line-height:1.1;direction:ltr}
+.pc .old .oc{font-size:22px}
+.pc .old u{position:absolute;left:-6px;right:-6px;top:50%;height:4px;margin-top:-2px;background:#D7262E;border-radius:2px;transform:rotate(-7deg)}
+.pc .pr{display:flex;align-items:baseline;gap:10px;color:var(--accent);margin-top:0}
 .pc .num{font-weight:800;font-size:82px;line-height:1;direction:ltr}
 .pc .cur{font-weight:700;font-size:34px}
 .pv{width:2px;background:var(--gold);opacity:.8}
-.perf{margin-top:30px;width:440px;height:2px;background-image:radial-gradient(circle,rgba(201,164,76,.9) 1.2px,transparent 1.6px);background-size:12px 2px;background-repeat:repeat-x}
+.perf{margin-top:24px;width:440px;height:2px;background-image:radial-gradient(circle,rgba(201,164,76,.9) 1.2px,transparent 1.6px);background-size:12px 2px;background-repeat:repeat-x}
 
 .pass{position:absolute;left:56px;right:56px;bottom:112px;height:282px;display:flex;direction:rtl}
 .pass .main{flex:1;background:rgba(255,255,255,.66);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px);border-radius:0 22px 22px 0;padding:26px 34px 22px;color:#0E4D2C;position:relative;border-left:2.5px dashed #BFD2C4;
@@ -104,9 +108,9 @@ def page(d):
     <div class="kicker">{d['kicker']}</div>
     <div class="dest">{d['key']}</div>
     <div class="prices">
-      <div class="pc"><div class="lb">ذهاب</div><div class="pr"><span class="num">{d['ow']}</span><span class="cur">د.ع</span></div></div>
+      <div class="pc"><div class="lb">ذهاب</div><div class="old"><span class="on">{d['ow0']}</span><span class="oc">د.ع</span><u></u></div><div class="pr"><span class="num">{d['ow']}</span><span class="cur">د.ع</span></div></div>
       <div class="pv"></div>
-      <div class="pc"><div class="lb">ذهاب وإياب</div><div class="pr"><span class="num">{d['rt']}</span><span class="cur">د.ع</span></div></div>
+      <div class="pc"><div class="lb">ذهاب وإياب</div><div class="old"><span class="on">{d['rt0']}</span><span class="oc">د.ع</span><u></u></div><div class="pr"><span class="num">{d['rt']}</span><span class="cur">د.ع</span></div></div>
     </div>
     <div class="perf"></div>
   </div>
