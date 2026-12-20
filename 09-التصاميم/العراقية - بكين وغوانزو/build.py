@@ -49,9 +49,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .perf{margin-top:24px;width:440px;height:2px;background-image:radial-gradient(circle,rgba(201,164,76,.9) 1.2px,transparent 1.6px);background-size:12px 2px;background-repeat:repeat-x}
 
 .pass{position:absolute;left:56px;right:56px;bottom:112px;height:282px;display:flex;direction:rtl}
-.pass .main{flex:1;background:rgba(255,255,255,.66);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px);border-radius:0 22px 22px 0;padding:26px 34px 22px;color:#0E4D2C;position:relative;border-left:2.5px dashed #BFD2C4;
+.pass .main{flex:1;min-width:0;background:rgba(255,255,255,.66);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px);border-radius:0 22px 22px 0;padding:26px 34px 22px;color:#0E4D2C;position:relative;border-left:2.5px dashed #BFD2C4;
   -webkit-mask:radial-gradient(circle at 0 0,transparent 16px,#000 16.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 16px,#000 16.5px) bottom/100% 51% no-repeat}
-.pass .stub{width:290px;background:rgba(14,77,44,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px 0 0 22px;padding:26px 26px;color:#fff;display:flex;flex-direction:column;
+.pass .stub{width:290px;flex:none;background:rgba(14,77,44,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px 0 0 22px;padding:26px 26px;color:#fff;display:flex;flex-direction:column;
   -webkit-mask:radial-gradient(circle at 100% 0,transparent 16px,#000 16.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 16px,#000 16.5px) bottom/100% 51% no-repeat}
 .row1{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .bplogo{height:58px;display:block;flex:none}
@@ -83,10 +83,11 @@ NEWROUTE='''
 .bplogo{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .route{align-items:center;gap:22px}
 .pt{text-align:center}
-.city2{font-weight:800;font-size:46px;line-height:1.1;white-space:nowrap}
+.city2{font-weight:800;font-size:var(--city,46px);line-height:1.1;white-space:nowrap}
 .code2{font-weight:700;font-size:24px;letter-spacing:3px;color:#4E7A5B;direction:ltr;margin-top:2px}
 .route svg.a2{width:var(--arw,120px);height:30px;margin:0;flex:none}
 .fields{margin-top:22px}
+.row1.flow{justify-content:flex-start;gap:18px} .row1.flow .bplogo{position:static;transform:none} .row1.flow .route{flex:1;justify-content:space-evenly}
 '''
 
 # story 1080x1920: header top:196 apart from the destination, pass bottom:340, numbers bottom:268
@@ -113,7 +114,12 @@ let ws=0;for(let i=0;i<60;i++){const d=W-a.getBoundingClientRect().width;if(Math
 // keep the route inside the white part of the pass
 const r=document.querySelector('.route'),m=document.querySelector('.main'),lg=document.querySelector('.bplogo');
 let c=50,aw=78;const room=()=>m.clientWidth-68-lg.getBoundingClientRect().width-18;
-while(r.getBoundingClientRect().width>room()&&c>34){c-=1;aw=Math.max(44,aw-2);r.style.setProperty('--code',c+'px');r.style.setProperty('--arw',aw+'px');}
+if(r.querySelector('.city2')){let cf=46,w2=120;const room2=()=>m.clientWidth-68-2*(lg.getBoundingClientRect().width+18);
+const fit=(rm,min)=>{while(r.getBoundingClientRect().width>rm()&&cf>min){cf-=1;w2=Math.max(70,w2-3);r.style.setProperty('--city',cf+'px');r.style.setProperty('--arw',w2+'px');}};
+fit(room2,42);
+// not enough room to centre (e.g. three cities): route sits beside the logo and fills the rest
+if(r.getBoundingClientRect().width>room2()){cf=46;w2=84;r.style.setProperty('--city','46px');r.style.setProperty('--arw','84px');r.parentElement.classList.add('flow');fit(room,30);}}
+else while(r.getBoundingClientRect().width>room()&&c>34){c-=1;aw=Math.max(44,aw-2);r.style.setProperty('--code',c+'px');r.style.setProperty('--arw',aw+'px');}
 document.body.dataset.ready='1'})</script>'''
 
 def page(d, story=False, new_route=False):
@@ -167,7 +173,8 @@ def page(d, story=False, new_route=False):
 </div>{JS}</body></html>'''
 
 for d in DESTS:
-    fn=f"إعلان - {d['key']}.html"; open(fn,'w').write(page(d)); print(fn)
-    fn=f"ستوري - {d['key']}.html"; open(fn,'w').write(page(d,True)); print(fn)
-    if d['key']=='غوانزو':
-        fn=f"إعلان - {d['key']} - المسار الجديد.html"; open(fn,'w').write(page(d,new_route=True)); print(fn)
+    # NEW_ROUTE (20 Dec 2026): Arabic city on top, code below, centred, two arrows
+    fn=f"إعلان - {d['key']}.html"; open(fn,'w').write(page(d,new_route=True)); print(fn)
+    fn=f"ستوري - {d['key']}.html"; open(fn,'w').write(page(d,True,new_route=True)); print(fn)
+    fn=f"إعلان - {d['key']} - المسار القديم.html"; open(fn,'w').write(page(d)); print(fn)
+    fn=f"ستوري - {d['key']} - المسار القديم.html"; open(fn,'w').write(page(d,True)); print(fn)

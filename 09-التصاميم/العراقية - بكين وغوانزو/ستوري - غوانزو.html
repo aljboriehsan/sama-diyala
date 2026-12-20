@@ -38,9 +38,9 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .perf{margin-top:24px;width:440px;height:2px;background-image:radial-gradient(circle,rgba(201,164,76,.9) 1.2px,transparent 1.6px);background-size:12px 2px;background-repeat:repeat-x}
 
 .pass{position:absolute;left:56px;right:56px;bottom:112px;height:282px;display:flex;direction:rtl}
-.pass .main{flex:1;background:rgba(255,255,255,.66);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px);border-radius:0 22px 22px 0;padding:26px 34px 22px;color:#0E4D2C;position:relative;border-left:2.5px dashed #BFD2C4;
+.pass .main{flex:1;min-width:0;background:rgba(255,255,255,.66);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px);border-radius:0 22px 22px 0;padding:26px 34px 22px;color:#0E4D2C;position:relative;border-left:2.5px dashed #BFD2C4;
   -webkit-mask:radial-gradient(circle at 0 0,transparent 16px,#000 16.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 16px,#000 16.5px) bottom/100% 51% no-repeat}
-.pass .stub{width:290px;background:rgba(14,77,44,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px 0 0 22px;padding:26px 26px;color:#fff;display:flex;flex-direction:column;
+.pass .stub{width:290px;flex:none;background:rgba(14,77,44,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px 0 0 22px;padding:26px 26px;color:#fff;display:flex;flex-direction:column;
   -webkit-mask:radial-gradient(circle at 100% 0,transparent 16px,#000 16.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 16px,#000 16.5px) bottom/100% 51% no-repeat}
 .row1{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .bplogo{height:58px;display:block;flex:none}
@@ -76,6 +76,16 @@ html,body{height:1920px}
 .pass{bottom:340px}
 .foot{bottom:262px}
 .stripes{bottom:232px}
+
+.row1{position:relative;justify-content:center;min-height:86px}
+.bplogo{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.route{align-items:center;gap:22px}
+.pt{text-align:center}
+.city2{font-weight:800;font-size:var(--city,46px);line-height:1.1;white-space:nowrap}
+.code2{font-weight:700;font-size:24px;letter-spacing:3px;color:#4E7A5B;direction:ltr;margin-top:2px}
+.route svg.a2{width:var(--arw,120px);height:30px;margin:0;flex:none}
+.fields{margin-top:22px}
+.row1.flow{justify-content:flex-start;gap:18px} .row1.flow .bplogo{position:static;transform:none} .row1.flow .route{flex:1;justify-content:space-evenly}
 </style></head><body>
 <div class="ad">
   <div class="photo"></div><div class="shade-top"></div><div class="shade-bot"></div>
@@ -96,7 +106,7 @@ html,body{height:1920px}
   </div>
   <div class="pass">
     <div class="main">
-      <div class="row1"><img class="bplogo" src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="route"><div><div class="code">BGW</div><div class="city">بغداد</div></div><svg viewBox="0 0 120 14"><line x1="18" y1="7" x2="118" y2="7" stroke="#C9A44C" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M2 7 L17 1 L13 7 L17 13 Z" fill="#C9A44C"/></svg><div><div class="code">CAN</div><div class="city">غوانزو</div></div></div></div>
+      <div class="row1"><img class="bplogo" src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="route"><div class="pt"><div class="city2">بغداد</div><div class="code2">BGW</div></div><svg class="a2" viewBox="0 0 120 30"><line x1="20" y1="8" x2="116" y2="8" stroke="#C9A44C" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M3 8 L18 2 L14 8 L18 14 Z" fill="#C9A44C"/><line x1="4" y1="22" x2="100" y2="22" stroke="#2F7A41" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M117 22 L102 16 L106 22 L102 28 Z" fill="#2F7A41"/></svg><div class="pt"><div class="city2">غوانزو</div><div class="code2">CAN</div></div></div></div>
       <div class="fields">
         <div class="f"><div class="k">الانطلاق</div><div class="v">من بغداد</div></div>
         <div class="f"><div class="k">المسار</div><div class="v">رحلة مباشرة</div></div>
@@ -117,5 +127,10 @@ let ws=0;for(let i=0;i<60;i++){const d=W-a.getBoundingClientRect().width;if(Math
 // keep the route inside the white part of the pass
 const r=document.querySelector('.route'),m=document.querySelector('.main'),lg=document.querySelector('.bplogo');
 let c=50,aw=78;const room=()=>m.clientWidth-68-lg.getBoundingClientRect().width-18;
-while(r.getBoundingClientRect().width>room()&&c>34){c-=1;aw=Math.max(44,aw-2);r.style.setProperty('--code',c+'px');r.style.setProperty('--arw',aw+'px');}
+if(r.querySelector('.city2')){let cf=46,w2=120;const room2=()=>m.clientWidth-68-2*(lg.getBoundingClientRect().width+18);
+const fit=(rm,min)=>{while(r.getBoundingClientRect().width>rm()&&cf>min){cf-=1;w2=Math.max(70,w2-3);r.style.setProperty('--city',cf+'px');r.style.setProperty('--arw',w2+'px');}};
+fit(room2,42);
+// not enough room to centre (e.g. three cities): route sits beside the logo and fills the rest
+if(r.getBoundingClientRect().width>room2()){cf=46;w2=84;r.style.setProperty('--city','46px');r.style.setProperty('--arw','84px');r.parentElement.classList.add('flow');fit(room,30);}}
+else while(r.getBoundingClientRect().width>room()&&c>34){c-=1;aw=Math.max(44,aw-2);r.style.setProperty('--code',c+'px');r.style.setProperty('--arw',aw+'px');}
 document.body.dataset.ready='1'})</script></body></html>
