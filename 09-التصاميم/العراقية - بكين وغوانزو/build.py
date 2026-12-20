@@ -75,6 +75,23 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .stripes i:nth-child(1){background:#C9A44C}.stripes i:nth-child(2){background:#2F7A41}
 '''
 
+# story 1080x1920: header top:196 apart from the destination, pass bottom:340, numbers bottom:268
+STORY='''
+html,body{height:1920px}
+.ad{height:1920px}
+.photo{background-size:1080px 1920px}
+.shade-top{height:1000px}
+.shade-bot{height:900px}
+.head{top:196px}
+.kicker{margin-top:88px}
+.dest{font-size:170px}
+.prices{margin-top:30px}
+.perf{margin-top:34px}
+.pass{bottom:340px}
+.foot{bottom:262px}
+.stripes{bottom:232px}
+'''
+
 JS='''<script>document.fonts.ready.then(()=>{
 const l=document.getElementById('lockup'),t=document.getElementById('tg'),a=t.children[0],W=l.getBoundingClientRect().width;
 let f=40;t.style.fontSize=f+'px';while(a.getBoundingClientRect().width>W&&f>10){f-=.25;t.style.fontSize=f+'px';}
@@ -85,7 +102,7 @@ let c=50,aw=78;const room=()=>m.clientWidth-68-lg.getBoundingClientRect().width-
 while(r.getBoundingClientRect().width>room()&&c>34){c-=1;aw=Math.max(44,aw-2);r.style.setProperty('--code',c+'px');r.style.setProperty('--arw',aw+'px');}
 document.body.dataset.ready='1'})</script>'''
 
-def page(d):
+def page(d, story=False):
     dark=d['dark']
     ink='#FFFFFF' if dark else '#0E4D2C'
     accent='#C9A44C' if dark else '#A8862F'
@@ -96,7 +113,7 @@ def page(d):
     route=ARROW.join(f'<div><div class="code">{c}</div><div class="city">{n}</div></div>' for c,n in d['route'])
     nums='<span class="sp"></span>'.join(f'<span class="n">{wa("#C9A44C")}{n}</span>' for n in NUMBERS)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بغداد – {d['key']} – الخطوط الجوية العراقية</title>
-<style>{FONTS}:root{{--ink:{ink};--accent:{accent};--gold:#C9A44C;--img:url("{d['base']}");--shade:{shade}}}{CSS}</style></head><body>
+<style>{FONTS}:root{{--ink:{ink};--accent:{accent};--gold:#C9A44C;--img:url("{d['base'].replace('.jpg',' - ستوري.jpg') if story else d['base']}");--shade:{shade}}}{CSS}{STORY if story else ''}</style></head><body>
 <div class="ad">
   <div class="photo"></div><div class="shade-top"></div><div class="shade-bot"></div>
   <div class="head">
@@ -134,3 +151,4 @@ def page(d):
 
 for d in DESTS:
     fn=f"إعلان - {d['key']}.html"; open(fn,'w').write(page(d)); print(fn)
+    fn=f"ستوري - {d['key']}.html"; open(fn,'w').write(page(d,True)); print(fn)

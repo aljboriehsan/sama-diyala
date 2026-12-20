@@ -3,13 +3,13 @@
 import numpy as np
 from PIL import Image, ImageFilter
 SRC='../../08-الصور/وجهات/'
-W,H=2160,2700
+W=2160
 rng=np.random.default_rng(7)
 
 def blur(arr, r):
     return np.asarray(Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32)
 
-def build(src, shift, out, mirror, deepen):
+def build(src, shift, out, mirror, deepen, H=2700):
     im=Image.open(SRC+src).convert('RGB')
     im=im.resize((W, round(im.height*W/im.width)), Image.LANCZOS)
     a=np.asarray(im).astype(np.float32)
@@ -32,6 +32,9 @@ def build(src, shift, out, mirror, deepen):
         fill=smooth
     fill=fill+rng.normal(0,1.6,fill.shape)                 # match the photo grain
     canvas[:shift]=fill
+    end=shift+h
+    if end<H:                                              # photo too short: mirror its bottom rows downward
+        canvas[end:H]=np.flipud(a[a.shape[0]-(H-end):])
     n=70                                                   # cross-fade the first photo rows into the fill's last row
     t=np.linspace(0,1,n)[:,None,None]
     canvas[shift:shift+n]=canvas[shift:shift+n]*t+fill[-1][None]*(1-t)
@@ -40,3 +43,7 @@ def build(src, shift, out, mirror, deepen):
 
 build('بكين - سور الصين العظيم (أرسلها إحسان).jpg', 330, 'أساس - بكين.jpg', mirror=False, deepen=0.97)
 build('غوانزو - برج كانتون (أرسلها إحسان).jpg', 760, 'أساس - غوانزو.jpg', mirror=True, deepen=0.80)
+
+# stories (1080x1920 → 2160x3840)
+build('بكين - سور الصين العظيم (أرسلها إحسان).jpg', 780, 'أساس - بكين - ستوري.jpg', mirror=False, deepen=0.97, H=3840)
+build('غوانزو - برج كانتون (أرسلها إحسان).jpg', 1200, 'أساس - غوانزو - ستوري.jpg', mirror=True, deepen=0.80, H=3840)
