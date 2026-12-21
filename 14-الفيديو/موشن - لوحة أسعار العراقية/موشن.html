@@ -56,6 +56,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;ba
 .num{width:760px;display:flex;align-items:center;justify-content:center;gap:24px;direction:ltr;padding:16px 30px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);box-shadow:0 12px 28px rgba(0,0,0,.3)}
 .num b{font-weight:800;font-size:60px;word-spacing:-8px}
 .ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--green)} .iw{width:50px;height:50px} .ip{width:42px;height:42px}
+.adr{margin-top:36px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:40px;color:#DCEBE0}
+.adr svg{width:42px;height:42px;fill:var(--lgold)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 </style></head><body>
 <div id="S">
@@ -74,6 +76,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;ba
     <div class="k">احجز تذكرتك من<br><em>الوكيل العام</em></div>
     <div class="s">وتصلك على الواتساب من أي محافظة</div>
     <div class="nums"><div class="num"><span class="ics"></span><b>0774 1777 500</b></div><div class="num"><span class="ics"></span><b>077 0006 9900</b></div><div class="num"><span class="ics"></span><b>077 0756 4440</b></div></div>
+    <div class="adr" id="adr"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>بعقوبة – قرب كراج البحيرة</div>
   </div>
   <div class="stripes"><i></i><i></i></div>
   <div id="flash"></div>
@@ -149,6 +152,7 @@ window.seek=function(t){
   $('board').style.opacity=1-c; $('board').style.transform='translateY('+(60*c)+'px) scale('+(1-.06*c)+')';
   $('ttl').style.opacity=1-c;
   $('C').style.opacity=t<CL?0:c; $('C').style.transform='translateY('+((1-c)*40)+'px)';
+  {const s0=CL+1.1,p=E((t-s0)/.35);$('adr').style.opacity=t<s0?0:p;$('adr').style.transform='translateY('+((1-p)*24)+'px)';}
   [...document.querySelectorAll('.num')].forEach((n,k)=>{const p=back((t-CL-.4-k*.15)/.45);n.style.transform='scale('+(t<CL+.4+k*.15?0.6:.6+.4*p)+')';n.style.opacity=E((t-CL-.4-k*.15)/.3);});
 };
 document.fonts.ready.then(()=>{

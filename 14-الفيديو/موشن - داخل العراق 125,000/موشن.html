@@ -60,6 +60,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:var(--g
 .num{width:760px;display:flex;align-items:center;justify-content:center;gap:24px;direction:ltr;padding:16px 30px;border-radius:999px;background:linear-gradient(180deg,#1B7444,#0E4D2C);color:#fff;box-shadow:0 12px 28px rgba(14,77,44,.3)}
 .num b{font-weight:800;font-size:60px;word-spacing:-8px}
 .ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--gold)} .iw{width:50px;height:50px} .ip{width:42px;height:42px}
+.adr{margin-top:36px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:40px;color:var(--green)}
+.adr svg{width:42px;height:42px;fill:var(--gold)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 </style></head><body>
 <div id="S">
@@ -86,6 +88,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:var(--g
     <div class="k">تذكرتك <em>على الواتساب</em><br>من أي محافظة</div>
     <div class="pr"><span>ذهاب 125,000 د.ع</span><span>ذهاب وإياب 200,000 د.ع</span></div>
     <div class="nums"><div class="num"><span class="ics"></span><b>0774 1777 500</b></div><div class="num"><span class="ics"></span><b>077 0006 9900</b></div><div class="num"><span class="ics"></span><b>077 0756 4440</b></div></div>
+    <div class="adr" id="adr"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>بعقوبة – قرب كراج البحيرة</div>
   </div>
   <div class="stripes"><i></i><i></i></div>
   <div id="flash"></div>
@@ -153,6 +156,7 @@ window.seek=function(t){
   const z=E((t-CL)/.5);
   if(t>=CL){$('map').style.opacity=1-z;$('card').style.opacity=1-z;}else{$('map').style.opacity=1;}
   $('C').style.opacity=t<CL?0:z; $('C').style.transform='translateY('+((1-z)*40)+'px)';
+  {const s0=CL+1.1,p=E((t-s0)/.35);$('adr').style.opacity=t<s0?0:p;$('adr').style.transform='translateY('+((1-p)*24)+'px)';}
   [...document.querySelectorAll('.num')].forEach((n,k)=>{const s0=CL+.5+k*.15,p=back((t-s0)/.45);n.style.transform='scale('+(t<s0?.6:.6+.4*p)+')';n.style.opacity=E((t-s0)/.3);});
 };
 document.fonts.ready.then(()=>{
