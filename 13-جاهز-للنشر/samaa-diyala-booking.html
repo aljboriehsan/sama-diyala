@@ -184,6 +184,7 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .opt small{display:block;color:var(--mut);font-size:14px}
 .opt .pr{font-size:17px;font-weight:700;color:var(--g);white-space:nowrap}
 .vcard .ul2{margin-bottom:8px}
+.vcard .more{font-size:12px;color:var(--mut);margin:-2px 0 6px}
 .vcard .btn{margin-top:10px}
 /* extra services */
 .xsv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
@@ -334,7 +335,7 @@ ctH:'تواصل معنا',ctP:'بالواتساب أو الاتصال على أ�
 officeAlt:'صالة مكتب سماء ديالى وجدار الخطوط الجوية العراقية',footName:'شركة سماء ديالى للسفر والسياحة',footNote:'نموذج أولي للمراجعة · كانون الأول 2026',
 fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask:'اسأل عن العرض',apply:'قدّم على الفيزا',fromP:'ابتداءً من',perP:'السعر للشخص',onReq:'اسأل عن السعر',iqd:'د.ع',
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
-offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',askSvc:'اسأل عن الخدمة'},
+offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',moreTypes:'اسألنا عن الأنواع الأخرى المتوفرة',askSvc:'اسأل عن الخدمة'},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
 navBook:'Book a flight',navOffers:'Tour packages',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
 hero:'Every airline to every destination,<br>and your ticket from <em>Samaa Diyala</em>',
@@ -356,7 +357,7 @@ ctH:'Contact us',ctP:'WhatsApp or call any of our numbers, or visit our office.'
 officeAlt:'Samaa Diyala office hall and the Iraqi Airways wall',footName:'Samaa Diyala Travel & Tourism',footNote:'Prototype for review · December 2026',
 fab:'Message us on WhatsApp',waL:'WhatsApp',callL:'Call',ask:'Ask about this offer',apply:'Apply for this visa',fromP:'From',perP:'Per person',onReq:'Ask for price',iqd:'IQD',
 hello:'Hello, I would like to book a flight:',mFrom:'- From: ',mTo:'- To: ',mType:'- Trip: ',mDep:'- Departure: ',mRet:'- Return: ',mPax:'- Passengers: ',flex:'(flexible)',sep:', ',
-offerMsg:'Hello, I would like details about: ',visaMsg:'Hello, I would like to apply for: ',svcMsg:'Hello, I would like to ask about: ',askSvc:'Ask about this service'}
+offerMsg:'Hello, I would like details about: ',visaMsg:'Hello, I would like to apply for: ',svcMsg:'Hello, I would like to ask about: ',moreTypes:'Ask us about the other types available',askSvc:'Ask about this service'}
 };
 let lang='ar';
 try{const q=new URLSearchParams(location.search).get('lang');lang=(q==='en'||q==='ar')?q:(localStorage.getItem('sd-lang')==='en'?'en':'ar')}catch(e){}
@@ -399,6 +400,7 @@ function renderCards(){
    <div class="code">${esc(v.code)}</div>
    <h3>${esc(v.title[lang])}</h3>
    ${optRows(v)}
+   ${v.more?`<p class="more">${t('moreTypes')}</p>`:''}
    ${v.notes[lang].length?`<ul class="ul2">${v.notes[lang].map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
    <div class="price"><small>${low(v)?(v.opts.length>1?t('fromP'):t('perP')):''}</small><b>${low(v)?money(low(v)):t('onReq')}</b></div>
    <a class="btn wa" href="${wa(t('visaMsg')+v.title[lang])}" target="_blank" rel="noopener">${WAI}${t('apply')}</a>
