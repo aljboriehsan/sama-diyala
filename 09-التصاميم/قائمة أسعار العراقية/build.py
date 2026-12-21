@@ -23,6 +23,10 @@ ROWS=[
  ('غوانزو','CAN','2,675,000','2,550,000','مفتوحة العودة'),
 ]
 BIRD='../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png'
+# Domestic (Ihsan, 21 Dec 2026): same price for the three, no discount
+DOM_CITIES='أربيل · السليمانية · البصرة'; DOM_RT='200,000'; DOM_OW='125,000'
+DOM=f'''<div class="dom"><div class="dl"><em>داخل العراق</em><div class="dc">{DOM_CITIES}</div></div>
+<div class="dp"><div><small>ذهاب وإياب</small><b>{DOM_RT}<i>د.ع</i></b></div><span></span><div><small>ذهاب</small><b>{DOM_OW}<i>د.ع</i></b></div></div></div>'''
 
 def row(c,code,old,new,note):
     nt=f'<em>{note}</em>' if note else ''
@@ -47,36 +51,51 @@ CSS=f'''
 .pr s u{{position:absolute;left:-4px;right:-4px;top:50%;height:3px;background:#D7262E;transform:rotate(-8deg);border-radius:2px}}
 .pr b{{font-weight:800;color:{G};direction:ltr;white-space:nowrap;line-height:1.05;display:flex;align-items:baseline;gap:6px;flex-direction:row-reverse}}
 .pr b i{{font-style:normal;font-weight:700;color:{DG}}}
+.dom{{position:absolute;background:{G};border-radius:24px;display:flex;align-items:center;justify-content:space-between;color:#fff;box-shadow:0 12px 28px rgba(14,77,44,.22)}}
+.dom em{{display:block;font-style:normal;font-weight:700;color:{GOLD}}}
+.dom .dc{{font-weight:800;white-space:nowrap}}
+.dom .dp{{display:flex;align-items:center}}
+.dom .dp small{{display:block;font-weight:500;color:#CFE3D4;line-height:1.1}}
+.dom .dp b{{font-weight:800;direction:ltr;white-space:nowrap;display:flex;align-items:baseline;gap:6px;flex-direction:row-reverse;line-height:1.05}}
+.dom .dp b i{{font-style:normal;font-weight:700;color:{GOLD}}}
+.dom .dp span{{width:2px;align-self:stretch;background:{GOLD};opacity:.7}}
 .foot{{position:absolute;left:0;right:0;text-align:center;font-weight:700;color:{G}}}
 '''
 POST='''
 .hd{top:268px}.hd .t{font-size:48px}.hd .t img{height:44px}
 .hd .st{font-size:28px;padding:8px 28px}
-.tbl{left:48px;right:48px;top:418px;grid-template-rows:repeat(7,88px);grid-auto-flow:column;grid-template-columns:1fr 1fr;gap:10px 18px}
+.dom{left:48px;right:48px;top:410px;height:100px;padding:0 34px}
+.dom em{font-size:22px}.dom .dc{font-size:36px}
+.dom .dp{gap:26px}.dom .dp small{font-size:20px}.dom .dp b{font-size:38px}.dom .dp b i{font-size:20px}
+.tbl{left:48px;right:48px;top:526px;grid-template-rows:repeat(7,80px);grid-auto-flow:column;grid-template-columns:1fr 1fr;gap:9px 18px}
 .r{padding:0 26px 0 22px}
 .cn{font-size:36px}.cn small{font-size:19px;margin-right:10px}
 .ct em{font-size:18px;margin-top:4px}
 .pr s{font-size:21px}.pr b{font-size:38px}.pr b i{font-size:20px}
-.foot{top:1100px;font-size:24px}
+.foot{top:1158px;font-size:22px}
 '''
 STORY='''
 html,body,.s{height:1920px}
 .brand{top:196px}
 .hd{top:392px}.hd .t{font-size:52px}.hd .t img{height:48px}
 .hd .st{font-size:31px;padding:9px 32px}
-.tbl{left:70px;right:70px;top:540px;grid-template-rows:repeat(13,62px);gap:7px}
+.dom{left:70px;right:70px;top:536px;height:104px;padding:0 36px}
+.dom em{font-size:22px}.dom .dc{font-size:36px}
+.dom .dp{gap:26px}.dom .dp small{font-size:20px}.dom .dp b{font-size:38px}.dom .dp b i{font-size:20px}
+.tbl{left:70px;right:70px;top:660px;grid-template-rows:repeat(13,55px);gap:6px}
 .r{padding:0 34px 0 30px}
-.cn{font-size:35px}.cn small{font-size:19px;margin-right:12px}
+.cn{font-size:32px}.cn small{font-size:18px;margin-right:12px}
 .ct em{font-size:19px;margin-right:16px;display:inline}
 .ct{display:flex;align-items:baseline}
 .pr{flex-direction:row;align-items:baseline;gap:18px}
-.pr s{font-size:22px}.pr b{font-size:38px}.pr b i{font-size:21px}
-.foot{top:1448px;font-size:25px}
+.pr s{font-size:21px}.pr b{font-size:35px}.pr b i{font-size:20px}
+.foot{top:1462px;font-size:23px}
 '''
 def build(story):
     body=f'''<div class="s pl">{brand(False)}
 <div class="hd"><div class="t"><img src="{BIRD}" alt="">أسعار تذاكر الخطوط الجوية العراقية</div>
 <div class="st">ذهاب وإياب من بغداد · <b>بعد الخصم</b></div></div>
+{DOM}
 <div class="tbl">{''.join(row(*r) for r in ROWS)}</div>
 <div class="foot">الأسعار للشخص الواحد، والسعر المشطوب هو السعر الرسمي قبل الخصم</div>
 {numbers(True, bg=G) if not story else ''}</div>'''
