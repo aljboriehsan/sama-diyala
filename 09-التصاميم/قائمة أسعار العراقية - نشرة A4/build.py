@@ -24,7 +24,7 @@ def rows():
     for g,items in GROUPS:
         out+=f'<tr class="grp"><td colspan="4">{g}</td></tr>'
         for c,code,old,new,note in items:
-            nt=f'<small>{note}</small>' if note else ''
+            nt=f' <small>{note}</small>' if note else ''
             out+=f'<tr><td class="c"><b>{c}</b>{nt}</td><td class="k">{code}</td><td class="o"><s>{old}</s></td><td class="n">{new}</td></tr>'
     return out
 
@@ -70,7 +70,7 @@ th.o,th.n,th.k{{text-align:center}}
 td{{padding:0 14px;height:35px;border-bottom:1px solid #DCE8DF;font-size:17px;vertical-align:middle}}
 tr.grp td{{height:28px;background:{LG};font-weight:800;font-size:15px;color:{DG};border-bottom:none;letter-spacing:.2px}}
 td.c b{{font-weight:800;font-size:18px}}
-td.c small{{font-weight:700;font-size:12px;color:{DG};margin-right:10px}}
+td.c small{{display:inline-block;font-weight:700;font-size:12px;color:{DG};margin-right:10px}}
 td.k{{text-align:center;font-weight:700;font-size:13px;letter-spacing:2px;color:#6E8F78;direction:ltr}}
 td.o{{text-align:center;direction:ltr}}
 td.o s{{font-weight:700;font-size:15px;color:#7d8a82;text-decoration:line-through;text-decoration-color:#D7262E;text-decoration-thickness:2px}}
