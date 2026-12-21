@@ -19,13 +19,15 @@ BIRD_W='../../06-مصادر-الشعار/العراقية/طائر العراق�
 PIN='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'
 PHONE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'
 
+def sv(o,n): return f"{int(o.replace(',',''))-int(n.replace(',','')):,}"
+
 def rows():
     out=''
     for g,items in GROUPS:
-        out+=f'<tr class="grp"><td colspan="4">{g}</td></tr>'
+        out+=f'<tr class="grp"><td colspan="5">{g}</td></tr>'
         for c,code,old,new,note in items:
             nt=f' <small>{note}</small>' if note else ''
-            out+=f'<tr><td class="c"><b>{c}</b>{nt}</td><td class="k">{code}</td><td class="o"><s>{old}</s></td><td class="n">{new}</td></tr>'
+            out+=f'<tr><td class="c"><b>{c}</b>{nt}</td><td class="k">{code}</td><td class="o"><s>{old}</s></td><td class="v"><span>وفّر<b>{sv(old,new)}</b></span></td><td class="n">{new}</td></tr>'
     return out
 
 html=f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{FONTS}
@@ -64,11 +66,15 @@ html,body{{width:794px;height:1123px;overflow:hidden;background:#fff;-webkit-pri
 .dom .pp b{{font-weight:800;font-size:23px;direction:ltr;white-space:nowrap}}
 .dom .pp b i{{font-style:normal;font-weight:700;font-size:13px;color:{DG};margin-left:4px}}
 table{{position:absolute;left:48px;right:48px;top:384px;width:698px;border-collapse:collapse}}
-th{{background:{G};color:#fff;font-weight:700;font-size:15px;padding:9px 14px;text-align:right}}
+th{{background:{G};color:#fff;font-weight:700;font-size:14px;padding:9px 10px;text-align:right;white-space:nowrap}}
 th:first-child{{border-radius:0 12px 0 0}} th:last-child{{border-radius:12px 0 0 0}}
-th.o,th.n,th.k{{text-align:center}}
+th.o,th.n,th.k,th.v{{text-align:center}}
+td.v{{text-align:center;padding:0 6px}}
+td.v span{{display:inline-block;background:{LG};border:1px solid rgba(14,77,44,.18);color:{G};font-weight:700;font-size:13px;border-radius:99px;padding:3px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}}
+td.v span b{{direction:ltr;font-weight:800}}
 td{{padding:0 14px;height:35px;border-bottom:1px solid #DCE8DF;font-size:17px;vertical-align:middle}}
 tr.grp td{{height:28px;background:{LG};font-weight:800;font-size:15px;color:{DG};border-bottom:none;letter-spacing:.2px}}
+td.c{{white-space:nowrap}}
 td.c b{{font-weight:800;font-size:18px}}
 td.c small{{display:inline-block;font-weight:700;font-size:12px;color:{DG};margin-right:10px}}
 td.k{{text-align:center;font-weight:700;font-size:13px;letter-spacing:2px;color:#6E8F78;direction:ltr}}
@@ -98,7 +104,7 @@ td.n::after{{content:" د.ع";font-weight:700;font-size:12px;color:{DG}}}
 <div class="dom"><div class="h"><b>داخل العراق</b><span>من بغداد</span></div>
   <div class="cs">{''.join(f'<div><b>{c}</b><small>{k}</small></div>' for c,k in DOM)}</div>
   <div class="pp"><div><span>ذهاب</span><b>{DOM_OW}<i>د.ع</i></b></div><div><span>ذهاب وإياب</span><b>{DOM_RT}<i>د.ع</i></b></div></div></div>
-<table><thead><tr><th>الوجهة</th><th class="k">المطار</th><th class="o">السعر الرسمي</th><th class="n">ذهاب وإياب بعد الخصم</th></tr></thead>
+<table><thead><tr><th>الوجهة</th><th class="k">المطار</th><th class="o">السعر الرسمي</th><th class="v">التوفير</th><th class="n">ذهاب وإياب بعد الخصم</th></tr></thead>
 <tbody>{rows()}</tbody></table>
 <div class="note">السعر المشطوب هو السعر الرسمي قبل الخصم</div>
 <div class="bot">
