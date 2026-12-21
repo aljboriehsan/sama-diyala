@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لوحة أسعار العراقية</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--green:#0E4D2C;--gold:#C9A44C;--lgold:#E8CF86}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:#fff;background:#06301B}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 85% 55% at 50% 42%,#14643C 0%,#0B4227 45%,#052615 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.07) 0 3px,transparent 3px 90px)}
+.stripes{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:#3E9A57}
+/* brand */
+.head{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;gap:34px;align-items:center}
+.brand{display:inline-flex;flex-direction:column;align-items:center}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{height:80px;display:block} .lock b{font-weight:800;font-size:60px;line-height:1;white-space:nowrap;transform:translateY(4px)}
+.tg{margin-top:12px;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap}
+.tg span{display:block}
+.ia{display:flex;align-items:center;gap:22px}
+.ia i{width:2.5px;height:110px;background:var(--gold);display:block;opacity:.85}
+.ia img{height:52px;display:block}
+/* hook / title */
+#ttl{position:absolute;top:420px;left:0;right:0;text-align:center}
+#ttl h1{font-weight:800;font-size:74px;line-height:1.1}
+#ttl h1 em{font-style:normal;color:var(--lgold)}
+#ttl p{margin-top:14px;display:inline-block;font-weight:700;font-size:34px;color:var(--green);background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);border-radius:99px;padding:8px 30px 10px}
+/* board */
+#board{position:absolute;left:44px;right:44px;top:640px;border-radius:34px;padding:22px 26px 28px;background:linear-gradient(180deg,#14211b,#0a120e);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 3px rgba(201,164,76,.35);transform-origin:50% 0}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:2px 6px 18px;border-bottom:2px solid rgba(201,164,76,.3)}
+.bh .t{display:flex;align-items:center;gap:14px;font-weight:800;font-size:34px;color:var(--lgold);white-space:nowrap}
+.bh .t svg{width:40px;height:40px;fill:var(--lgold);transform:rotate(-45deg)}
+.bh .g{width:330px;height:66px}
+.bh .g .L{font-size:36px;color:#F3EEDD}
+.ch{display:flex;gap:12px;padding:14px 4px 4px;font-weight:700;font-size:24px;color:#8FA99A}
+.ch span{text-align:center} .c1{flex:1.5} .c2{flex:.9} .c3{flex:1.15}
+.row{display:flex;gap:12px;margin-top:12px;align-items:center}
+.cell{position:relative;height:104px;border-radius:12px;background:linear-gradient(180deg,#24342c 0%,#1a2620 49.6%,#0f1813 50.4%,#16211b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.4);overflow:hidden}
+.cell::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:#050806;z-index:9}
+.L{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;color:#F3EEDD;white-space:nowrap;backface-visibility:hidden}
+.nw .L{color:var(--lgold);direction:ltr;font-size:50px}
+.L.top{clip-path:inset(0 0 50% 0)} .L.bot{clip-path:inset(50% 0 0 0)}
+.L.ft{clip-path:inset(0 0 50% 0);background:linear-gradient(180deg,#24342c,#1a2620 50%,transparent 50%)}
+.L.fb{clip-path:inset(50% 0 0 0);background:linear-gradient(180deg,transparent 50%,#0f1813 50%,#16211b)}
+.old{position:relative;height:104px;display:flex;align-items:center;justify-content:center}
+.old b{position:relative;font-weight:700;font-size:40px;color:#9DAFA4;direction:ltr}
+.old b u{position:absolute;left:-6px;top:50%;height:4px;margin-top:-2px;background:#E0313A;border-radius:2px;transform:rotate(-8deg);transform-origin:0 50%;width:0}
+.note{margin-top:16px;text-align:center;font-weight:700;font-size:26px;color:var(--lgold);height:34px}
+#sub{position:absolute;left:0;right:0;top:1500px;text-align:center;font-weight:700;font-size:34px;color:#DCEBE0}
+/* closing */
+#C{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:560px;opacity:0}
+#C .k{font-weight:800;font-size:66px;text-align:center;line-height:1.2}
+#C .k em{font-style:normal;color:var(--lgold)}
+#C .s{margin-top:18px;font-weight:500;font-size:36px;color:#DCEBE0}
+.nums{margin-top:52px;display:flex;flex-direction:column;gap:22px}
+.num{width:760px;display:flex;align-items:center;justify-content:center;gap:24px;direction:ltr;padding:16px 30px;border-radius:999px;background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.num b{font-weight:800;font-size:60px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--green)} .iw{width:50px;height:50px} .ip{width:42px;height:42px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="S">
+  <div class="lines" id="lines"></div>
+  <div class="head" id="head"><div class="brand"><div class="lock" id="lock"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><b>سماء ديالى</b></div>
+    <div class="tg" id="tg"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div></div>
+    <div class="ia"><i></i><img src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أبيض.png" alt=""></div></div>
+  <div id="ttl"><h1>أسعار <em>العراقية</em> بعد الخصم</h1><p>ذهاب وإياب من بغداد · للشخص الواحد</p></div>
+  <div id="board">
+    <div class="bh"><div class="t"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>المغادرة من بغداد</div><div class="cell g" id="grp"></div></div>
+    <div class="ch"><span class="c1">الوجهة</span><span class="c2">السعر الرسمي</span><span class="c3">بعد الخصم (د.ع)</span></div>
+    <div id="rows"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div id="C">
+    <div class="k">احجز تذكرتك من<br><em>الوكيل العام</em></div>
+    <div class="s">وتصلك على الواتساب من أي محافظة</div>
+    <div class="nums"><div class="num"><span class="ics"></span><b>0774 1777 500</b></div><div class="num"><span class="ics"></span><b>077 0006 9900</b></div><div class="num"><span class="ics"></span><b>077 0756 4440</b></div></div>
+  </div>
+  <div class="stripes"><i></i><i></i></div>
+  <div id="flash"></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.900-.8 2.2-1.600.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+document.querySelectorAll('.ics').forEach(e=>e.innerHTML=WA+PH);
+const PAGES=[
+ {g:'تركيا',rows:[['إسطنبول','589,000','570,000'],['إسطنبول صبيحة','550,000','535,000'],['أنقرة','538,000','525,000'],['أنطاليا','555,000','540,000'],['سامسون','491,000','475,000']],note:''},
+ {g:'الدول العربية',rows:[['بيروت','419,000','410,000'],['عمّان','596,000','580,000'],['القاهرة','603,000','585,000'],['مسقط','618,000','600,000']],note:''},
+ {g:'آسيا وروسيا',rows:[['موسكو','943,000','915,000'],['دلهي','1,358,000','1,300,000'],['بكين','2,130,000','2,050,000'],['غوانزو','2,675,000','2,550,000']],note:'دلهي وبكين وغوانزو مفتوحة العودة · بكين عبر البصرة'},
+];
+const NR=5, B=0.50485, D=4*B, PG=8*B, CL=D+3*PG; window.TOTAL=CL+10*B;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+let html='';for(let i=0;i<NR;i++)html+=`<div class="row"><div class="cell c1" id="c${i}"></div><div class="old c2"><b id="o${i}"><span></span><u></u></b></div><div class="cell c3 nw" id="n${i}"></div></div>`;
+$('rows').innerHTML=html;
+function mk(el){el.innerHTML='<div class="L top"></div><div class="L bot"></div><div class="L ft"></div><div class="L fb"></div>';return [...el.children];}
+const FL={};
+function core(L,seq,t0,step,t){
+  const n=seq.length,x=(t-t0)/step;let k=Math.floor(x),f=x-k;
+  const set=(a,b,c,d)=>{[a,b,c,d].forEach((v,i)=>{L[i].textContent=v;L[i].style.fontSize=v.length>10?'39px':'';});};
+  if(x<0){set(seq[0],seq[0],'','');L[2].style.opacity=0;L[3].style.opacity=0;return;}
+  if(k>=n-1){const v=seq[n-1];set(v,v,'','');L[2].style.opacity=0;L[3].style.opacity=0;return;}
+  const p=seq[k],q=seq[k+1];set(q,p,p,q);
+  if(f<.5){L[2].style.opacity=1;L[2].style.transform='perspective(500px) rotateX('+(-180*f)+'deg)';L[3].style.opacity=0;}
+  else{L[2].style.opacity=0;L[3].style.opacity=1;L[3].style.transform='perspective(500px) rotateX('+(180*(1-f))+'deg)';}
+}
+// segments: [{land, seq}] ; seq[0] = previous value
+function flap(id,segs,t){const L=FL[id]||(FL[id]=mk($(id)));let s=null;for(const g of segs)if(t>=g.t0)s=g;if(!s){core(L,[''],0,1,t);return;}core(L,s.seq,s.t0,s.st,t);}
+const JC=['دبي','باكو','عمّان','موسكو','تونس','كييف','روما','جدة','مسقط','لاهور'];
+const rnd=i=>{const x=Math.sin(i*99.13)*43758.5;return x-Math.floor(x);};
+function junkNum(i,len){let s='';const d=len.replace(/,/g,'').length;for(let j=0;j<d;j++)s+=Math.floor(rnd(i*7+j)*10);return (+s).toLocaleString('en-US').padStart(len.length,' ');}
+const ST=.07, SEG={};
+function build(){
+  const mkseg=(prev,fin,land,jfn,n)=>{const seq=[prev];for(let j=0;j<n;j++)seq.push(jfn(j));seq.push(fin);return {t0:land-(seq.length-1)*ST,st:ST,seq};};
+  for(let i=0;i<NR;i++){SEG['c'+i]=[];SEG['n'+i]=[];}
+  SEG.grp=[];
+  let pc=Array(NR).fill(''),pn=Array(NR).fill(''),pg='';
+  PAGES.forEach((P,pi)=>{
+    const land=D+pi*PG;
+    const nj=L0=>pi==0?Math.max(3,Math.round((L0+.35)/ST)-1):null;
+    SEG.grp.push(mkseg(pg,P.g,land-.25,j=>['أوروبا','آسيا','الخليج','أفريقيا'][(j+pi)%4],nj(land-.25)||3));pg=P.g;
+    for(let i=0;i<NR;i++){
+      const r=P.rows[i]||['','',''], L=land+i*.11;
+      SEG['c'+i].push(mkseg(pc[i],r[0],L,j=>r[0]?JC[(i*3+j+pi*5)%JC.length]:'',r[0]?(nj(L)||4):1));pc[i]=r[0];
+      SEG['n'+i].push(mkseg(pn[i],r[2],L+.18,j=>r[2]?junkNum(pi*50+i*9+j,r[2]):'',r[2]?(nj(L+.18)||5):1));pn[i]=r[2];
+    }
+  });
+}
+build();
+window.seek=function(t){
+  $('lines').style.transform='translateX('+(-t*18)+'px)';
+  // board in from frame 0 already visible (hook); slight settle
+  flap('grp',SEG.grp,t);
+  const pi=Math.max(0,Math.min(2,Math.floor((t-D+.3)/PG)));
+  for(let i=0;i<NR;i++){
+    flap('c'+i,SEG['c'+i],t); flap('n'+i,SEG['n'+i],t);
+    // old price: appears after landing, strike draws, fades before page change
+    const P=PAGES[pi], r=P.rows[i], land=D+pi*PG+i*.11, o=$('o'+i);
+    o.firstChild.textContent=r?r[1]:'';
+    const a=E((t-land-.1)/.25), out=pi<2?1-E((t-(D+(pi+1)*PG-.45))/.3):1;
+    o.style.opacity=t<D-.3?0:a*out;
+    o.lastChild.style.width=(r?(o.firstChild.offsetWidth+12)*E((t-land-.45)/.3):0)+'px';
+  }
+  $('note').textContent=PAGES[pi].note; $('note').style.opacity=pi==2?E((t-(D+2*PG+.8))/.3):0;
+  const fl=(t-D)%PG, fp=t>=D&&t<CL?fl:9; $('flash').style.opacity=fp<.14?.10*(1-fp/.14):0;
+  // closing
+  const c=E((t-CL)/.5);
+  $('board').style.opacity=1-c; $('board').style.transform='translateY('+(60*c)+'px) scale('+(1-.06*c)+')';
+  $('ttl').style.opacity=1-c;
+  $('C').style.opacity=t<CL?0:c; $('C').style.transform='translateY('+((1-c)*40)+'px)';
+  [...document.querySelectorAll('.num')].forEach((n,k)=>{const p=back((t-CL-.4-k*.15)/.45);n.style.transform='scale('+(t<CL+.4+k*.15?0.6:.6+.4*p)+')';n.style.opacity=E((t-CL-.4-k*.15)/.3);});
+};
+document.fonts.ready.then(()=>{
+  const l=$('lock'),t=$('tg'),a=t.children[0],W=l.getBoundingClientRect().width;
+  let f=40;t.style.fontSize=f+'px';while(a.getBoundingClientRect().width>W&&f>8){f-=.25;t.style.fontSize=f+'px';}
+  let ws=0;for(let i=0;i<60;i++){const d=W-a.getBoundingClientRect().width;if(Math.abs(d)<.3)break;ws+=d/4*.9;a.style.wordSpacing=ws+'px';}
+  window.seek(0);document.body.dataset.ready='1';});
+</script></body></html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>داخل العراق 125,000</title>
+<link rel="stylesheet" href="fonts.css"><script src="map.js"></script>
+<style>
+:root{--green:#0E4D2C;--mid:#2F7A41;--gold:#C9A44C;--dg:#A8862F;--lg:#E9F2EA}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:T;color:var(--green);background:#fff}
+#S{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 90% 60% at 50% 45%,#FFFFFF 0%,#F4F8F4 55%,#E3EEE5 100%)}
+.lines{position:absolute;inset:-200px;background:repeating-linear-gradient(-35deg,rgba(201,164,76,.10) 0 3px,transparent 3px 90px)}
+.stripes{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;gap:9px}
+.stripes i{display:block;width:60px;height:8px;transform:skewX(-35deg);border-radius:2px}
+.stripes i:nth-child(1){background:var(--gold)} .stripes i:nth-child(2){background:var(--mid)}
+.head{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;gap:34px;align-items:center}
+.brand{display:inline-flex;flex-direction:column;align-items:center}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{height:80px;display:block} .lock b{font-weight:800;font-size:60px;line-height:1;white-space:nowrap;transform:translateY(4px)}
+.tg{margin-top:12px;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap}
+.tg span{display:block}
+.ia{display:flex;align-items:center;gap:22px}
+.ia i{width:2.5px;height:110px;background:var(--gold);display:block}
+.ia img{height:52px;display:block}
+#hook{position:absolute;top:410px;left:0;right:0;text-align:center}
+#hook .a{font-weight:800;font-size:64px;line-height:1.1}
+#hook .b{margin-top:6px;font-weight:800;font-size:96px;line-height:1.05;color:var(--dg);direction:rtl}
+#hook .b small{font-size:50px;color:var(--green);font-weight:700;margin-left:10px}
+#hook .b i{font-style:normal;font-size:46px;font-weight:700}
+#map{position:absolute;left:147px;top:690px;width:785px;height:797px;transform-origin:50% 0}
+#map svg{position:absolute;inset:0;overflow:visible}
+.cty{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;opacity:0;background:#fff;border-radius:22px;padding:12px 18px 14px;box-shadow:0 12px 26px rgba(14,77,44,.28);border:2px solid rgba(201,164,76,.6)}
+.cty b{font-weight:800;font-size:40px;line-height:1;color:var(--green)}
+.cty b small{font-weight:700;font-size:22px;letter-spacing:2px;color:var(--dg);margin-right:8px}
+.cty span{font-weight:800;font-size:34px;direction:ltr;color:var(--green);background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);border-radius:99px;padding:5px 18px 7px}
+.cty span i{font-style:normal;font-size:22px;font-weight:700;margin-left:6px}
+#bl{position:absolute;font-weight:800;font-size:40px;white-space:nowrap;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+/* card */
+#card{position:absolute;left:60px;right:60px;top:1050px;border-radius:34px;background:linear-gradient(160deg,#16653B,#0E4D2C 55%,#0A3D22);color:#fff;box-shadow:0 30px 60px rgba(14,77,44,.35);padding:34px 40px 30px;opacity:0}
+#card::before{content:"";position:absolute;inset:0;border-radius:34px;box-shadow:inset 0 0 0 3px rgba(201,164,76,.55);pointer-events:none}
+.ck{display:flex;justify-content:center;align-items:center;gap:20px;font-weight:700;font-size:30px;color:#CFE3D4}
+.rt{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:22px}
+.rt .c{text-align:center} .rt .c b{display:block;font-weight:800;font-size:46px;line-height:1.1} .rt .c small{font-weight:700;font-size:22px;letter-spacing:3px;color:var(--gold)}
+.rt .ar{display:flex;flex-direction:column;gap:2px;color:var(--gold)} .rt .ar svg{width:56px;height:20px}
+.rt .dests{display:flex;gap:26px}
+.pp{margin-top:28px;display:flex;gap:22px}
+.pp>div{flex:1;border-radius:22px;padding:18px 10px 20px;text-align:center}
+.pp .o{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25)}
+.pp .r{background:linear-gradient(180deg,#F2DC98,#C9A44C 60%,#B28F3C);color:var(--green)}
+.pp span{display:block;font-weight:700;font-size:32px}
+.pp b{display:block;margin-top:4px;font-weight:800;font-size:72px;line-height:1.05;direction:ltr}
+.pp b i{font-style:normal;font-size:32px;font-weight:700;margin-left:8px}
+.ft{margin-top:24px;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:30px;color:#E6F0E8}
+.ft img{height:30px}
+/* closing */
+#C{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:560px;opacity:0}
+#C .k{font-weight:800;font-size:68px;text-align:center;line-height:1.2}
+#C .k em{font-style:normal;color:var(--dg)}
+#C .s{margin-top:16px;font-weight:700;font-size:38px;color:var(--mid)}
+#C .pr{margin-top:30px;display:flex;gap:18px}
+#C .pr span{font-weight:800;font-size:34px;border-radius:99px;padding:10px 26px;background:var(--lg);border:2px solid rgba(14,77,44,.2);direction:rtl}
+.nums{margin-top:44px;display:flex;flex-direction:column;gap:22px}
+.num{width:760px;display:flex;align-items:center;justify-content:center;gap:24px;direction:ltr;padding:16px 30px;border-radius:999px;background:linear-gradient(180deg,#1B7444,#0E4D2C);color:#fff;box-shadow:0 12px 28px rgba(14,77,44,.3)}
+.num b{font-weight:800;font-size:60px;word-spacing:-8px}
+.ics{display:flex;gap:12px;align-items:center} .ics svg{fill:var(--gold)} .iw{width:50px;height:50px} .ip{width:42px;height:42px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="S">
+  <div class="lines" id="lines"></div>
+  <div class="head"><div class="brand"><div class="lock" id="lock"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><b>سماء ديالى</b></div>
+    <div class="tg" id="tg"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div></div>
+    <div class="ia"><i></i><img src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png" alt=""></div></div>
+  <div id="hook"><div class="a">رحلات داخل العراق</div><div class="b"><small>ذهاب</small>125,000 <i>د.ع</i></div></div>
+  <div id="map"><svg id="sv"></svg>
+    <div class="cty" id="L_ebl"><b>أربيل<small>EBL</small></b><span>125,000<i>د.ع</i></span></div>
+    <div class="cty" id="L_isu"><b>السليمانية<small>ISU</small></b><span>125,000<i>د.ع</i></span></div>
+    <div class="cty" id="L_bsr"><b>البصرة<small>BSR</small></b><span>125,000<i>د.ع</i></span></div>
+    <div id="bl">بغداد</div>
+  </div>
+  <div id="card">
+    <div class="ck">على متن الخطوط الجوية العراقية</div>
+    <div class="rt"><div class="c"><b>بغداد</b><small>BGW</small></div>
+      <div class="ar"><svg viewBox="0 0 56 20"><path d="M2 10h46M40 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="scale(-1,1) translate(-56,0)"/></svg><svg viewBox="0 0 56 20"><path d="M2 10h46M40 3l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="dests"><div class="c"><b>أربيل</b><small>EBL</small></div><div class="c"><b>السليمانية</b><small>ISU</small></div><div class="c"><b>البصرة</b><small>BSR</small></div></div></div>
+    <div class="pp"><div class="o"><span>ذهاب</span><b>125,000<i>د.ع</i></b></div><div class="r"><span>ذهاب وإياب</span><b>200,000<i>د.ع</i></b></div></div>
+    <div class="ft"><img src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أبيض.png" alt="">السعر للشخص الواحد</div>
+  </div>
+  <div id="C">
+    <div class="k">تذكرتك <em>على الواتساب</em><br>من أي محافظة</div>
+    <div class="pr"><span>ذهاب 125,000 د.ع</span><span>ذهاب وإياب 200,000 د.ع</span></div>
+    <div class="nums"><div class="num"><span class="ics"></span><b>0774 1777 500</b></div><div class="num"><span class="ics"></span><b>077 0006 9900</b></div><div class="num"><span class="ics"></span><b>077 0756 4440</b></div></div>
+  </div>
+  <div class="stripes"><i></i><i></i></div>
+  <div id="flash"></div>
+</div>
+<script>
+const WA='<svg class="iw" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg class="ip" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+document.querySelectorAll('.ics').forEach(e=>e.innerHTML=WA+PH);
+const B=0.50485, D=4*B, CARD=D+8*B, CL=D+16*B; window.TOTAL=CL+10*B;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const M=window.MAP, NS='http://www.w3.org/2000/svg', sv=$('sv');
+sv.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);
+sv.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7444"/><stop offset="1" stop-color="#0B3F23"/></linearGradient>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0E4D2C" flood-opacity=".28"/></filter></defs>
+<path d="${M.d}" fill="url(#gf)" stroke="#C9A44C" stroke-width="4" stroke-linejoin="round" filter="url(#sh)"/>`;
+const [bx,by]=M.c.bgw;
+const DEST=[['ebl',-150,'left'],['isu',130,'right'],['bsr',150,'left']];
+const PL='<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#fff" stroke="#0E4D2C" stroke-width="1.4" stroke-linejoin="round"/>';
+const FL=DEST.map(([k,off],i)=>{
+  const [x,y]=M.c[k], mx=(bx+x)/2, my=(by+y)/2, dx=x-bx, dy=y-by, n=Math.hypot(dx,dy), cx=mx-dy/n*off*.6, cy=my+dx/n*off*.6;
+  const p=document.createElementNS(NS,'path'); p.setAttribute('d',`M${bx},${by} Q${cx},${cy} ${x},${y}`);
+  p.setAttribute('fill','none');p.setAttribute('stroke','#E8CF86');p.setAttribute('stroke-width','5');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-dasharray','2 14');sv.appendChild(p);
+  const dot=document.createElementNS(NS,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',11);dot.setAttribute('fill','#C9A44C');dot.setAttribute('stroke','#fff');dot.setAttribute('stroke-width','4');sv.appendChild(dot);
+  const g=document.createElementNS(NS,'g');g.innerHTML=PL;sv.appendChild(g);
+  return {p,g,dot,len:p.getTotalLength(),k,arr:D+2*B*i,dep:D+2*B*i-1.5*B};
+});
+const ring=document.createElementNS(NS,'circle');ring.setAttribute('cx',bx);ring.setAttribute('cy',by);ring.setAttribute('fill','none');ring.setAttribute('stroke','#C9A44C');ring.setAttribute('stroke-width','4');sv.appendChild(ring);
+const bd=document.createElementNS(NS,'circle');bd.setAttribute('cx',bx);bd.setAttribute('cy',by);bd.setAttribute('r',16);bd.setAttribute('fill','#C9A44C');bd.setAttribute('stroke','#fff');bd.setAttribute('stroke-width','5');sv.appendChild(bd);
+// labels
+const place=(id,x,y,side)=>{const e=$(id),w=e.offsetWidth,h=e.offsetHeight;e.style.left=(side=='left'?x-w-26:x+26)+'px';e.style.top=(y-h/2)+'px';};
+function layout(){
+  place('L_ebl',M.c.ebl[0],M.c.ebl[1]-6,'left'); place('L_isu',M.c.isu[0],M.c.isu[1]+14,'right'); place('L_bsr',M.c.bsr[0],M.c.bsr[1],'left');
+  const b=$('bl');b.style.left=(bx-b.offsetWidth-30)+'px';b.style.top=(by+4)+'px';
+}
+window.seek=function(t){
+  $('lines').style.transform='translateX('+(-t*18)+'px)';
+  // baghdad pulse
+  const ph=(t%B)/B; ring.setAttribute('r',16+40*ph); ring.setAttribute('opacity',(1-ph)*.9);
+  FL.forEach((f,i)=>{
+    const u=cl((t-f.dep)/(f.arr-f.dep)), e=u<1?(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2):1;
+    f.p.style.opacity=t<f.dep?0:1;
+    // reveal dashed line behind the plane via mask: draw only up to e
+    f.p.setAttribute('stroke-dasharray',`2 14`); f.p.style.clipPath='none';
+    const L=f.len*e; f.p.setAttribute('d',f.p.getAttribute('d')); f.p.style.strokeDashoffset=0;
+    f.p.setAttribute('stroke-dasharray', e>=1?'2 14':(()=>{let s='',acc=0;while(acc+16<L){s+='2 14 ';acc+=16;}return s+'0 '+(f.len*2);})());
+    const pt=f.p.getPointAtLength(Math.max(.1,L)), pt2=f.p.getPointAtLength(Math.min(f.len,L+2));
+    const ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*180/Math.PI+90;
+    f.g.setAttribute('transform',`translate(${pt.x},${pt.y}) rotate(${ang}) scale(2.3) translate(-12,-12)`);
+    f.g.style.opacity=t<f.dep||t>f.arr+.15?0:1;
+    f.dot.style.opacity=t>=f.arr?1:0;
+    const lb=$('L_'+f.k), q=back((t-f.arr)/.4); lb.style.opacity=E((t-f.arr)/.2); lb.style.transform='scale('+(t<f.arr?.5:.5+.5*q)+')';
+  });
+  $('bl').style.opacity=1;
+  // flash on each landing
+  let fl=0; FL.forEach(f=>{const d=t-f.arr;if(d>=0&&d<.14)fl=.18*(1-d/.14);}); const dc=t-CARD; if(dc>=0&&dc<.14)fl=.18*(1-dc/.14); $('flash').style.opacity=fl;
+  // card phase: map shrinks up, hook out
+  const c=E((t-CARD)/.55);
+  $('map').style.transform=`translateY(${-170*c}px) scale(${1-.47*c})`;
+  $('hook').style.opacity=1-c; $('hook').style.transform=`translateY(${-30*c}px)`;
+  $('card').style.opacity=t<CARD?0:E((t-CARD-.15)/.4); $('card').style.transform=`translateY(${(1-E((t-CARD-.15)/.5))*120}px)`;
+  // closing
+  const z=E((t-CL)/.5);
+  if(t>=CL){$('map').style.opacity=1-z;$('card').style.opacity=1-z;}else{$('map').style.opacity=1;}
+  $('C').style.opacity=t<CL?0:z; $('C').style.transform='translateY('+((1-z)*40)+'px)';
+  [...document.querySelectorAll('.num')].forEach((n,k)=>{const s0=CL+.5+k*.15,p=back((t-s0)/.45);n.style.transform='scale('+(t<s0?.6:.6+.4*p)+')';n.style.opacity=E((t-s0)/.3);});
+};
+document.fonts.ready.then(()=>{
+  const l=$('lock'),t=$('tg'),a=t.children[0],W=l.getBoundingClientRect().width;
+  let f=40;t.style.fontSize=f+'px';while(a.getBoundingClientRect().width>W&&f>8){f-=.25;t.style.fontSize=f+'px';}
+  let ws=0;for(let i=0;i<60;i++){const d=W-a.getBoundingClientRect().width;if(Math.abs(d)<.3)break;ws+=d/4*.9;a.style.wordSpacing=ws+'px';}
+  layout(); window.seek(0); document.body.dataset.ready='1';});
+</script></body></html>
