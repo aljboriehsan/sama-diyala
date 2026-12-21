@@ -137,9 +137,21 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 @media(max-width:760px){.pass{grid-template-columns:minmax(0,1fr);grid-template-areas:'main' 'stub' 'act'}.pass .main{padding-bottom:clamp(16px,2.2vw,26px)}.stub{border-inline-start:0;border-top:2px dashed #c9d9cd;border-radius:0}.stub::before,.stub::after{top:-13px;bottom:auto}.stub::before{inset-inline-start:-12px}.stub::after{inset-inline-start:auto;inset-inline-end:-12px}.act .btn{width:100%}}
 
 /* offers */
-.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 14px;margin-top:24px;scrollbar-width:thin}
-.card{flex:0 0 min(84vw,320px);scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.13);display:flex;flex-direction:column}
-.card .ph{height:200px;background-size:cover;background-position:center;position:relative}
+.row{--n:3;--gap:18px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:10px 16px 40px;margin:14px -16px -20px;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{display:none}
+.row>.card,.row>.vcard{box-shadow:0 8px 18px rgba(14,77,44,.11)}
+.row.anim{scroll-snap-type:none;scroll-behavior:auto}
+.row{scroll-behavior:auto}
+.row>*{flex:0 0 calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));scroll-snap-align:start;min-width:0}
+@media(max-width:980px){.row{--n:2}}
+@media(max-width:640px){.row{--n:1.12;--gap:14px}}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#c8dacd;cursor:pointer;transition:width .35s,background .35s}
+.dots button.on{width:26px;background:var(--gd)}
+.nav2 button{transition:opacity .25s}
+.nav2 button:disabled{opacity:.35;cursor:default}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.13);display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;background-size:cover;background-position:center;position:relative}
 .card .ph.art{display:grid;place-items:center;background:repeating-linear-gradient(-60deg,transparent 0 46px,rgba(201,164,76,.16) 46px 52px),linear-gradient(135deg,#0E4D2C,#1d6a3d)}
 .card .ph.art b{direction:ltr;color:var(--gd);font-size:40px;font-weight:800;letter-spacing:2px}
 .card .ph.art .tag{background:var(--gd);color:var(--g)}
@@ -160,16 +172,26 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 
 /* visas */
 .visawrap{background:var(--lt)}
-.visas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px}
 .vcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.12);display:flex;flex-direction:column}
-.vcard .ph{height:170px;background-size:cover;background-position:center;position:relative}
+.vcard .ph{aspect-ratio:16/10;background-size:cover;background-position:center;position:relative}
+.vcard .ph.art{display:grid;place-items:center;background:repeating-linear-gradient(-60deg,transparent 0 46px,rgba(201,164,76,.16) 46px 52px),linear-gradient(135deg,#0E4D2C,#1d6a3d)}
+.vcard .ph.art b{direction:ltr;color:var(--gd);font-size:40px;font-weight:800;letter-spacing:2px}
+.vcard .ph.art span{position:absolute;bottom:12px;color:#fff;font-weight:700;font-size:15px;opacity:.9}
 .vcard .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .opts{margin-block:6px 4px}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;border-top:1.5px dashed #d8e5db}
 .opt b{display:block;color:var(--g);font-weight:800}
 .opt small{display:block;color:var(--mut);font-size:14px}
-.opt .pr{font-size:22px;font-weight:800;color:var(--g);white-space:nowrap}
-.vcard .btn{margin-top:auto}
+.opt .pr{font-size:17px;font-weight:700;color:var(--g);white-space:nowrap}
+.vcard .ul2{margin-bottom:8px}
+.vcard .btn{margin-top:10px}
+/* extra services */
+.xsv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
+.xcard{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(14,77,44,.10);display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--gd)}
+.xcard svg{width:38px;height:38px;color:var(--g2)}
+.xcard h3{font-size:21px;font-weight:800;color:var(--g)}
+.xcard p{color:var(--mut);font-size:15px}
+.xcard .btn{margin-top:10px;min-height:44px;font-size:15px}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px}
@@ -302,7 +324,7 @@ noRes:'لا نتائج. اكتب اسم المدينة كما هو، ونكمل 
 errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',errDep:'اختر تاريخ الذهاب.',errRetReq:'اختر تاريخ العودة، أو اختر «مرن».',pickD:'اختر التاريخ',flexL:'مرن',flexV:'عودة مرنة',flexM:'مرن',
 days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
 offersH:'البرامج السياحية',offersP:'برامج رأس السنة والرحلات السياحية، والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
-visasH:'الفيزا',visasP:'نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.',
+visasH:'الفيزا',visasP:'نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.',moreH:'خدمات أخرى',moreP:'نجهّز معاملتك ونتابعها حتى تستلمها.',pageL:'الصفحة',
 servicesH:'خدماتنا',s1h:'تذاكر الطيران',s1p:'الخطوط الجوية العراقية وفلاي بغداد وباقي الخطوط، ذهاباً أو ذهاباً وإياباً.',
 s2h:'الفيزا',s2p:'نجهّز طلبك ونتابعه حتى الإصدار، والمطلوب منك في أغلب الحالات جوازك فقط.',
 s3h:'الرحلات السياحية',s3p:'برامج جاهزة تشمل الطيران والفندق والاستقبال والتوديع.',
@@ -312,7 +334,7 @@ ctH:'تواصل معنا',ctP:'بالواتساب أو الاتصال على أ�
 officeAlt:'صالة مكتب سماء ديالى وجدار الخطوط الجوية العراقية',footName:'شركة سماء ديالى للسفر والسياحة',footNote:'نموذج أولي للمراجعة · كانون الأول 2026',
 fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask:'اسأل عن العرض',apply:'قدّم على الفيزا',fromP:'ابتداءً من',perP:'السعر للشخص',onReq:'اسأل عن السعر',iqd:'د.ع',
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
-offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: '},
+offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',askSvc:'اسأل عن الخدمة'},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
 navBook:'Book a flight',navOffers:'Tour packages',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
 hero:'Every airline to every destination,<br>and your ticket from <em>Samaa Diyala</em>',
@@ -324,7 +346,7 @@ noRes:'No match. Type the city name and we will take it from there on WhatsApp.'
 errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',errDep:'Please choose a departure date.',errRetReq:'Please choose a return date, or select “Flexible”.',pickD:'Choose a date',flexL:'Flexible',flexV:'Flexible return',flexM:'flexible',
 days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 offersH:'Tour packages',offersP:'New Year packages and holiday trips. Full details when you contact us.',prev:'Previous',next:'Next',
-visasH:'Visas',visasP:'We apply for your visa and follow it up until it is issued. Prices are per person.',
+visasH:'Visas',visasP:'We apply for your visa and follow it up until it is issued. Prices are per person.',moreH:'Other services',moreP:'We prepare your application and follow it up until you receive it.',pageL:'Page',
 servicesH:'Our services',s1h:'Flight tickets',s1p:'Iraqi Airways, Fly Baghdad and every other airline, one way or round trip.',
 s2h:'Visas',s2p:'We prepare your application and follow it up until the visa is issued. In most cases we only need your passport.',
 s3h:'Tour packages',s3p:'Ready packages with flights, hotel, airport pickup and drop-off.',
@@ -334,7 +356,7 @@ ctH:'Contact us',ctP:'WhatsApp or call any of our numbers, or visit our office.'
 officeAlt:'Samaa Diyala office hall and the Iraqi Airways wall',footName:'Samaa Diyala Travel & Tourism',footNote:'Prototype for review · December 2026',
 fab:'Message us on WhatsApp',waL:'WhatsApp',callL:'Call',ask:'Ask about this offer',apply:'Apply for this visa',fromP:'From',perP:'Per person',onReq:'Ask for price',iqd:'IQD',
 hello:'Hello, I would like to book a flight:',mFrom:'- From: ',mTo:'- To: ',mType:'- Trip: ',mDep:'- Departure: ',mRet:'- Return: ',mPax:'- Passengers: ',flex:'(flexible)',sep:', ',
-offerMsg:'Hello, I would like details about: ',visaMsg:'Hello, I would like to apply for: '}
+offerMsg:'Hello, I would like details about: ',visaMsg:'Hello, I would like to apply for: ',svcMsg:'Hello, I would like to ask about: ',askSvc:'Ask about this service'}
 };
 let lang='ar';
 try{const q=new URLSearchParams(location.search).get('lang');lang=(q==='en'||q==='ar')?q:(localStorage.getItem('sd-lang')==='en'?'en':'ar')}catch(e){}
@@ -349,6 +371,11 @@ const WAI='<svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg
 /* ---------- العروض والفيزا ---------- */
 const offers=[];
 const visas=[];
+const extras=[
+ {ic:'lic',title:{ar:'إجازة السوق الدولية',en:'International driving permit'},desc:{ar:'',en:''},opts:[{n:{ar:'صلاحية 10 سنوات',en:'10-year validity'},d:{ar:'15 إلى 20 يوم عمل',en:'15–20 working days'},p:65000},{n:{ar:'صلاحية سنة',en:'1-year validity'},d:{ar:'يوم عمل واحد',en:'One working day'},p:90000}],from:false},
+ {ic:'car',title:{ar:'التريبتيك',en:'Triptyque'},desc:{ar:'دخول سيارتك العراقية إلى الكويت ودول الخليج',en:'Take your Iraqi car into Kuwait and the Gulf'},opts:[{n:{ar:'سنة، 20 دخولية',en:'1 year, 20 entries'},d:{ar:'خلال 15 دقيقة',en:'Within 15 minutes'},p:350000}],from:false},
+ {ic:'med',title:{ar:'التأمين الصحي للسفر',en:'Travel health insurance'},desc:{ar:'',en:''},opts:[{n:{ar:'لكل دول العالم',en:'Worldwide'},d:{ar:'',en:''},p:30000}],from:true}
+];
 function renderCards(){
  if(!$('row'))return;
  $('row').innerHTML=offers.map(o=>`
@@ -362,25 +389,71 @@ function renderCards(){
    <a class="btn wa" href="${wa(t('offerMsg')+o.title[lang])}" target="_blank" rel="noopener">${WAI}${t('ask')}</a>
   </div>
  </article>`).join('');
- $('visaList').innerHTML=visas.map(v=>`
+ const low=v=>{const ps=v.opts.map(o=>o.p).filter(Boolean);return ps.length?Math.min(...ps):0};
+ const optRows=v=>v.opts.length>1?`<div class="opts">${v.opts.map(o=>`<div class="opt"><span><b>${esc(o.n[lang])}</b>${o.d[lang]?`<small>${esc(o.d[lang])}</small>`:''}</span><span class="pr">${o.p?money(o.p):''}</span></div>`).join('')}</div>`
+   :`<div class="opts"><div class="opt"><span><b>${esc(v.opts[0].n[lang])}</b>${v.opts[0].d[lang]?`<small>${esc(v.opts[0].d[lang])}</small>`:''}</span></div></div>`;
+ $('visaList').innerHTML=[...visas].sort((x,y)=>(low(x)||1e12)-(low(y)||1e12)).map(v=>`
  <article class="vcard">
-  <div class="ph" style="background-image:url(${esc(v.img)})"></div>
+  ${v.img?`<div class="ph" style="background-image:url(${esc(v.img)})"></div>`:`<div class="ph art"><b>${esc(v.art)}</b><span>${esc(v.title[lang])}</span></div>`}
   <div class="bd">
    <div class="code">${esc(v.code)}</div>
    <h3>${esc(v.title[lang])}</h3>
-   <div class="opts">${v.opts.map(o=>`<div class="opt"><span><b>${esc(o.n[lang])}</b><small>${esc(o.d[lang])}</small></span><span class="pr">${money(o.p)}</span></div>`).join('')}</div>
-   <ul>${v.notes[lang].map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+   ${optRows(v)}
+   ${v.notes[lang].length?`<ul class="ul2">${v.notes[lang].map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
+   <div class="price"><small>${low(v)?(v.opts.length>1?t('fromP'):t('perP')):''}</small><b>${low(v)?money(low(v)):t('onReq')}</b></div>
    <a class="btn wa" href="${wa(t('visaMsg')+v.title[lang])}" target="_blank" rel="noopener">${WAI}${t('apply')}</a>
   </div>
  </article>`).join('');
+ const XI={lic:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 9.5h4.5M14 13h4.5"/>',
+  car:'<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13.2" r="1"/><circle cx="16.5" cy="13.2" r="1"/>',
+  med:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="M12 8.5v6M9 11.5h6"/>'};
+ $('xList').innerHTML=extras.map(x=>`
+ <article class="xcard">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${XI[x.ic]}</svg>
+  <h3>${esc(x.title[lang])}</h3>
+  ${x.desc[lang]?`<p>${esc(x.desc[lang])}</p>`:''}
+  ${x.opts.length>1?optRows(x):(x.opts[0].d[lang]?`<p>${esc(x.opts[0].n[lang])} · ${esc(x.opts[0].d[lang])}</p>`:`<p>${esc(x.opts[0].n[lang])}</p>`)}
+  <div class="price"><small>${(x.from||x.opts.length>1)?t('fromP'):t('perP')}</small><b>${money(low(x))}</b></div>
+  <a class="btn wa" href="${wa(t('svcMsg')+x.title[lang])}" target="_blank" rel="noopener">${WAI}${t('askSvc')}</a>
+ </article>`).join('');
+ pagers.forEach(f=>f());
 }
-const row=$('row');
-if(row){
-const step=d=>row.scrollBy({left:d*(document.dir==='rtl'?-1:1)*(row.firstElementChild.offsetWidth+16),behavior:'smooth'});
-$('next').onclick=()=>step(1);
-$('prev').onclick=()=>step(-1);
-row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')row.scrollBy({left:-300,behavior:'smooth'});if(e.key==='ArrowRight')row.scrollBy({left:300,behavior:'smooth'})});
+const pagers=[];
+function pager(rowId,prevId,nextId,dotsId){
+ const row=$(rowId);if(!row)return;
+ const prev=$(prevId),next=$(nextId),dots=$(dotsId);
+ const sgn=()=>getComputedStyle(row).direction==='rtl'?-1:1;
+ const gap=()=>parseFloat(getComputedStyle(row).columnGap)||16;
+ const geo=()=>{const c=row.firstElementChild;if(!c)return null;const w=c.getBoundingClientRect().width+gap();
+  const per=Math.max(1,Math.floor((row.clientWidth+gap()+1)/w));const max=row.scrollWidth-row.clientWidth;
+  const pages=Math.max(1,Math.ceil((row.children.length-per)/per)+1);return{w,per,max,pages}};
+ const pos=()=>Math.abs(row.scrollLeft);
+ const cur=g=>pos()>=g.max-2?g.pages-1:Math.round(pos()/(g.per*g.w));
+ let raf=0;
+ const go=pg=>{const g=geo();if(!g)return;pg=Math.max(0,Math.min(g.pages-1,pg));
+  const to=Math.min(pg*g.per*g.w,g.max),from=pos(),d=to-from;if(Math.abs(d)<1)return;
+  cancelAnimationFrame(raf);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){row.scrollLeft=sgn()*to;return}
+  const dur=Math.min(900,420+Math.abs(d)*.25),t0=performance.now();row.classList.add('anim');
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const tick=now=>{const k=Math.min(1,(now-t0)/dur);row.scrollLeft=sgn()*(from+d*ease(k));
+   if(k<1)raf=requestAnimationFrame(tick);else{row.classList.remove('anim');sync()}};
+  raf=requestAnimationFrame(tick)};
+ const sync=()=>{const g=geo();if(!g)return;const c=cur(g);
+  if(prev)prev.disabled=pos()<2;if(next)next.disabled=pos()>=g.max-2;
+  if(dots){if(dots.children.length!==g.pages){dots.innerHTML='';dots.hidden=g.pages<2;
+    for(let k=0;k<g.pages;k++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t('pageL')+' '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)}}
+   [...dots.children].forEach((b,k)=>b.classList.toggle('on',k===c))}};
+ if(prev)prev.onclick=()=>{const g=geo();if(g)go(cur(g)-1)};
+ if(next)next.onclick=()=>{const g=geo();if(g)go(cur(g)+1)};
+ let sr=0;row.addEventListener('scroll',()=>{cancelAnimationFrame(sr);sr=requestAnimationFrame(sync)},{passive:true});
+ addEventListener('resize',()=>{if(dots)dots.innerHTML='';sync()});
+ row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const g=geo();if(!g)return;
+  const fwd=(e.key==='ArrowLeft')===(sgn()<0);go(cur(g)+(fwd?1:-1))});
+ pagers.push(()=>{row.scrollLeft=0;if(dots)dots.innerHTML='';sync()});
 }
+pager('row','prev','next','rowDots');
+pager('visaList','vprev','vnext','visaDots');
 
 const numRow=(n,disp)=>`<div class="num"><b>${disp}</b><span class="ics"><a href="https://wa.me/964${n.slice(1)}" target="_blank" rel="noopener" aria-label="${t('waL')} ${disp}"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a><a href="tel:${n}" aria-label="${t('callL')} ${disp}"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg></a></span></div>`;
 function renderNums(){
@@ -539,7 +612,7 @@ function applyLang(){
  document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
  document.querySelectorAll('[data-talt]').forEach(el=>el.alt=t(el.dataset.talt));
  const lb=$('lang');if(lb){lb.textContent=t('langBtn');lb.lang=lang==='ar'?'en':'ar'}
- if($('prev')){$('prev').textContent=lang==='ar'?'→':'←';$('next').textContent=lang==='ar'?'←':'→'}
+ [['prev','next'],['vprev','vnext']].forEach(([a,b])=>{if($(a)){$(a).textContent=lang==='ar'?'→':'←';$(b).textContent=lang==='ar'?'←':'→'}});
  [from,to].forEach(i=>{const a=byCode[i.dataset.code];if(a)i.value=label(a)});
  if(errKey)$('err').textContent=t(errKey);
  renderCards();renderNums();renderPax();showDates();upd();
