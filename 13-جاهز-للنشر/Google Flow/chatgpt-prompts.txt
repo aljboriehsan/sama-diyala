@@ -1,0 +1,37 @@
+CHATGPT IMAGE PROMPTS - Samaa Diyala offices posts (no text)
+Attach plane-737-YI-ASU-cutout.png (from google-flow-kit/3-ingredients) where a prompt says [ATTACH PLANE].
+
+01 TAKEOFF [ATTACH PLANE]
+Vertical 4:5 premium airline poster background. Use the attached aircraft exactly as it is, same livery and shape, do not redraw or change it. The whole aircraft is fully visible, not cropped, climbing gently from left to right in the middle of the frame. Soft pale blue-grey sky with light haze, calm and clean. Top 30% and bottom 35% of the image are empty smooth sky for text. Absolutely no text, letters, numbers, logos or watermarks anywhere.
+
+02 WINDOW WHITE [ATTACH PLANE]
+Vertical 4:5 premium poster background on a soft white to light green (#E9F2EA) gradient. In the upper middle, a large oval aircraft window frame in deep green (#0E4D2C) with a thin gold (#C9A44C) rim; through it a blue sky with white clouds. The attached aircraft, exactly as it is and fully visible, flies out of the window so its wings extend beyond the frame. Soft misty green clouds around. Top 15% and bottom 40% empty and clean for text. Absolutely no text, letters, numbers, logos or watermarks.
+
+03 WINDOW GREEN [ATTACH PLANE]
+Same as a large oval aircraft window with a thin cream-gold rim, set on a deep emerald green (#0E4D2C) background with soft blurred pale clouds. Through the window a blue sky with white clouds; the attached aircraft, exactly as it is and fully visible, flies out of the window over the frame. Vertical 4:5. Top 15% and bottom 40% empty for text. Absolutely no text, letters, numbers, logos or watermarks.
+
+04 LIGHT PLANE [ATTACH PLANE]
+Vertical 4:5 clean premium background, white with a very soft light green tint. A large pale circle with a thin gold (#C9A44C) outline in the center, the attached aircraft exactly as it is, fully visible and large, flying in front of the circle toward the upper right, with a thin dotted gold line trailing behind it toward the left edge. Top 30% and bottom 30% empty for text. Absolutely no text, letters, numbers, logos or watermarks.
+
+05 SUNRISE [ATTACH PLANE]
+Vertical 4:5 elegant background, warm cream at the top fading to very light green at the bottom. A large soft golden sun disc (#C9A44C to pale gold) in the center with thin faint concentric rings around it. The attached aircraft exactly as it is, fully visible, flying across the sun. Top 25% and bottom 35% empty for text. Absolutely no text, letters, numbers, logos or watermarks.
+
+06 GOLD SEAL
+Vertical 4:5 luxurious background, soft cream with gentle vignette. In the center a large circular golden medallion seal: polished gold outer ring with a fine dotted edge, and an inner deep green (#0E4D2C) disc with a thin cream line between them. The seal is completely blank, no engraving, no text, no symbols. Soft shadow. Top 30% and bottom 30% empty for text. Absolutely no text, letters, numbers, logos or watermarks.
+
+07 GOLDEN TICKET
+Vertical 4:5 premium 3D render on a soft light green (#E9F2EA) background. A large glossy golden boarding pass lying horizontally in the middle, brushed metallic gold with a soft diagonal light reflection, and a deep green (#0E4D2C) stub on its left side separated by a dashed gold line and two semicircle notches. The ticket surface is completely blank. Soft shadow. Top 35% and bottom 20% empty for text. Absolutely no text, letters, numbers, barcodes, logos or watermarks.
+
+08 PLANE IN WHITE SKY [ATTACH PLANE]
+Vertical 4:5 airy background, white misty sky with soft pale green clouds. The attached aircraft exactly as it is, fully visible and medium size, climbing toward the upper right. A curved dotted gold (#C9A44C) line starts at the lower left with a small gold dot and leads to the aircraft tail. Top 30% and bottom 25% empty for text. Absolutely no text, letters, numbers, logos or watermarks.
+
+09 NEW YEAR GOLD FIREWORKS
+Vertical 4:5 New Year background, rich deep emerald green (#0E4D2C) with a soft lighter glow in the center. Elegant thin-line golden fireworks bursts (#C9A44C) in the upper left and upper right corners and one small one at the left, drawn as fine radiating gold lines with tiny dots. The center and lower half are calm and empty for large text. Luxurious and minimal. Absolutely no text, letters, numbers, logos, religious symbols or watermarks.
+
+10 NEW YEAR TICKET
+Vertical 4:5 premium 3D render on a soft light green (#E9F2EA) background. A large white boarding pass lying horizontally in the middle with a deep green (#0E4D2C) stub on its left, dashed gold separator and semicircle notches. Small thin-line golden fireworks peek out from behind the top corners of the ticket. The ticket is completely blank. Top 35% and bottom 25% empty for text. Absolutely no text, letters, numbers, barcodes, logos or watermarks.
+
+11 NEW YEAR NIGHT WITH PLANE [ATTACH PLANE]
+Vertical 4:5 New Year night background, deep emerald green (#0E4D2C) sky. Elegant thin-line golden fireworks bursts around the middle of the frame. The attached aircraft exactly as it is, fully visible, flying through the fireworks toward the upper right with a soft glint. Top 25% and bottom 30% calm and empty for text. Absolutely no text, letters, numbers, logos, religious symbols or watermarks.
+
+IF TEXT APPEARS: reply "Remove all text, letters and numbers from the image. Change nothing else."
