@@ -107,7 +107,7 @@ out['2 - تذكرة 2027']=(CSS+f'''
 <div class="bp"><div class="main">
 <div class="top"><span>إلى عام جديد</span><em>BOARDING PASS</em></div>
 <div class="rt"><div class="c"><small>من</small><b>2026</b></div><div class="ln">{PL}</div><div class="c to"><small>إلى</small><b>2027</b></div></div>
-<div class="fl"><div><span>الإقلاع</span><b style="direction:ltr;text-align:right">00:00</b></div><div><span>التذاكر</span><b>الخطوط الجوية العراقية</b></div></div>
+<div class="fl"><div><span>التذاكر</span><b>الخطوط الجوية العراقية</b></div></div>
 </div><div class="stub"><div class="cut"></div><img src="{LOGO_W}" alt=""><span>عمولة الإصدار</span><b>{COMM}</b></div></div>
 {contacts(False)}</div>''')
 
