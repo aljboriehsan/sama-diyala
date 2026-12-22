@@ -1,0 +1,59 @@
+GOOGLE FLOW PROMPTS - Samaa Diyala offices posts
+================================================
+
+PART A - ANIMATE OUR DESIGNS (Frames to Video, Veo 3.1, aspect 9:16)
+Start frame: the matching file from "2-designs-9x16 (start frames)".
+Paste the BASE text first, then the line for that design.
+
+BASE (always paste this first):
+Subtle premium motion-graphics animation of this exact poster. Keep every logo, Arabic word, number, phone number, email and the whole layout completely unchanged, static and perfectly sharp; text must never move, morph, blur or be redrawn. Fixed camera, no zoom, no cuts, no new objects, no new text, no people. Slow, smooth, elegant motion only on the elements described below. Seamless 8 seconds.
+
+01-takeoff-777:
+Animate only: the aircraft climbs very slowly forward and slightly upward, soft clouds drift gently in the sky behind it, and one soft golden light sweep passes across the gold commission ticket.
+
+02-window-white / 03-window-green:
+Animate only: the clouds inside the oval window drift slowly, the aircraft glides a few pixels forward with a gentle sunlight glint on its fuselage, and a soft light sheen passes once across the gold commission box.
+
+04-light-plane:
+Animate only: the aircraft floats gently up and down, the dotted gold trail extends smoothly behind it, and the pale circle behind the plane softly pulses with light.
+
+05-sunrise:
+Animate only: the golden sun behind the aircraft glows warmer and rises very slightly, the thin rings around it pulse softly outward, and the aircraft floats gently.
+
+06-seal:
+Animate only: a slow golden light sweep travels around the gold seal ring, the small gold dots on the outer ring twinkle softly. The text inside and around the seal stays perfectly still.
+
+07-golden-ticket:
+Animate only: a diagonal soft white light sweep crosses the golden ticket once, and the ticket floats very slightly with a soft shadow.
+
+08-plane-white-sky:
+Animate only: the aircraft glides slowly forward along its path, the dotted gold line extends behind it, and soft misty clouds drift slowly in the background.
+
+09-ny-golden-2027:
+Animate only: golden firework bursts bloom and fade softly in the background around the number, a slow light sweep passes across the golden 2027, and the gold pill shimmers once.
+
+10-ny-ticket-2027:
+Animate only: small golden firework bursts sparkle behind the ticket corners, and the small gold plane icon slides along the dotted line from 2026 toward 2027.
+
+11-ny-fireworks-plane:
+Animate only: the golden fireworks burst and fade one after another in the night background, and the aircraft glides gently forward with a soft glint.
+
+If the text warps: regenerate, or add at the end: "Motion is minimal; 95% of the frame stays completely still."
+
+
+PART B - NEW BACKGROUNDS WITH OUR REAL PLANE (Images / Nano Banana, aspect 4:5)
+Upload as ingredients: plane-737-YI-ASU-cutout.png (or plane-777-YI-AQZ-cutout.png).
+Brand colors: deep green #0E4D2C, green #2F7A41, gold #C9A44C, dark gold #A8862F, light green #E9F2EA, white.
+These make the picture only. Send the result to Claude to add the header, text and numbers.
+
+B1 - Golden morning:
+Premium airline advertising background, vertical 4:5. Place the uploaded aircraft exactly as it is (same livery, same registration, no changes) flying in the middle of the frame over a soft golden sunrise, warm light on the fuselage. Colors limited to deep green #0E4D2C, gold #C9A44C and soft cream. Top 30% and bottom 30% are calm, clean and empty for text. No text, no letters, no logos added.
+
+B2 - Above the clouds, green and gold:
+Premium airline advertising background, vertical 4:5. The uploaded aircraft exactly as it is, cruising above a sea of soft white clouds, sky graded from deep emerald green #0E4D2C at the top to warm gold #C9A44C near the horizon, fine gold light particles. Top 30% and bottom 30% clean and empty for text. No text, no letters, no added logos.
+
+B3 - New Year night:
+Premium New Year airline poster background, vertical 4:5. The uploaded aircraft exactly as it is, flying through a deep green night sky with elegant golden fireworks bursting around it, gold sparkles, luxurious and calm. Top 30% and bottom 30% clean and empty for text. No text, no numbers, no letters, no religious symbols.
+
+B4 - Glossy 3D boarding pass:
+Premium 3D render, vertical 4:5, soft light-green background #E9F2EA. A large glossy golden boarding pass with a deep green stub, floating at a slight angle with soft shadow, the uploaded aircraft exactly as it is flying above it. Leave the ticket surface completely blank. Top 30% and bottom 25% clean and empty. No text, no letters, no numbers.
