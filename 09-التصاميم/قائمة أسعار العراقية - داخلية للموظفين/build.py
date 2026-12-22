@@ -94,7 +94,7 @@ td.nt{{text-align:right;font-weight:500;font-size:12px;color:#3c5a47;white-space
 <div class="top">
   <div class="lockup"><img src="{LOGO_W}" alt=""><div class="nm">سماء ديالى</div></div>
   <div class="ttl"><h1>أسعار تذاكر الخطوط الجوية العراقية</h1><p>الانطلاق من بغداد · الأسعار بالدينار العراقي للشخص الواحد</p></div>
-  <div class="int"><b>داخلي لموظفي الحجز · لا يُنشر</b><span>محدّث 21 كانون الأول 2026</span></div>
+  <div class="int"><span>محدّث 21 كانون الأول 2026</span></div>
 </div>
 <div class="dom"><div class="h">داخل العراق</div>
   <div class="cs">{''.join(f'<span>{c}<small>{k}</small></span>' for c,k in DOM)}</div>
