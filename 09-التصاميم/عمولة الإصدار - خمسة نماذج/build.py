@@ -16,7 +16,7 @@ def header(dark, top=52):
     col = '#fff' if dark else '#0E4D2C'; tagc = '#fff' if dark else '#2F7A41'
     return f'''<div class="head" style="top:{top}px;color:{col}"><div class="brand" id="brand"><div class="lockup" id="lockup">
 <img src="{R}01-الشعار/أحادي بلا الاسم الصغير/{logo}" alt=""><div class="name">سماء ديالى</div></div>
-<div class="tag" id="tag" style="color:{tagc}">الوكيــــــل العــــــام للخطــــــوط الجويــــــة العراقيـــــة</div></div></div>'''
+<div class="tag" id="tag" style="color:{tagc}">الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</div></div></div>'''
 
 def contacts(dark, bottom=86):
     c = '#fff' if dark else '#0E4D2C'; k = 'rgba(233,242,234,.75)' if dark else '#6E8B77'

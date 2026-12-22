@@ -163,7 +163,7 @@ out['5 - الطائرة في السماء البيضاء']=(CSS+f'''
 .pill b{{color:{GOLD};font-weight:800;font-size:66px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.25)}}
 ''',f'''<div class="s">{cloud(-60,520,1.3,.55)}{cloud(760,470,1.0,.5)}{cloud(620,880,1.2,.45)}{cloud(40,860,.9,.35)}
 {brand(False)}{HEAD(False)}
-<svg class="trail" viewBox="0 0 1080 520"><path d="M40 470 C 220 440, 340 260, 462 148" fill="none" stroke="{GOLD}" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/><circle cx="40" cy="470" r="10" fill="{GOLD}"/></svg>
+<svg class="trail" viewBox="0 0 1080 520"><path d="M40 470 C 230 455, 430 330, 604 254" fill="none" stroke="{GOLD}" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/><circle cx="40" cy="470" r="10" fill="{GOLD}"/></svg>
 <img class="pl" src="عناصر/الطائرة.png" alt="">
 <div class="pill"><span>تذاكر الخطوط الجوية العراقية بعمولة</span><b>{PC}</b></div>
 {contacts(False)}</div>''')

@@ -58,7 +58,7 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 </style></head><body><div class="ad">
 <div class="head" style="top:52px;color:#fff"><div class="brand" id="brand"><div class="lockup" id="lockup">
 <img src="../../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><div class="name">سماء ديالى</div></div>
-<div class="tag" id="tag" style="color:#fff">الوكيــــــل العــــــام للخطــــــوط الجويــــــة العراقيـــــة</div></div></div>
+<div class="tag" id="tag" style="color:#fff">الوكيل العام للخطوط الجوية العراقية في محافظة ديالى</div></div></div>
 <div class="ring"></div>
 <div class="txt"><div class="greet">صباح الخير</div><div class="ttl">يمكنكم الإصدار الآن</div></div>
 <div class="big">6.5%</div>
@@ -71,6 +71,6 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 <script>
 // stretch the agent line to the exact width of logo + name (Tajawal widths differ from the old measured setup)
 document.fonts.ready.then(()=>{const t=document.getElementById('tag'),l=document.getElementById('lockup');
- if(t&&l){t.style.transform='none';let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<0.5)break;ws+=d/5*0.9;t.style.wordSpacing=ws+'px';}}
+ if(t&&l){t.style.transform='none';const LW=()=>{const r=[...l.children].map(c=>c.getBoundingClientRect());return Math.max(...r.map(x=>x.right))-Math.min(...r.map(x=>x.left))};let f=parseFloat(getComputedStyle(t).fontSize);while(t.getBoundingClientRect().width>LW()&&f>12){f-=0.25;t.style.fontSize=f+'px';}let ws=0;for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width;if(Math.abs(d)<0.5)break;ws+=d/5*0.9;t.style.wordSpacing=ws+'px';}}
  document.body.dataset.ready='1'});
 </script></body></html>
