@@ -10,7 +10,8 @@ SHEEN='linear-gradient(105deg,transparent 52%,rgba(255,255,255,.55) 58%,transpar
 GOLDBG='linear-gradient(180deg,#F3DC98 0%,#D9B866 45%,#C9A44C 60%,#B08A35 100%)'
 GREENBG='linear-gradient(180deg,#1E7A49 0%,#14603A 50%,#0E4D2C 100%)'
 STAR='<svg class="spk" style="{s}" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg>'
-def stars(lst,col): return ''.join(STAR.format(s=f'left:{x}px;top:{y}px;width:{w}px;height:{w}px;opacity:{o};fill:{col}') for x,y,w,o in lst)
+def stars(lst,col): return ''  # sparkles removed at Ihsan's request (22 Dec 2026)
+def _stars_unused(lst,col): return ''.join(STAR.format(s=f'left:{x}px;top:{y}px;width:{w}px;height:{w}px;opacity:{o};fill:{col}') for x,y,w,o in lst)
 SPK='.spk{position:absolute;z-index:6;filter:drop-shadow(0 0 6px rgba(255,236,170,.8))}'
 
 def win(dark):
