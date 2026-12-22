@@ -69,6 +69,9 @@ out['3 - النافذة والطائرة']=(CSS,BG(3)+brand(False)+TTL(940,False
 out['4 - المطار المصغر']=(CSS,BG(4)+brand(True)+TTL(300,True)+PILL(990,'gold')+contacts(True)+'</div>')
 out['5 - الطائرة في السماء الزرقاء']=(CSS,BG(5)+brand(False)+TTL(300,False)+PILL(962,'glass')+contacts(False,glass=True)+'</div>')
 
+out['6 - كرة الثلج']=(CSS,BG(6)+brand(True)+TTL(1000,True,68)+PILL(1090,'gold')+contacts(True)+'</div>')
+out['7 - تذكرة المدرج']=(CSS,BG(7)+brand(True)+TTL(310,True)+PILL(1005,'gold')+contacts(True)+'</div>')
+
 for name,(css,body) in out.items():
     open(os.path.join(D,name+'.html'),'w').write(page(body,css))
 print('ok',len(out))

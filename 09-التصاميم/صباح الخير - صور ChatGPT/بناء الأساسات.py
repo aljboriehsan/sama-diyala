@@ -10,6 +10,13 @@ def cover(name,out):
     s=max(W/im.width,H/im.height); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
     x=(im.width-W)//2; y=(im.height-H)//2; im.crop((x,y,x+W,y+H)).save(os.path.join(D,'عناصر',out),quality=94)
 for n,o in [('ألعاب نارية والطائرة','1.jpg'),('التذكرة البيضاء','2.jpg'),('المطار المصغر 2 - بطائرة العراقية (مصححة الكتابة)','4.jpg'),('الطائرة في السماء الزرقاء','5.jpg')]: cover(n,o)
+LIB=os.path.join(D,'../../08-الصور/خلفيات فارغة/')
+def cover_lib(name,out):
+    im=Image.open(LIB+name).convert('RGB')
+    s=max(W/im.width,H/im.height); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    x=(im.width-W)//2; y=(im.height-H)//2; im.crop((x,y,x+W,y+H)).save(os.path.join(D,'عناصر',out),quality=94)
+cover_lib('07 - كرة ثلج بمطار مصغر على قاعدة ذهبية (مولّدة).png','6.jpg')
+cover_lib('08 - تذكرة مدرج بطائرة لعبة (مولّدة).png','7.jpg')
 # window: scale 0.82 of full width, left 80, top 190 (in 1080 units)
 im=Image.open(SRC+'النافذة والطائرة (مولّدة، أرسلها إحسان).png').convert('RGB')
 import numpy as np
