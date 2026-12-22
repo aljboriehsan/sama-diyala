@@ -44,15 +44,21 @@ body{background:#fff}
 .mist i{position:absolute;border-radius:50%;background:#CFE3D4}
 .trail{position:absolute;left:0;top:470px;width:1080px;height:520px}
 .pl{position:absolute;left:430px;top:560px;width:560px;transform:rotate(-9deg);filter:drop-shadow(0 18px 18px rgba(14,77,44,.18))}
-.pill{position:absolute;left:50%;transform:translateX(-50%);top:1046px;background:#0E4D2C;color:#fff;font-weight:700;font-size:34px;border-radius:99px;padding:12px 40px 14px;white-space:nowrap;box-shadow:0 10px 22px rgba(14,77,44,.22)}
-.pill b{color:#C9A44C;font-weight:800}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:1004px;overflow:hidden;white-space:nowrap;
+  display:flex;align-items:center;gap:18px;color:#fff;font-weight:700;font-size:40px;border-radius:99px;padding:14px 48px 16px;
+  background:linear-gradient(180deg,rgba(47,122,65,.62) 0%,rgba(14,77,44,.78) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.18),0 14px 30px rgba(14,77,44,.28)}
+.pill::before{content:"";position:absolute;left:6%;right:6%;top:3px;height:46%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.pill::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:none;left:62%}
+.pill span,.pill b{position:relative;z-index:1}
+.pill b{color:#C9A44C;font-weight:800;font-size:66px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.25)}
 </style></head><body><div class="s"><div class="mist" style="left:-60px;top:520px;transform:scale(1.3);opacity:0.55"><i style="left:0;top:40px;width:120px;height:80px"></i><i style="left:70px;top:0;width:160px;height:120px"></i><i style="left:170px;top:25px;width:140px;height:95px"></i><i style="left:250px;top:55px;width:110px;height:70px"></i><i style="left:40px;top:70px;width:260px;height:70px"></i></div><div class="mist" style="left:760px;top:470px;transform:scale(1.0);opacity:0.5"><i style="left:0;top:40px;width:120px;height:80px"></i><i style="left:70px;top:0;width:160px;height:120px"></i><i style="left:170px;top:25px;width:140px;height:95px"></i><i style="left:250px;top:55px;width:110px;height:70px"></i><i style="left:40px;top:70px;width:260px;height:70px"></i></div><div class="mist" style="left:620px;top:880px;transform:scale(1.2);opacity:0.45"><i style="left:0;top:40px;width:120px;height:80px"></i><i style="left:70px;top:0;width:160px;height:120px"></i><i style="left:170px;top:25px;width:140px;height:95px"></i><i style="left:250px;top:55px;width:110px;height:70px"></i><i style="left:40px;top:70px;width:260px;height:70px"></i></div><div class="mist" style="left:40px;top:860px;transform:scale(0.9);opacity:0.35"><i style="left:0;top:40px;width:120px;height:80px"></i><i style="left:70px;top:0;width:160px;height:120px"></i><i style="left:170px;top:25px;width:140px;height:95px"></i><i style="left:250px;top:55px;width:110px;height:70px"></i><i style="left:40px;top:70px;width:260px;height:70px"></i></div>
 <div class="brand"><div class="lockup" id="lockup"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="nm" style="color:#0E4D2C">سماء ديالى</div></div>
 <div class="tg" id="tg" style="color:#0E4D2C"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div></div><div class="greet" style="top:298px;font-size:44px;color:#A8862F">صباح الخير</div>
 <div class="ttl" style="top:358px;font-size:80px;color:#0E4D2C">يمكنكم الإصدار الآن</div>
 <svg class="trail" viewBox="0 0 1080 520"><path d="M40 470 C 220 440, 340 260, 462 148" fill="none" stroke="#C9A44C" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/><circle cx="40" cy="470" r="10" fill="#C9A44C"/></svg>
 <img class="pl" src="عناصر/الطائرة.png" alt="">
-<div class="pill">تذاكر الخطوط الجوية العراقية بعمولة <b><span class="pc">6.5%</span></b></div>
+<div class="pill"><span>تذاكر الخطوط الجوية العراقية بعمولة</span><b><span class="pc">6.5%</span></b></div>
 <div class="ct" style="color:#0E4D2C">
 <div class="it"><span class="ic" style="background:#2F7A41;color:#fff"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg></span><div><div class="k" style="color:#5f7d69">للإصدار والاستفسار</div><div class="v">077 0006 9900</div><div class="v">077 0756 4440</div></div></div>
 <span class="sep" style="background:#C9A44C"></span>

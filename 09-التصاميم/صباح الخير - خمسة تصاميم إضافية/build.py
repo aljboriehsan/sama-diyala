@@ -41,7 +41,7 @@ out={}
 # ---------- 1: golden ticket ----------
 out['1 - التذكرة الذهبية']=(CSS+f'''
 .s{{background:radial-gradient(ellipse 85% 60% at 50% 55%,#fff 0%,{LG} 100%)}}
-.bp{{position:absolute;left:66px;right:66px;top:500px;height:480px;display:flex;filter:drop-shadow(0 22px 34px rgba(120,90,20,.28))}}
+.bp{{position:absolute;left:66px;right:66px;top:540px;height:500px;display:flex;filter:drop-shadow(0 22px 34px rgba(120,90,20,.28))}}
 .bp .main{{flex:1;position:relative;border-radius:30px 0 0 30px;background:linear-gradient(135deg,#F3DC98 0%,{GOLD} 45%,#B08A35 100%);
   -webkit-mask:radial-gradient(circle 26px at 0 0,#0000 98%,#000) top left/100% 51% no-repeat,radial-gradient(circle 26px at 0 100%,#0000 98%,#000) bottom left/100% 51% no-repeat;
   border-radius:0 30px 30px 0;padding:34px 46px 0 40px;color:{G}}}
@@ -57,6 +57,9 @@ out['1 - التذكرة الذهبية']=(CSS+f'''
 .rt .c small{{display:block;font-weight:700;font-size:22px;letter-spacing:3px;direction:ltr;opacity:.75;margin-top:4px}}
 .rt .ln{{flex:1;margin:0 24px;border-top:4px dotted rgba(14,77,44,.55);position:relative;height:0}}
 .rt .ln svg{{position:absolute;left:50%;top:-24px;width:44px;height:44px;transform:translateX(-50%)}}
+.tkn{{position:relative;z-index:1;text-align:center;margin-top:96px}}
+.tkn span{{display:block;font-weight:700;font-size:42px;line-height:1.1}}
+.tkn b{{display:block;font-weight:800;font-size:56px;line-height:1.3;white-space:nowrap}}
 .fl{{display:flex;gap:16px;position:relative;z-index:1}}
 .fl div{{flex:1;background:rgba(255,255,255,.4);border-radius:16px;padding:14px 18px}}
 .fl span{{display:block;font-weight:500;font-size:20px;opacity:.8}}
@@ -68,10 +71,8 @@ out['1 - التذكرة الذهبية']=(CSS+f'''
 ''',f'''<div class="s">{brand(False)}{HEAD(False)}
 <div class="bp"><div class="main">
 <div class="top"><span>بطاقة الإصدار</span><em>BOARDING PASS</em></div>
-<div class="rt"><div class="c"><b>بغداد</b><small>BGW</small></div><div class="ln"><svg viewBox="0 0 24 24" fill="{G}"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(-90 12 12)"/></svg></div><div class="c"><b>كل الوجهات</b><small>IRAQI AIRWAYS</small></div></div>
-<div class="fl"><div><span>الراكب</span><b>مكتبكم</b></div><div><span>الإصدار</span><b>فوري</b></div><div><span>الطيران</span><b>العراقية</b></div></div>
+<div class="tkn"><span>تذاكر</span><b>الخطوط الجوية العراقية</b></div>
 </div><div class="stub"><div class="cut"></div><img src="{LOGO_W}" alt=""><span>عمولة الإصدار</span><b>{COMM}</b><small>على كل تذكرة</small></div></div>
-<div class="sub" style="top:1024px;font-size:31px;color:#3c5a47">تذاكر الخطوط الجوية العراقية، من الوكيل العام مباشرة</div>
 {contacts(False)}</div>''')
 
 # ---------- 2: issued in a minute ----------
@@ -152,13 +153,19 @@ out['5 - الطائرة في السماء البيضاء']=(CSS+f'''
 .mist i{{position:absolute;border-radius:50%;background:#CFE3D4}}
 .trail{{position:absolute;left:0;top:470px;width:1080px;height:520px}}
 .pl{{position:absolute;left:430px;top:560px;width:560px;transform:rotate(-9deg);filter:drop-shadow(0 18px 18px rgba(14,77,44,.18))}}
-.pill{{position:absolute;left:50%;transform:translateX(-50%);top:1046px;background:{G};color:#fff;font-weight:700;font-size:34px;border-radius:99px;padding:12px 40px 14px;white-space:nowrap;box-shadow:0 10px 22px rgba(14,77,44,.22)}}
-.pill b{{color:{GOLD};font-weight:800}}
+.pill{{position:absolute;left:50%;transform:translateX(-50%);top:1004px;overflow:hidden;white-space:nowrap;
+  display:flex;align-items:center;gap:18px;color:#fff;font-weight:700;font-size:40px;border-radius:99px;padding:14px 48px 16px;
+  background:linear-gradient(180deg,rgba(47,122,65,.62) 0%,rgba(14,77,44,.78) 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(0,0,0,.18),0 14px 30px rgba(14,77,44,.28)}}
+.pill::before{{content:"";position:absolute;left:6%;right:6%;top:3px;height:46%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}}
+.pill::after{{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:none;left:62%}}
+.pill span,.pill b{{position:relative;z-index:1}}
+.pill b{{color:{GOLD};font-weight:800;font-size:66px;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.25)}}
 ''',f'''<div class="s">{cloud(-60,520,1.3,.55)}{cloud(760,470,1.0,.5)}{cloud(620,880,1.2,.45)}{cloud(40,860,.9,.35)}
 {brand(False)}{HEAD(False)}
 <svg class="trail" viewBox="0 0 1080 520"><path d="M40 470 C 220 440, 340 260, 462 148" fill="none" stroke="{GOLD}" stroke-width="5" stroke-dasharray="2 16" stroke-linecap="round"/><circle cx="40" cy="470" r="10" fill="{GOLD}"/></svg>
 <img class="pl" src="عناصر/الطائرة.png" alt="">
-<div class="pill">تذاكر الخطوط الجوية العراقية بعمولة <b>{PC}</b></div>
+<div class="pill"><span>تذاكر الخطوط الجوية العراقية بعمولة</span><b>{PC}</b></div>
 {contacts(False)}</div>''')
 
 for name,(css,body) in out.items():
