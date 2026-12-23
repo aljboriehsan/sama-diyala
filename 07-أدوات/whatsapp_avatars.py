@@ -36,8 +36,8 @@ VARIANTS = {
  '4 - أخضر فاتح': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="{LG}"/>'
    f'<circle cx="{u(.5)}" cy="{v(.5)}" r="{L(.445)}" fill="none" stroke="{M}" stroke-opacity=".35" stroke-width="{L(.004)}" stroke-dasharray="{L(.012)} {L(.012)}"/>', recol(DG, G)),
  # 5 — split: gold lower-left / green upper-right along the brand's slant, white mark and letters
- # 6 — black: gold mark, white SD, no small "Samaa Diyala" (Ihsan, 23 Dec 2026)
- '6 - أسود بلا الاسم الصغير': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="#000000"/>', recol(GD, W, name=False)),
+ # 6 — black: gold mark, white SD and small "Samaa Diyala" inside the ring, nothing below (Ihsan, 23 Dec 2026)
+ '6 - أسود': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="#000000"/>', recol(GD, W)),
  '5 - أخضر وذهبي مائل': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="{G}"/>'
    f'<polygon points="{u(0)},{v(.80)} {u(1)},{v(1.02)} {u(1)},{v(1)} {u(0)},{v(1)}" fill="{GD}"/>'
    f'<polygon points="{u(0)},{v(.765)} {u(1)},{v(.985)} {u(1)},{v(1.005)} {u(0)},{v(.785)}" fill="{M}"/>', recol(GD, W)),
