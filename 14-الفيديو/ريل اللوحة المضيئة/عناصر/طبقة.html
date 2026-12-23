@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="_fonts.css">
+<style>
+  :root{--g:#0E4D2C;--m:#2F7A41;--gold:#C9A44C;--dg:#A8862F}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:TajawalT;color:#fff}
+  .abs{position:absolute}
+  /* small brand mark at top, all shots */
+  #mark{top:150px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px}
+  #mark img{height:62px} #mark b{font-weight:700;font-size:44px;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+  /* caption plates */
+  .plate{left:70px;right:70px;top:1150px;padding:30px 36px 32px;border-radius:26px;text-align:center;
+    background:linear-gradient(170deg,rgba(10,58,33,.80),rgba(6,38,22,.86));border:2px solid rgba(201,164,76,.75);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+  .plate::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0))}
+  .plate .k{display:inline-block;margin-bottom:14px;padding:6px 22px 9px;border-radius:99px;background:linear-gradient(180deg,#F1DA97,var(--gold) 60%,#B08A35);color:var(--g);font-weight:700;font-size:34px}
+  .plate .h{font-weight:700;font-size:86px;line-height:1.12}
+  .plate .s{margin-top:10px;font-weight:600;font-size:42px;line-height:1.3;color:#F1DA97}
+  .plate .s2{margin-top:6px;font-weight:500;font-size:40px;line-height:1.3}
+  /* closing */
+  #end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(6,38,22,.70)}
+  #end .brand{display:inline-flex;flex-direction:column;align-items:stretch}
+  #end .lock{display:flex;align-items:center;justify-content:center;gap:24px}
+  #end .lock img{height:130px} #end .lock b{font-weight:700;font-size:96px;line-height:1;padding-bottom:8px}
+  #end .tag{margin-top:16px;font-weight:500;line-height:1.3;text-align:center;white-space:nowrap}
+  #end .tag span{display:block;width:max-content;margin:0 auto}
+  #end .cta{margin-top:70px;font-weight:700;font-size:62px;color:#F1DA97}
+  #end .nums{margin-top:34px;display:flex;flex-direction:column;gap:22px;align-items:center}
+  .pill{width:700px;height:104px;border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;
+    background:linear-gradient(180deg,#F1DA97,var(--gold) 55%,#B08A35);color:var(--g)}
+  .pill b{direction:ltr;font-weight:700;font-size:54px;letter-spacing:1px;word-spacing:-8px}
+  .pill .ic{display:flex;gap:14px} .pill svg{width:46px;height:46px}
+  #end .adr{margin-top:40px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:40px}
+  #end .adr svg{width:44px;height:44px}
+  #end .soc{margin-top:26px;display:flex;align-items:center;gap:14px;direction:ltr}
+  #end .soc i{width:52px;height:52px;border-radius:50%;background:rgba(201,164,76,.2);display:flex;align-items:center;justify-content:center}
+  #end .soc svg{width:30px;height:30px;fill:var(--gold)} #end .soc span{font-weight:700;font-size:40px;margin-left:6px}
+  .stripes{bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+  .stripes i{display:block;width:70px;height:9px;transform:skewX(-35deg)} .stripes i:first-child{background:var(--gold)} .stripes i:last-child{background:var(--m)}
+</style></head><body>
+<div id="mark" class="abs"><img src="../../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg"><b>سماء ديالى</b></div>
+
+<div class="abs plate" id="p1"><div class="h">لوحتنا الجديدة</div><div class="s">مضيئة على طريقكم</div></div>
+<div class="abs plate" id="p2"><div class="k">سماء ديالى</div><div class="h" style="font-size:66px">الوكيل العام</div><div class="s2">للخطوط الجوية العراقية في محافظة ديالى</div></div>
+<div class="abs plate" id="p3"><div class="h" style="font-size:72px">على بُعد خطوات</div><div class="s">من مكتبنا</div></div>
+<div class="abs plate" id="p4"><div class="h" style="font-size:78px">أهلاً بكم</div><div class="s">في مكتب الوكيل العام</div></div>
+<div class="abs plate" id="p5"><div class="h" style="font-size:66px">تذكرتك على كل الخطوط</div><div class="s">والفيزا والرحلات السياحية</div></div>
+
+<div class="abs" id="end">
+  <div class="brand"><div class="lock" id="lock"><img src="../../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg"><b>سماء ديالى</b></div>
+    <div class="tag"><span id="t1">الوكيل العام للخطوط الجوية العراقية</span><span id="t2">في محافظة ديالى</span></div></div>
+  <div class="cta">احجز تذكرتك الآن</div>
+  <div class="nums">
+    <div class="pill" id="n1"><b>0774 1777 500</b><span class="ic">WA PH</span></div>
+    <div class="pill"><b>077 0006 9900</b><span class="ic">WA PH</span></div>
+    <div class="pill"><b>077 0756 4440</b><span class="ic">WA PH</span></div>
+  </div>
+  <div class="adr">PIN<span>بعقوبة – قرب كراج البحيرة</span></div>
+  <div class="soc"><i>FB</i><i>IG</i><i>TT</i><span>@SamaaDiyala</span></div>
+  <div class="abs stripes"><i></i><i></i></div>
+</div>
+<script src="_times.js"></script>
+<script>
+const WA='<svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg>';
+const PH='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+const PIN='<svg viewBox="0 0 24 24" fill="#C9A44C"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const FB='<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>';
+const IG='<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.5 2-5.7 5.7-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2 5.5 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.5-2 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2-5.5-5.7-5.7-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.4.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.4-.1-4s0-2.9.1-4C4.2 5.4 5.4 4.2 8 4.1c1-.1 1.4-.1 4-.1z"/></svg>';
+const TT='<svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>';
+document.querySelectorAll('.pill .ic').forEach(e=>e.innerHTML=WA+PH);
+const a=document.querySelector('.adr'); a.innerHTML=a.innerHTML.replace('PIN',PIN);
+const s=document.querySelectorAll('.soc i'); s[0].innerHTML=FB; s[1].innerHTML=IG; s[2].innerHTML=TT;
+
+const B=0.50485, T=window.TIMES||{plates:[[0,2],[2,4],[4,6],[6,8],[8,10]],end:12};
+// shot windows in seconds (from build.py through the URL hash)
+const P=T.plates||[], END=T.end||14.14;
+const c=(x)=>Math.max(0,Math.min(1,x)), eo=(x)=>1-Math.pow(1-c(x),3);
+function plate(el,a,b,t){
+  if(t<a-0.01||t>b){el.style.opacity=0;return}
+  const i=a<0.05?1:eo((t-a)/0.32), o=c((b-t)/0.18);
+  el.style.opacity=Math.min(i,o); el.style.transform=`translateY(${(1-i)*40}px) scale(${0.96+0.04*i})`;
+}
+window.seek=(t)=>{
+  ['p1','p2','p3','p4','p5'].forEach((id,k)=>{const w=P[k];plate(document.getElementById(id),w[0],w[1],t)});
+  const m=document.getElementById('mark'); m.style.opacity=t<END?1-c((t-END+0.3)/0.3):0;
+  const e=document.getElementById('end'), u=t-END;
+  e.style.opacity=u<0?0:eo(u/0.45);
+  [...e.children].forEach((ch,k)=>{if(ch.classList.contains('stripes'))return; const v=eo((u-0.15-k*0.12)/0.4); ch.style.opacity=v; ch.style.transform=`translateY(${(1-v)*36}px)`});
+  const n1=document.getElementById('n1'), pz=u>1.2?1+0.035*Math.max(0,Math.sin((u-1.2)*Math.PI/B/2)):1; n1.style.transform=`scale(${pz})`;
+};
+document.fonts.ready.then(()=>{
+  const l=document.getElementById('lock'),t1=document.getElementById('t1'),t2=document.getElementById('t2');
+  const W=l.getBoundingClientRect().width; let fs=44; t1.style.fontSize=t2.style.fontSize=fs+'px';
+  while(t1.getBoundingClientRect().width>W&&fs>20){fs-=0.5;t1.style.fontSize=t2.style.fontSize=fs+'px'}
+  let ws=0; for(let i=0;i<60;i++){const d=W-t1.getBoundingClientRect().width; if(Math.abs(d)<0.5)break; ws+=d/4*0.9; t1.style.wordSpacing=ws+'px'}
+  window.seek(0); document.body.dataset.ready='1'});
+</script></body></html>
