@@ -8,6 +8,7 @@ import { R3_TOTAL, Passport } from "./R3Passport";
 import { R4_TOTAL, Agent } from "./R4Agent";
 import { R5_TOTAL, Silk } from "./R5Silk";
 import { NewYear, R6_TOTAL } from "./R6NewYear";
+import { Board, R7_TOTAL } from "./R7Board";
 
 void fontsLoaded;
 const C = (id: string, c: React.FC, s: number) => <Composition id={id} component={c} durationInFrames={Math.round(s * FPS)} fps={FPS} width={W} height={H} />;
@@ -20,5 +21,6 @@ export const RemotionRoot: React.FC = () => (
     {C("R4Agent", Agent, R4_TOTAL)}
     {C("R5Silk", Silk, R5_TOTAL)}
     {C("R6NewYear", NewYear, R6_TOTAL)}
+    {C("R7Board", Board, R7_TOTAL)}
   </>
 );
