@@ -12,9 +12,10 @@ a = np.array(Image.open(io.BytesIO(cairosvg.svg2png(bytestring=probe.encode())))
 (cx, cy), r = cv2.minEnclosingCircle(cv2.findNonZero((a > 8).astype(np.uint8)))
 ux = vb[2] / N; ucx, ucy = vb[0] + cx * ux, vb[1] + cy * ux; half = r * ux / R_FILL / 2
 X, Y, S = ucx - half, ucy - half, 2 * half          # square viewBox in symbol units
-def recol(gold, white):
+def recol(gold, white, name=True):
     out = []
     for i, p in enumerate(paths):
+        if i == 4 and not name: continue        # drop the small "Samaa Diyala"
         out.append(re.sub(r'fill="[^"]*"', f'fill="{gold if i < 3 else white}"', p))
     return ''.join(out)
 G, M, GD, DG, LG, W = '#0E4D2C', '#2F7A41', '#C9A44C', '#A8862F', '#E9F2EA', '#FFFFFF'
@@ -35,6 +36,8 @@ VARIANTS = {
  '4 - أخضر فاتح': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="{LG}"/>'
    f'<circle cx="{u(.5)}" cy="{v(.5)}" r="{L(.445)}" fill="none" stroke="{M}" stroke-opacity=".35" stroke-width="{L(.004)}" stroke-dasharray="{L(.012)} {L(.012)}"/>', recol(DG, G)),
  # 5 — split: gold lower-left / green upper-right along the brand's slant, white mark and letters
+ # 6 — black: gold mark, white SD, no small "Samaa Diyala" (Ihsan, 23 Dec 2026)
+ '6 - أسود بلا الاسم الصغير': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="#000000"/>', recol(GD, W, name=False)),
  '5 - أخضر وذهبي مائل': (f'<rect x="{u(0)}" y="{v(0)}" width="{L(1)}" height="{L(1)}" fill="{G}"/>'
    f'<polygon points="{u(0)},{v(.80)} {u(1)},{v(1.02)} {u(1)},{v(1)} {u(0)},{v(1)}" fill="{GD}"/>'
    f'<polygon points="{u(0)},{v(.765)} {u(1)},{v(.985)} {u(1)},{v(1.005)} {u(0)},{v(.785)}" fill="{M}"/>', recol(GD, W)),
@@ -47,6 +50,6 @@ for name, (bg, mark) in VARIANTS.items():
     im = Image.open(png).convert('RGB').resize((420, 420), Image.LANCZOS)
     m = Image.new('L', (420, 420), 0); ImageDraw.Draw(m).ellipse((0, 0, 419, 419), fill=255)
     t = Image.new('RGB', (420, 420), (240, 242, 245)); t.paste(im, (0, 0), m); tiles.append(t)
-sheet = Image.new('RGB', (5 * 450 + 30, 480), (240, 242, 245))
+sheet = Image.new('RGB', (len(tiles) * 450 + 30, 480), (240, 242, 245))
 for i, t in enumerate(tiles): sheet.paste(t, (30 + i * 450, 30))
 sheet.save(f'{OUT}/معاينة بالقص الدائري.png'); print('ok', len(tiles))
