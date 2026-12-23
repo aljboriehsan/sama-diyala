@@ -6,6 +6,7 @@ D=os.path.dirname(os.path.abspath(__file__))
 CARD_NO='8748 452 045'
 NAME_EN='Jasim Mohammed Saadoon'
 NAME_AR='جاسم محمد سعدون'
+ACC_NO='0774 034 5222'  # accounts department WhatsApp
 QI='../../06-مصادر-الشعار/QiCard/'
 css=f'''
 body{{background:{LG}}}
@@ -45,7 +46,7 @@ body=f'''<div class="s">{brand(False)}
   <div class="lb" style="top:322px">اسم المستلم</div>
   <div class="nm"><span class="ar">{NAME_AR}</span><span class="en">{NAME_EN}</span></div>
  </div></div>
-<div class="after">بعد التحويل، أرسل صورة الوصل على الواتساب</div>
-<div class="pill"><i>{wa(G)}</i>{NUMBERS[0]}</div>
+<div class="after">بعد التحويل، أرسل صورة الوصل على واتساب قسم الحسابات</div>
+<div class="pill"><i>{wa(G)}</i>{ACC_NO}</div>
 </div>'''
 open(os.path.join(D,'معلومات التسديد.html'),'w').write(page(body,css))
