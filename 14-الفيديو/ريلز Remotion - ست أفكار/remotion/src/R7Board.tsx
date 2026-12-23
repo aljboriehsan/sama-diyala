@@ -180,3 +180,30 @@ export const Board: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Plain version (Ihsan, 23 Dec 2026): the same six shots only, no music, no captions, no effects, no closing;
+// just our logo with the Iraqi Airways bird at the top.
+export const R7_PLAIN_TOTAL = +CL.toFixed(3);
+const PlainShot: React.FC<{ src: string }> = ({ src }) => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <OffthreadVideo src={staticFile("board/" + src + ".mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+  </AbsoluteFill>
+);
+export const BoardPlain: React.FC = () => {
+  const { fps } = useVideoConfig();
+  const F = (s: number) => Math.round(s * fps);
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {SHOTS.map(([src], i) => (
+        <Sequence key={i} from={F(starts[i])} durationInFrames={F(starts[i + 1]) - F(starts[i])}><PlainShot src={src} /></Sequence>
+      ))}
+      <div style={{ position: "absolute", top: 140, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 22,
+        filter: "drop-shadow(0 3px 10px rgba(0,0,0,.75)) drop-shadow(0 0 2px rgba(0,0,0,.9))", direction: "rtl", fontFamily: FONT }}>
+        <Img src={img("sym-white.svg")} style={{ height: 66 }} />
+        <div style={{ color: "#fff", fontWeight: 800, fontSize: 46, lineHeight: 1, paddingBottom: 6 }}>سماء ديالى</div>
+        <div style={{ width: 2, height: 54, background: GOLD }} />
+        <Img src={img("ia-bird-white.png")} style={{ height: 50 }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
