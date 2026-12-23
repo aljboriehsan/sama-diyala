@@ -35,12 +35,12 @@ body{{background:{LG}}}
 '''
 body=f'''<div class="s">{brand(False)}
 <div class="ttl">معلومات التسديد</div>
-<div class="sub">حوّل المبلغ إلى بطاقة كي كارد التالية</div>
+<div class="sub">حوّل المبلغ إلى حساب كي كارد التالي</div>
 <div class="panel"><img class="qlogo" src="{QI}QiCard - الشعار الكامل (شفاف).png" alt="">
  <div class="card"><div class="st"><b style="top:0;height:8px;background:{GOLD}"></b><b style="top:14px;height:14px;background:{M}"></b></div>
   <img class="q" src="{QI}QiCard - الرمز (شفاف).png" alt="">
   <div class="mc">Mastercard</div>
-  <div class="lb" style="top:150px">رقم البطاقة</div>
+  <div class="lb" style="top:150px">رقم الحساب</div>
   <div class="no">{CARD_NO}</div>
   <div class="lb" style="top:322px">اسم المستلم</div>
   <div class="nm"><span class="ar">{NAME_AR}</span><span class="en">{NAME_EN}</span></div>
