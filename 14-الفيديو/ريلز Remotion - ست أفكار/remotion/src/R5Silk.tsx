@@ -170,13 +170,13 @@ export const Silk: React.FC = () => {
         {t >= PASS1 && t < PASS2 + 0.1 && <div style={{ position: "absolute", inset: 0, opacity: 1 - passOut1, transform: `translateX(${passOut1 * -400}px)` }}>
           <Pass t={t} at={PASS1} city="بكين" code="PEK" photo="beijing.jpg" via ow={[1185000, 1130000]} rt={[2130000, 2050000]} /></div>}
         {t >= PASS2 && t < BOTH + 0.1 && <div style={{ position: "absolute", inset: 0, opacity: 1 - seg(t, BOTH - 0.3, BOTH) }}>
-          <Pass t={t} at={PASS2} city="غوانزو" code="CAN" photo="guangzhou2.jpg" ow={[1490000, 1420000]} rt={[2675000, 2550000]} /></div>}
+          <Pass t={t} at={PASS2} city="غوانزو" code="CAN" photo="guangzhou2.jpg" ow={[1490000, 1420000]} rt={[2675000, 2575000]} /></div>}
         {t >= PASS1 && <div style={{ position: "absolute", top: 470, left: 0, right: 0, textAlign: "center", ...rise(t, PASS1, 0.4) }}>
           <span style={{ display: "inline-block", padding: "10px 34px 14px", borderRadius: 50, background: GOLD_GRAD, color: G, fontWeight: 800, fontSize: 40 }}>السعر الرسمي… وبخصم إضافي</span>
         </div>}
         {t >= BOTH && (
           <div style={{ position: "absolute", top: 720, left: 0, right: 0, textAlign: "center" }}>
-            {[{ c: "بكين", p: 2050000, at: BOTH }, { c: "غوانزو", p: 2550000, at: BOTH + 2 * B }].map((x, i) => (
+            {[{ c: "بكين", p: 2050000, at: BOTH }, { c: "غوانزو", p: 2575000, at: BOTH + 2 * B }].map((x, i) => (
               <div key={x.c} style={{ margin: "0 auto 40px", width: 860, height: 250, borderRadius: 36, background: "linear-gradient(160deg,rgba(23,100,58,.95),rgba(6,40,22,.95))", border: `2px solid ${GOLD}`, boxShadow: "0 30px 60px rgba(0,0,0,.45)", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 50px", ...rise(t, x.at, 0.45, 60) }}>
                 <div style={{ color: "#fff", fontWeight: 800, fontSize: 80 }}>{x.c}</div>
                 <div style={{ textAlign: "center" }}><div style={{ color: GL, fontWeight: 700, fontSize: 28 }}>ذهاب وإياب</div>

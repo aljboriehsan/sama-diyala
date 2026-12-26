@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-arabic-500-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:T;font-weight:500;src:url("../../07-أدوات/خطوط/tajawal-latin-500-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-arabic-700-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:T;font-weight:700;src:url("../../07-أدوات/خطوط/tajawal-latin-700-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-arabic-800-normal.woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:T;font-weight:800;src:url("../../07-أدوات/خطوط/tajawal-latin-800-normal.woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#fff}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;direction:rtl;font-family:T}
+.brand{position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;z-index:5}
+.lockup{display:flex;align-items:center;gap:16px}
+.lockup img{height:92px;display:block}
+.lockup .nm{font-weight:800;font-size:70px;line-height:1;white-space:nowrap;padding-bottom:8px}
+.tg{margin-top:12px;font-weight:700;line-height:1.25;text-align:center;white-space:nowrap}
+.tg span{display:block}
+.nums{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;justify-content:center;align-items:center;gap:34px;direction:rtl;z-index:5}
+.nums .n{direction:ltr;display:flex;align-items:center;gap:10px;font-weight:700;font-size:31px;letter-spacing:.3px;word-spacing:-3px;white-space:nowrap}
+.nums .n i{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.nums .n i svg{width:23px;height:23px}
+.nums .sep{width:2px;height:34px;opacity:.5}
+.stripes{position:absolute;left:-60px;right:-60px;height:34px;transform:rotate(-3deg);z-index:4}
+.stripes b{position:absolute;left:0;right:0;display:block}
+.pg{position:absolute;left:56px;top:78px;font-weight:700;font-size:26px;letter-spacing:1px;direction:ltr;z-index:6}
+
+.s{background:radial-gradient(120% 70% at 50% 0%,#17663C 0%,#0E4D2C 55%,#0A3A21 100%)}
+.s::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-58deg,rgba(201,164,76,.05) 0 2px,transparent 2px 46px)}
+.brand{top:56px}
+.hd{position:absolute;left:0;right:0;top:252px;display:flex;flex-direction:column;align-items:center;z-index:5}
+.hd .t{display:flex;align-items:center;gap:16px;font-weight:800;font-size:46px;color:#fff;white-space:nowrap}
+.hd .t img{height:42px;display:block}
+.hd .st{margin-top:12px;font-weight:800;font-size:26px;color:#0E4D2C;background:linear-gradient(180deg,#E3C67A,#C9A44C);border-radius:99px;padding:7px 28px}
+.dom{position:absolute;left:48px;right:48px;top:398px;height:86px;border-radius:20px;border:2px solid rgba(201,164,76,.75);background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#fff;z-index:5}
+.dom em{display:block;font-style:normal;font-weight:700;font-size:21px;color:#C9A44C}
+.dom .dc{font-weight:800;font-size:33px;white-space:nowrap;line-height:1.1}
+.dom .dp{display:flex;align-items:center;gap:24px}
+.dom .dp small{display:block;font-weight:500;font-size:19px;color:#CFE3D4;line-height:1.1}
+.dom .dp b{font-weight:800;font-size:36px;direction:ltr;white-space:nowrap;display:flex;align-items:baseline;gap:6px;flex-direction:row-reverse;line-height:1.05}
+.dom .dp b i{font-style:normal;font-weight:700;font-size:19px;color:#C9A44C}
+.dom .dp span{width:2px;height:48px;background:#C9A44C;opacity:.7}
+.cards{position:absolute;left:48px;right:48px;top:500px;display:flex;flex-direction:column;gap:12px;z-index:5}
+.card{display:flex;height:calc(var(--n) * 70px + 20px);filter:drop-shadow(0 10px 18px rgba(0,0,0,.22))}
+.stub{width:150px;flex:none;background:linear-gradient(160deg,#E6CB82,#C9A44C 60%,#B8933E);border-radius:0 20px 20px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#0E4D2C;text-align:center;
+  -webkit-mask:radial-gradient(circle at 0 0,transparent 13px,#000 13.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 13px,#000 13.5px) bottom/100% 51% no-repeat}
+.stub i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
+.stub i svg{width:24px;height:24px;transform:rotate(-90deg)}
+.stub span{font-weight:800;font-size:28px;line-height:1.15}
+.body{flex:1;background:#fff;border-radius:20px 0 0 20px;border-right:2.5px dashed #C9D8CD;padding:10px 26px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:70px;column-gap:34px;
+  -webkit-mask:radial-gradient(circle at 100% 0,transparent 13px,#000 13.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 13px,#000 13.5px) bottom/100% 51% no-repeat}
+.card.one .body{grid-template-columns:1fr}
+.card.one .ct{display:flex;align-items:baseline;gap:16px}
+.card.one .ct em{font-size:19px}
+.it{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px dashed #DCE7DF}
+.body .it:nth-last-child(1),.card:not(.one) .body .it:nth-last-child(2):nth-child(odd),.card:not(.one) .body .it:nth-child(4):nth-last-child(2){border-bottom:0}
+.cn{font-weight:800;font-size:33px;color:#0E4D2C;white-space:nowrap;line-height:1.05}
+.cn small{font-weight:700;font-size:17px;color:#6E8F78;letter-spacing:2px;direction:ltr;display:inline-block;margin-right:8px}
+.ct em{display:block;font-style:normal;font-weight:700;font-size:16px;color:#A8862F;white-space:nowrap;margin-top:3px}
+.pr{display:flex;flex-direction:column;align-items:flex-start}
+.pr s{position:relative;text-decoration:none;font-weight:700;font-size:19px;color:#83918A;direction:ltr;line-height:1}
+.pr s u{position:absolute;left:-4px;right:-4px;top:50%;height:3px;background:#D7262E;transform:rotate(-8deg);border-radius:2px}
+.pr b{font-weight:800;font-size:35px;color:#0E4D2C;direction:ltr;white-space:nowrap;line-height:1.05;display:flex;align-items:baseline;gap:6px;flex-direction:row-reverse}
+.pr b i{font-style:normal;font-weight:700;font-size:18px;color:#A8862F}
+.foot{position:absolute;left:0;right:0;top:1166px;text-align:center;font-weight:500;font-size:20px;color:#CFE3D4;z-index:5}
+</style></head><body><div class="s"><div class="brand"><div class="lockup" id="lockup"><img src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أبيض.svg" alt=""><div class="nm" style="color:#fff">سماء ديالى</div></div>
+<div class="tg" id="tg" style="color:#fff"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div></div>
+<div class="hd"><div class="t"><img src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أبيض.png" alt="">أسعار تذاكر الخطوط الجوية العراقية</div>
+<div class="st">ذهاب وإياب من بغداد · بعد الخصم</div></div>
+<div class="dom"><div><em>داخل العراق</em><div class="dc">أربيل · السليمانية · البصرة</div></div>
+<div class="dp"><div><small>ذهاب وإياب</small><b>200,000<i>د.ع</i></b></div><span></span><div><small>ذهاب</small><b>125,000<i>د.ع</i></b></div></div></div>
+<div class="cards"><div class="card" style="--n:3"><div class="stub"><i><svg viewBox="0 0 24 24"><path fill="#0E4D2C" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><span>تركيا</span></div>
+<div class="body"><div class="it"><div class="ct"><div class="cn">سامسون<small>SZF</small></div></div>
+<div class="pr"><s>491,000<u></u></s><b>475,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">أنقرة<small>ESB</small></div></div>
+<div class="pr"><s>538,000<u></u></s><b>525,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">إسطنبول<small>SAW</small></div><em>مطار صبيحة</em></div>
+<div class="pr"><s>550,000<u></u></s><b>535,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">أنطاليا<small>AYT</small></div></div>
+<div class="pr"><s>555,000<u></u></s><b>540,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">إسطنبول<small>IST</small></div></div>
+<div class="pr"><s>589,000<u></u></s><b>570,000<i>د.ع</i></b></div></div></div></div><div class="card" style="--n:2"><div class="stub"><i><svg viewBox="0 0 24 24"><path fill="#0E4D2C" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><span>الدول<br>العربية</span></div>
+<div class="body"><div class="it"><div class="ct"><div class="cn">بيروت<small>BEY</small></div></div>
+<div class="pr"><s>419,000<u></u></s><b>410,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">عمّان<small>AMM</small></div></div>
+<div class="pr"><s>596,000<u></u></s><b>580,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">القاهرة<small>CAI</small></div></div>
+<div class="pr"><s>603,000<u></u></s><b>585,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">مسقط<small>MCT</small></div></div>
+<div class="pr"><s>618,000<u></u></s><b>600,000<i>د.ع</i></b></div></div></div></div><div class="card one" style="--n:3"><div class="stub"><i><svg viewBox="0 0 24 24"><path fill="#0E4D2C" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><span>آسيا<br>وروسيا</span></div>
+<div class="body"><div class="it"><div class="ct"><div class="cn">موسكو<small>VKO</small></div></div>
+<div class="pr"><s>943,000<u></u></s><b>915,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">بكين<small>PEK</small></div><em>عبر البصرة · مفتوحة العودة</em></div>
+<div class="pr"><s>2,130,000<u></u></s><b>2,050,000<i>د.ع</i></b></div></div><div class="it"><div class="ct"><div class="cn">غوانزو<small>CAN</small></div><em>مباشرة · مفتوحة العودة</em></div>
+<div class="pr"><s>2,675,000<u></u></s><b>2,575,000<i>د.ع</i></b></div></div></div></div></div>
+<div class="foot">الأسعار للشخص الواحد، والسعر المشطوب هو السعر الرسمي قبل الخصم</div>
+<div class="stripes" style="bottom:104px"><b style="top:0;height:9px;background:#C9A44C"></b><b style="top:15px;height:16px;background:#2F7A41"></b></div><div class="nums" style="background:#0A3A21;"><span class="n" style="color:#fff"><i style="background:#C9A44C"><svg viewBox="0 0 32 32" fill="#0E4D2C"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg></i>0774 1777 500</span><span class="sep" style="background:#C9A44C"></span><span class="n" style="color:#fff"><i style="background:#C9A44C"><svg viewBox="0 0 32 32" fill="#0E4D2C"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg></i>077 0006 9900</span><span class="sep" style="background:#C9A44C"></span><span class="n" style="color:#fff"><i style="background:#C9A44C"><svg viewBox="0 0 32 32" fill="#0E4D2C"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg></i>077 0756 4440</span></div></div><script>document.fonts.ready.then(()=>{
+const l=document.getElementById('lockup'),t=document.getElementById('tg');
+if(l&&t){const a=t.children[0],W=l.getBoundingClientRect().width;let f=40;t.style.fontSize=f+'px';
+while(a.getBoundingClientRect().width>W&&f>10){f-=0.25;t.style.fontSize=f+'px';}
+let ws=0;for(let i=0;i<60;i++){const d=W-a.getBoundingClientRect().width;if(Math.abs(d)<0.4)break;ws+=d/4*0.9;a.style.wordSpacing=ws+'px';}}
+(window.afterFit||(()=>{}))();document.body.dataset.ready='1'})</script></body></html>
