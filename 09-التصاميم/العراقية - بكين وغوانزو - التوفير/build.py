@@ -1,6 +1,6 @@
 # Beijing and Guangzhou, Iraqi Airways, new design with savings (26 Dec 2026, Ihsan): same photos as the
 # earlier posts, official price struck, price after discount and the saving for one way and round trip.
-# Guangzhou round trip 2,575,000 (saving 100,000), Beijing round trip 2,050,000 (saving 80,000).
+# Round trip only (Ihsan, 26 Dec 2026). Guangzhou round trip 2,575,000 (saving 100,000), Beijing round trip 2,050,000 (saving 80,000).
 # Post 1080x1350 and story 1080x1920: node ../../07-أدوات/export_png.js (story with H=1920)
 import sys; sys.path.insert(0,'../../07-أدوات')
 from social_post import FONTS, wa, NUMBERS
@@ -12,10 +12,10 @@ def f(x): return f'{x:,}'
 DESTS=[
  dict(key='بكين', base='أساس - بكين.jpg', dark=False, kicker='من بغداد، مروراً بالبصرة',
       route=[('BGW','بغداد'),('BSR','البصرة'),('PEK','بكين')], path='عبر البصرة',
-      rows=[('ذهاب','','1,185,000','1,130,000'),('ذهاب وإياب','مفتوح العودة','2,130,000','2,050,000')]),
+      rows=[('ذهاب وإياب','مفتوح العودة','2,130,000','2,050,000')]),
  dict(key='غوانزو', base='أساس - غوانزو.jpg', dark=True, kicker='رحلات مباشرة من بغداد',
       route=[('BGW','بغداد'),('CAN','غوانزو')], path='رحلة مباشرة',
-      rows=[('ذهاب','','1,490,000','1,420,000'),('ذهاب وإياب','مفتوح العودة','2,675,000','2,575,000')]),
+      rows=[('ذهاب وإياب','مفتوح العودة','2,675,000','2,575,000')]),
 ]
 ARROWS2='<svg class="a2" viewBox="0 0 120 30"><line x1="20" y1="8" x2="116" y2="8" stroke="#C9A44C" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M3 8 L18 2 L14 8 L18 14 Z" fill="#C9A44C"/><line x1="4" y1="22" x2="100" y2="22" stroke="#2F7A41" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M117 22 L102 16 L106 22 L102 28 Z" fill="#2F7A41"/></svg>'
 
@@ -51,19 +51,19 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .code2{font-weight:700;font-size:22px;letter-spacing:3px;color:#4E7A5B;direction:ltr;margin-top:2px}
 .route svg.a2{width:var(--arw,110px);height:30px;flex:none}
 .tbl{margin-top:14px;border-top:2.5px dashed #BFD2C4}
-.tr{display:grid;grid-template-columns:1.25fr 1fr 1.25fr 1fr;align-items:center;gap:14px;padding:16px 0;border-bottom:1.5px dashed #CFDDD3}
+.tr{display:grid;grid-template-columns:auto 1fr 1.3fr auto;align-items:center;gap:14px;padding:22px 0;border-bottom:1.5px dashed #CFDDD3}
 .tr:last-child{border-bottom:0}
-.tr .lb b{display:block;font-weight:800;font-size:36px;line-height:1.1}
-.tr .lb small{display:block;font-weight:700;font-size:21px;color:#A8862F}
-.old{position:relative;justify-self:center;font-weight:700;font-size:28px;color:#6F7F76;direction:rtl;white-space:nowrap}
+.tr .lb b{display:block;font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap}
+.tr .lb small{display:block;font-weight:700;font-size:24px;color:#A8862F}
+.old{position:relative;justify-self:center;font-weight:700;font-size:32px;color:#6F7F76;direction:rtl;white-space:nowrap}
 .old bdi{direction:ltr}
 .old u{position:absolute;left:-5px;right:-5px;top:50%;height:3.5px;margin-top:-2px;background:#D7262E;transform:rotate(-8deg);border-radius:2px}
 .new{justify-self:center;display:flex;align-items:baseline;gap:8px;flex-direction:row-reverse;direction:ltr;white-space:nowrap}
-.new b{font-weight:800;font-size:46px;line-height:1}
-.new i{font-style:normal;font-weight:700;font-size:22px;color:#A8862F}
-.sv{justify-self:end;background:#0E4D2C;color:#fff;border-radius:99px;padding:6px 16px 8px;text-align:center;line-height:1.05;white-space:nowrap}
-.sv small{display:block;font-weight:700;font-size:17px;color:#C9A44C}
-.sv b{font-weight:800;font-size:27px;direction:ltr;display:inline-block}
+.new b{font-weight:800;font-size:58px;line-height:1}
+.new i{font-style:normal;font-weight:700;font-size:26px;color:#A8862F}
+.sv{justify-self:end;background:#0E4D2C;color:#fff;border-radius:99px;padding:8px 20px 10px;text-align:center;line-height:1.05;white-space:nowrap}
+.sv small{display:block;font-weight:700;font-size:19px;color:#C9A44C}
+.sv b{font-weight:800;font-size:31px;direction:ltr;display:inline-block}
 .panel .ft{margin-top:4px;text-align:center;font-weight:700;font-size:21px;color:#4E7A5B}
 
 .foot{position:absolute;left:40px;right:40px;bottom:42px;display:flex;justify-content:center;align-items:center;gap:26px;color:#fff}
@@ -107,7 +107,7 @@ def page(d, story=False):
     bird='../../06-مصادر-الشعار/العراقية/طائر العراقية - '+('أبيض' if dark else 'أخضر')+'.png'
     img=SRC+(d['base'].replace('.jpg',' - ستوري.jpg') if story else d['base'])
     route=ARROWS2.join(f'<div class="pt"><div class="city2">{nm}</div><div class="code2">{c}</div></div>' for c,nm in d['route'])
-    rt_save=n(d['rows'][1][2])-n(d['rows'][1][3])
+    rt_save=n(d['rows'][0][2])-n(d['rows'][0][3])
     rows=''.join(f'''<div class="tr"><div class="lb"><b>{lb}</b>{f'<small>{sm}</small>' if sm else ''}</div>
 <span class="old"><bdi>{o}</bdi> د.ع<u></u></span><span class="new"><b>{nw}</b><i>د.ع</i></span>
 <span class="sv"><small>وفّر</small><b>{f(n(o)-n(nw))}</b></span></div>''' for lb,sm,o,nw in d['rows'])
@@ -124,7 +124,7 @@ def page(d, story=False):
     </div>
     <div class="kicker">{d['kicker']}</div>
     <div class="dest">{d['key']}</div>
-    <div class="save">وفّر حتى <b>{f(rt_save)}</b> د.ع</div>
+    <div class="save">وفّر <b>{f(rt_save)}</b> د.ع</div>
   </div>
   <div class="panel">
     <div class="row1"><img class="bplogo" src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="route">{route}</div><img class="bird2" src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png" alt=""></div>
