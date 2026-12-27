@@ -110,7 +110,7 @@ def page(d, story=False):
     rt_save=n(d['rows'][0][2])-n(d['rows'][0][3])
     rows=''.join(f'''<div class="tr"><div class="lb"><b>{lb}</b>{f'<small>{sm}</small>' if sm else ''}</div>
 <span class="old"><bdi>{o}</bdi> د.ع<u></u></span><span class="new"><b>{nw}</b><i>د.ع</i></span>
-<span class="sv"><small>وفّر</small><b>{f(n(o)-n(nw))}</b></span></div>''' for lb,sm,o,nw in d['rows'])
+<span class="sv"><small>خصم</small><b>{f(n(o)-n(nw))}</b></span></div>''' for lb,sm,o,nw in d['rows'])
     nums='<span class="sp"></span>'.join(f'<span class="n">{wa("#C9A44C")}{x}</span>' for x in NUMBERS)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بغداد – {d.get('fn',d['key'])} – التوفير</title>
 <style>{FONTS}:root{{--ink:{ink};--accent:{accent};--img:url("{img}");--shade:{shade}}}{CSS}{STORY if story else ''}</style></head><body>
@@ -124,7 +124,7 @@ def page(d, story=False):
     </div>
     <div class="kicker">{d['kicker']}</div>
     <div class="dest">{d['key']}</div>
-    <div class="save">وفّر <b>{f(rt_save)}</b> د.ع</div>
+    <div class="save">خصم <b>{f(rt_save)}</b> د.ع</div>
   </div>
   <div class="panel">
     <div class="row1"><img class="bplogo" src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="route">{route}</div><img class="bird2" src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png" alt=""></div>
