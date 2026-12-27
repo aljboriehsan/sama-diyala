@@ -1,6 +1,7 @@
 # Iraqi Airways destination cards with the saving (27 Dec 2026, Ihsan): same design as the Beijing/Guangzhou
 # savings posts, round trip only, prices from the internal staff list (21 Dec 2026). Moscow and Delhi left out
-# (flights suspended). No kicker and no top capsule (Ihsan, 27 Dec); Beirut shows no discount at all (nd=True). Posts only. Bases: بناء الأساسات.py. Export: node ../../07-أدوات/export_png.js *.html
+# (flights suspended). No kicker and no top capsule (Ihsan, 27 Dec); Beirut shows no discount at all. One way + round trip (27 Dec); a row without an official price shows the price only.
+# One way = the lowest (B) one-way fare of the internal list, no discount on it. Posts only. Bases: بناء الأساسات.py. Export: node ../../07-أدوات/export_png.js *.html
 import sys; sys.path.insert(0,'../../07-أدوات')
 from social_post import FONTS, wa, NUMBERS
 SRC=''
@@ -9,15 +10,15 @@ def n(x): return int(x.replace(',',''))
 def f(x): return f'{x:,}'
 
 DESTS=[
- dict(key='إسطنبول', base='أساس - إسطنبول.jpg', dark=False, kicker='رحلات يومية من بغداد', route=[('BGW','بغداد'),('IST','إسطنبول')], path='مطار إسطنبول', rows=[('ذهاب وإياب','','589,000','570,000')]),
- dict(key='إسطنبول', fn='إسطنبول صبيحة', base='أساس - إسطنبول صبيحة.jpg', dark=False, kicker='رحلات يومية إلى مطار صبيحة', route=[('BGW','بغداد'),('SAW','صبيحة')], path='مطار صبيحة', rows=[('ذهاب وإياب','','550,000','535,000')]),
- dict(key='أنقرة', base='أساس - أنقرة.jpg', dark=False, kicker='كل سبت وأربعاء من بغداد', route=[('BGW','بغداد'),('ESB','أنقرة')], path='', rows=[('ذهاب وإياب','','538,000','525,000')]),
- dict(key='سامسون', base='أساس - سامسون.jpg', dark=True, kicker='', route=[('BGW','بغداد'),('SZF','سامسون')], path='', rows=[('ذهاب وإياب','','491,000','475,000')]),
- dict(key='أنطاليا', base='أساس - أنطاليا.jpg', dark=True, kicker='', route=[('BGW','بغداد'),('AYT','أنطاليا')], path='', rows=[('ذهاب وإياب','','555,000','540,000')]),
- dict(key='بيروت', base='أساس - بيروت.jpg', dark=False, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('BEY','بيروت')], path='', nd=True, rows=[('ذهاب وإياب','','419,000','410,000')]),
- dict(key='عمّان', base='أساس - عمّان.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('AMM','عمّان')], path='', rows=[('ذهاب وإياب','','596,000','580,000')]),
- dict(key='القاهرة', base='أساس - القاهرة.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('CAI','القاهرة')], path='', rows=[('ذهاب وإياب','','603,000','585,000')]),
- dict(key='مسقط', base='أساس - مسقط.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('MCT','مسقط')], path='', rows=[('ذهاب وإياب','','618,000','600,000')]),
+ dict(key='إسطنبول', base='أساس - إسطنبول.jpg', dark=False, kicker='رحلات يومية من بغداد', route=[('BGW','بغداد'),('IST','إسطنبول')], path='مطار إسطنبول', rows=[('ذهاب','','','349,000'),('ذهاب وإياب','','589,000','570,000')]),
+ dict(key='إسطنبول', fn='إسطنبول صبيحة', base='أساس - إسطنبول صبيحة.jpg', dark=False, kicker='رحلات يومية إلى مطار صبيحة', route=[('BGW','بغداد'),('SAW','صبيحة')], path='مطار صبيحة', rows=[('ذهاب','','','328,000'),('ذهاب وإياب','','550,000','535,000')]),
+ dict(key='أنقرة', base='أساس - أنقرة.jpg', dark=False, kicker='كل سبت وأربعاء من بغداد', route=[('BGW','بغداد'),('ESB','أنقرة')], path='', rows=[('ذهاب','','','327,000'),('ذهاب وإياب','','538,000','525,000')]),
+ dict(key='سامسون', base='أساس - سامسون.jpg', dark=True, kicker='', route=[('BGW','بغداد'),('SZF','سامسون')], path='', rows=[('ذهاب','','','321,000'),('ذهاب وإياب','','491,000','475,000')]),
+ dict(key='أنطاليا', base='أساس - أنطاليا.jpg', dark=True, kicker='', route=[('BGW','بغداد'),('AYT','أنطاليا')], path='', rows=[('ذهاب','','','349,000'),('ذهاب وإياب','','555,000','540,000')]),
+ dict(key='بيروت', base='أساس - بيروت.jpg', dark=False, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('BEY','بيروت')], path='', rows=[('ذهاب','','','252,000'),('ذهاب وإياب','','','410,000')]),
+ dict(key='عمّان', base='أساس - عمّان.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('AMM','عمّان')], path='', rows=[('ذهاب','','','320,000'),('ذهاب وإياب','','596,000','580,000')]),
+ dict(key='القاهرة', base='أساس - القاهرة.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('CAI','القاهرة')], path='', rows=[('ذهاب','','','367,000'),('ذهاب وإياب','','603,000','585,000')]),
+ dict(key='مسقط', base='أساس - مسقط.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('MCT','مسقط')], path='', rows=[('ذهاب','','','350,000'),('ذهاب وإياب','','618,000','600,000')]),
 ]
 ARROWS2='<svg class="a2" viewBox="0 0 120 30"><line x1="20" y1="8" x2="116" y2="8" stroke="#C9A44C" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M3 8 L18 2 L14 8 L18 14 Z" fill="#C9A44C"/><line x1="4" y1="22" x2="100" y2="22" stroke="#2F7A41" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M117 22 L102 16 L106 22 L102 28 Z" fill="#2F7A41"/></svg>'
 
@@ -111,7 +112,7 @@ def page(d, story=False):
     route=ARROWS2.join(f'<div class="pt"><div class="city2">{nm}</div><div class="code2">{c}</div></div>' for c,nm in d['route'])
     def row(lb,sm,o,nw):
         lab=f'<div class="lb"><b>{lb}</b>{f"<small>{sm}</small>" if sm else ""}</div>'
-        if d.get('nd'): return f'<div class="tr nd">{lab}<span class="new"><b>{nw}</b><i>د.ع</i></span></div>'
+        if d.get('nd') or not o: return f'<div class="tr">{lab}<span></span><span class="new"><b>{nw}</b><i>د.ع</i></span><span></span></div>'
         return (f'<div class="tr">{lab}<span class="old"><bdi>{o}</bdi> د.ع<u></u></span><span class="new"><b>{nw}</b><i>د.ع</i></span>'
                 f'<span class="sv"><small>خصم</small><b>{f(n(o)-n(nw))}</b></span></div>')
     rows=''.join(row(*r) for r in d['rows'])

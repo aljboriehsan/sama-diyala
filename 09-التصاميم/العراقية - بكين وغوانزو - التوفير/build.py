@@ -1,6 +1,6 @@
 # Beijing and Guangzhou, Iraqi Airways, new design with savings (26 Dec 2026, Ihsan): same photos as the
 # earlier posts, official price struck, price after discount and the saving for one way and round trip.
-# Round trip only (Ihsan, 26 Dec 2026). Guangzhou round trip 2,575,000 (saving 100,000), Beijing round trip 2,050,000 (saving 80,000).
+# One way and round trip (Ihsan, 27 Dec 2026). Guangzhou round trip 2,575,000 (saving 100,000), Beijing round trip 2,050,000 (saving 80,000).
 # Post 1080x1350 and story 1080x1920: node ../../07-أدوات/export_png.js (story with H=1920)
 import sys; sys.path.insert(0,'../../07-أدوات')
 from social_post import FONTS, wa, NUMBERS
@@ -12,10 +12,10 @@ def f(x): return f'{x:,}'
 DESTS=[
  dict(key='بكين', base='أساس - بكين.jpg', dark=False, kicker='من بغداد، مروراً بالبصرة',
       route=[('BGW','بغداد'),('BSR','البصرة'),('PEK','بكين')], path='عبر البصرة',
-      rows=[('ذهاب وإياب','مفتوح العودة','2,130,000','2,050,000')]),
+      rows=[('ذهاب','','1,185,000','1,130,000'),('ذهاب وإياب','مفتوح العودة','2,130,000','2,050,000')]),
  dict(key='غوانزو', base='أساس - غوانزو.jpg', dark=True, kicker='رحلات مباشرة من بغداد',
       route=[('BGW','بغداد'),('CAN','غوانزو')], path='رحلة مباشرة',
-      rows=[('ذهاب وإياب','مفتوح العودة','2,675,000','2,575,000')]),
+      rows=[('ذهاب','','1,490,000','1,420,000'),('ذهاب وإياب','مفتوح العودة','2,675,000','2,575,000')]),
 ]
 ARROWS2='<svg class="a2" viewBox="0 0 120 30"><line x1="20" y1="8" x2="116" y2="8" stroke="#C9A44C" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M3 8 L18 2 L14 8 L18 14 Z" fill="#C9A44C"/><line x1="4" y1="22" x2="100" y2="22" stroke="#2F7A41" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M117 22 L102 16 L106 22 L102 28 Z" fill="#2F7A41"/></svg>'
 
@@ -109,7 +109,7 @@ def page(d, story=False):
     route=ARROWS2.join(f'<div class="pt"><div class="city2">{nm}</div><div class="code2">{c}</div></div>' for c,nm in d['route'])
     def row(lb,sm,o,nw):
         lab=f'<div class="lb"><b>{lb}</b>{f"<small>{sm}</small>" if sm else ""}</div>'
-        if d.get('nd'): return f'<div class="tr nd">{lab}<span class="new"><b>{nw}</b><i>د.ع</i></span></div>'
+        if d.get('nd') or not o: return f'<div class="tr">{lab}<span></span><span class="new"><b>{nw}</b><i>د.ع</i></span><span></span></div>'
         return (f'<div class="tr">{lab}<span class="old"><bdi>{o}</bdi> د.ع<u></u></span><span class="new"><b>{nw}</b><i>د.ع</i></span>'
                 f'<span class="sv"><small>خصم</small><b>{f(n(o)-n(nw))}</b></span></div>')
     rows=''.join(row(*r) for r in d['rows'])
