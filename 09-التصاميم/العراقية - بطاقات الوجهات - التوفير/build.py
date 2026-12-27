@@ -1,6 +1,6 @@
 # Iraqi Airways destination cards with the saving (27 Dec 2026, Ihsan): same design as the Beijing/Guangzhou
 # savings posts, round trip only, prices from the internal staff list (21 Dec 2026). Moscow and Delhi left out
-# (flights suspended). Posts only. Bases: بناء الأساسات.py. Export: node ../../07-أدوات/export_png.js *.html
+# (flights suspended). No kicker and no top capsule (Ihsan, 27 Dec); Beirut shows no discount at all (nd=True). Posts only. Bases: بناء الأساسات.py. Export: node ../../07-أدوات/export_png.js *.html
 import sys; sys.path.insert(0,'../../07-أدوات')
 from social_post import FONTS, wa, NUMBERS
 SRC=''
@@ -12,7 +12,9 @@ DESTS=[
  dict(key='إسطنبول', base='أساس - إسطنبول.jpg', dark=False, kicker='رحلات يومية من بغداد', route=[('BGW','بغداد'),('IST','إسطنبول')], path='مطار إسطنبول', rows=[('ذهاب وإياب','','589,000','570,000')]),
  dict(key='إسطنبول', fn='إسطنبول صبيحة', base='أساس - إسطنبول صبيحة.jpg', dark=False, kicker='رحلات يومية إلى مطار صبيحة', route=[('BGW','بغداد'),('SAW','صبيحة')], path='مطار صبيحة', rows=[('ذهاب وإياب','','550,000','535,000')]),
  dict(key='أنقرة', base='أساس - أنقرة.jpg', dark=False, kicker='كل سبت وأربعاء من بغداد', route=[('BGW','بغداد'),('ESB','أنقرة')], path='', rows=[('ذهاب وإياب','','538,000','525,000')]),
- dict(key='بيروت', base='أساس - بيروت.jpg', dark=False, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('BEY','بيروت')], path='', rows=[('ذهاب وإياب','','419,000','410,000')]),
+ dict(key='سامسون', base='أساس - سامسون.jpg', dark=True, kicker='', route=[('BGW','بغداد'),('SZF','سامسون')], path='', rows=[('ذهاب وإياب','','491,000','475,000')]),
+ dict(key='أنطاليا', base='أساس - أنطاليا.jpg', dark=True, kicker='', route=[('BGW','بغداد'),('AYT','أنطاليا')], path='', rows=[('ذهاب وإياب','','555,000','540,000')]),
+ dict(key='بيروت', base='أساس - بيروت.jpg', dark=False, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('BEY','بيروت')], path='', nd=True, rows=[('ذهاب وإياب','','419,000','410,000')]),
  dict(key='عمّان', base='أساس - عمّان.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('AMM','عمّان')], path='', rows=[('ذهاب وإياب','','596,000','580,000')]),
  dict(key='القاهرة', base='أساس - القاهرة.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('CAI','القاهرة')], path='', rows=[('ذهاب وإياب','','603,000','585,000')]),
  dict(key='مسقط', base='أساس - مسقط.jpg', dark=True, kicker='رحلات من بغداد', route=[('BGW','بغداد'),('MCT','مسقط')], path='', rows=[('ذهاب وإياب','','618,000','600,000')]),
@@ -37,7 +39,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .vd{width:2px;height:96px;background:#C9A44C}
 .bird{height:54px;display:block}
 .kicker{margin-top:34px;font-weight:700;font-size:44px;line-height:1.2;color:var(--accent)}
-.dest{font-weight:800;font-size:166px;line-height:1.05;margin-top:2px}
+.dest{font-weight:800;font-size:166px;line-height:1.05;margin-top:40px}
 .save{margin-top:14px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:38px;color:#0E4D2C;background:linear-gradient(180deg,#EBD08A,#C9A44C 70%,#B8933E);border-radius:99px;padding:8px 34px 10px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .save b{direction:ltr;font-size:46px}
 
@@ -53,6 +55,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#222}
 .tbl{margin-top:14px;border-top:2.5px dashed #BFD2C4}
 .tr{display:grid;grid-template-columns:auto 1fr 1.3fr auto;align-items:center;gap:14px;padding:22px 0;border-bottom:1.5px dashed #CFDDD3}
 .tr:last-child{border-bottom:0}
+.tr.nd{grid-template-columns:auto 1fr}.tr.nd .new{justify-self:end}
 .tr .lb b{display:block;font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap}
 .tr .lb small{display:block;font-weight:700;font-size:24px;color:#A8862F}
 .old{position:relative;justify-self:center;font-weight:700;font-size:32px;color:#6F7F76;direction:rtl;white-space:nowrap}
@@ -80,8 +83,7 @@ html,body,.ad{height:1920px}
 .shade-top{height:900px}
 .shade-bot{height:1000px}
 .head{top:196px}
-.kicker{margin-top:88px}
-.dest{font-size:176px}
+.dest{font-size:176px;margin-top:92px}
 .save{margin-top:22px}
 .panel{bottom:340px}
 .foot{bottom:262px}
@@ -107,10 +109,12 @@ def page(d, story=False):
     bird='../../06-مصادر-الشعار/العراقية/طائر العراقية - '+('أبيض' if dark else 'أخضر')+'.png'
     img=SRC+(d['base'].replace('.jpg',' - ستوري.jpg') if story else d['base'])
     route=ARROWS2.join(f'<div class="pt"><div class="city2">{nm}</div><div class="code2">{c}</div></div>' for c,nm in d['route'])
-    rt_save=n(d['rows'][0][2])-n(d['rows'][0][3])
-    rows=''.join(f'''<div class="tr"><div class="lb"><b>{lb}</b>{f'<small>{sm}</small>' if sm else ''}</div>
-<span class="old"><bdi>{o}</bdi> د.ع<u></u></span><span class="new"><b>{nw}</b><i>د.ع</i></span>
-<span class="sv"><small>خصم</small><b>{f(n(o)-n(nw))}</b></span></div>''' for lb,sm,o,nw in d['rows'])
+    def row(lb,sm,o,nw):
+        lab=f'<div class="lb"><b>{lb}</b>{f"<small>{sm}</small>" if sm else ""}</div>'
+        if d.get('nd'): return f'<div class="tr nd">{lab}<span class="new"><b>{nw}</b><i>د.ع</i></span></div>'
+        return (f'<div class="tr">{lab}<span class="old"><bdi>{o}</bdi> د.ع<u></u></span><span class="new"><b>{nw}</b><i>د.ع</i></span>'
+                f'<span class="sv"><small>خصم</small><b>{f(n(o)-n(nw))}</b></span></div>')
+    rows=''.join(row(*r) for r in d['rows'])
     nums='<span class="sp"></span>'.join(f'<span class="n">{wa("#C9A44C")}{x}</span>' for x in NUMBERS)
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بغداد – {d.get('fn',d['key'])} – التوفير</title>
 <style>{FONTS}:root{{--ink:{ink};--accent:{accent};--img:url("{img}");--shade:{shade}}}{CSS}{STORY if story else ''}</style></head><body>
@@ -122,9 +126,7 @@ def page(d, story=False):
         <div class="tg" id="tg"><span>الوكيل العام للخطوط الجوية العراقية</span><span>في محافظة ديالى</span></div></div>
       <div class="vd"></div><img class="bird" src="{bird}" alt="">
     </div>
-    <div class="kicker">{d['kicker']}</div>
     <div class="dest">{d['key']}</div>
-    <div class="save">خصم <b>{f(rt_save)}</b> د.ع</div>
   </div>
   <div class="panel">
     <div class="row1"><img class="bplogo" src="../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg" alt=""><div class="route">{route}</div><img class="bird2" src="../../06-مصادر-الشعار/العراقية/طائر العراقية - أخضر.png" alt=""></div>
@@ -136,4 +138,5 @@ def page(d, story=False):
 </div>{JS}</body></html>'''
 
 for d in DESTS:
-    fn=f"إعلان - {d.get('fn',d['key'])}.html"; open(fn,'w').write(page(d)); print(fn)
+    for story in (False, True):
+        fn=('ستوري' if story else 'إعلان')+f" - {d.get('fn',d['key'])}.html"; open(fn,'w').write(page(d,story)); print(fn)
