@@ -200,90 +200,26 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .dc small{display:block;font-size:12px;color:var(--gd);font-weight:700}
 .dc b{font-size:17px;font-weight:800;direction:ltr;display:block}
 .card.tk .btn{margin-top:12px}
-/* route map */
-.routes{position:relative;margin:20px 0 4px;background:#fff;border-radius:22px;box-shadow:0 10px 28px rgba(14,77,44,.10);padding:clamp(10px,2vw,22px);overflow:hidden}
-.routes .hint{position:absolute;top:12px;inset-inline-start:16px;font-size:13px;color:var(--mut);font-weight:500;z-index:2}
-.rmap{position:relative}
-.rmap svg{display:block;width:100%;height:auto;overflow:visible}
-.rmap .dt{fill:#d3e2d7}.rmap .dt.iq{fill:var(--gd)}
-.rmap .arc{fill:none;stroke:var(--gd);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;transition:stroke-dashoffset 1.1s cubic-bezier(.45,.05,.3,1)}
-.rmap .cm{fill:none;stroke:var(--g);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:3 97;stroke-dashoffset:100;opacity:0}
-.rmap .ds{fill:#fff;stroke:var(--g);stroke-width:2.4;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.rmap .hubc{fill:var(--g);stroke:#fff;stroke-width:2.5}
-.rmap .pulse{fill:none;stroke:var(--g);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pz 2.4s ease-out infinite}
-.rmap .pulse.b{animation-delay:1.2s}
-@keyframes pz{0%{transform:scale(.6);opacity:.8}100%{transform:scale(3.4);opacity:0}}
-.routes.go .arc{stroke-dashoffset:0}
-.routes.go .ds{transform:scale(1)}
-.routes.go .cm{opacity:1;animation:cm 3.4s linear infinite}
-@keyframes cm{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-.rlab{position:absolute;transform:translate(-50%,-50%);font:700 13px/1 inherit;font-family:inherit;color:var(--g);background:rgba(255,255,255,.86);border:1px solid #dbe8de;border-radius:999px;padding:5px 9px;cursor:pointer;white-space:nowrap;opacity:0;transition:opacity .5s,background .2s,color .2s;box-shadow:0 2px 8px rgba(14,77,44,.08)}
-.rlab:hover,.rlab:focus-visible{background:var(--g);color:#fff;outline:0}
-.rlab.hub{background:var(--g);color:#fff;border-color:var(--g);cursor:default}
-.routes.go .rlab{opacity:1}
-.rlab.n{margin-top:-20px}.rlab.s{margin-top:20px}
-.rlab.e{transform:translate(0,-50%);margin-inline-start:12px}.rlab.w{transform:translate(-100%,-50%);margin-inline-start:-12px}
-[dir=rtl] .rlab.e{margin-inline-start:0;margin-left:12px}[dir=rtl] .rlab.w{margin-inline-start:0;margin-left:-12px}
-.card.flash{animation:flash 1.6s ease}
-@keyframes flash{0%,100%{box-shadow:0 8px 18px rgba(14,77,44,.11)}25%,60%{box-shadow:0 0 0 3px var(--gd),0 12px 28px rgba(201,164,76,.35)}}
-@media(max-width:700px){.rlab.minor{display:none}.rlab{font-size:11px;padding:4px 7px}.rlab.n{margin-top:-15px}.rlab.s{margin-top:15px}.routes .hint{position:static;display:block;margin-bottom:6px;font-size:12px}}
-@media(prefers-reduced-motion:reduce){.rmap .arc,.rmap .ds,.rlab{transition:none}.routes.go .cm,.rmap .pulse{animation:none}}
 
-/* how it works: runway */
-.howwrap{position:relative;height:250vh;padding:0;background:var(--g);color:#fff}
-.howwrap .stick{position:sticky;top:var(--hh,72px);height:calc(100vh - var(--hh,72px));overflow:hidden;padding-inline:max(5vw,16px);background:radial-gradient(120% 80% at 70% 10%,#17603a 0,var(--g) 55%,#0a3a21 100%)}
-.howwrap .stick::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,transparent 0 46px,rgba(201,164,76,.05) 46px 52px);pointer-events:none}
-.hw{position:relative;max-width:1180px;height:100%;margin-inline:auto;display:grid;grid-template-columns:minmax(0,540px) auto;justify-content:center;align-items:center;gap:clamp(18px,9vw,140px)}
-.hwtxt .kick{color:var(--gd);font-weight:700;font-size:15px;letter-spacing:.5px;margin-bottom:6px}
-.hwtxt h2{color:#fff}
-.hsteps{list-style:none;padding:0;margin-top:clamp(18px,3vh,34px);display:grid;gap:clamp(14px,2.6vh,26px)}
-.hsteps li{position:relative;padding-inline-start:56px;opacity:.38;transition:opacity .45s,transform .45s;transform:translateX(0)}
-.hsteps li .n{position:absolute;inset-inline-start:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);font-weight:800;font-size:15px;direction:ltr;transition:background .45s,border-color .45s,color .45s}
-.hsteps li b{display:block;font-size:clamp(19px,2.4vw,27px);font-weight:800;line-height:1.3}
-.hsteps li p{color:rgba(255,255,255,.8);font-size:17px;line-height:1.6;margin-top:2px}
-.hsteps li.on{opacity:1}
-.hsteps li.on .n{background:var(--gd);border-color:var(--gd);color:var(--g)}
-.hsteps li.done{opacity:.72}
-.hsteps li.done .n{border-color:var(--gd);color:var(--gd)}
-.rwy{position:relative;height:100%;display:flex;justify-content:center}
-.rw{position:relative;width:clamp(120px,15vw,176px);height:100%;background:linear-gradient(90deg,#082c19,#0c3622 18%,#0d3924 50%,#0c3622 82%,#082c19);box-shadow:inset 0 0 0 3px rgba(255,255,255,.07)}
-.rw::before,.rw::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:rgba(255,255,255,.55)}
-.rw::before{left:10px}.rw::after{right:10px}
-.rw .cl{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.85) 0 34px,transparent 34px 64px);background-position:0 calc(var(--p,0) * -640px)}
-.rw .lts{position:absolute;inset:0;pointer-events:none}
-.rw .lts i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gd);box-shadow:0 0 10px 3px rgba(201,164,76,.75);animation:blink 1.8s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.rw .tz{position:absolute;left:24px;right:24px;height:46px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 7px,transparent 7px 15px)}
-.rw .tz.a{top:22px}.rw .tz.b{bottom:22px}
-.jet{position:absolute;left:50%;top:0;width:clamp(110px,13vw,150px);margin-left:calc(clamp(110px,13vw,150px)/-2);transform:translateY(var(--jy,0px));filter:drop-shadow(10px 16px 10px rgba(0,0,0,.45));will-change:transform}
-@media(max-width:760px){
- .howwrap{height:230vh}
- .hw{grid-template-columns:minmax(0,1fr) 92px;justify-content:stretch;gap:14px}
- .rw{width:84px}.rw .tz{left:14px;right:14px;height:30px}.rw::before{left:6px}.rw::after{right:6px}
- .jet{width:74px;margin-left:-37px}
- .hsteps li{padding-inline-start:46px}.hsteps li .n{width:34px;height:34px;font-size:13px}
- .hsteps li p{font-size:14px}
-}
-@media(prefers-reduced-motion:reduce){.howwrap{height:auto}.howwrap .stick{position:relative;top:0;height:auto;padding-block:48px}.hw{height:auto}.rwy{display:none}.hsteps li{opacity:1}.rw .lts i{animation:none}}
-
-/* blur headings */
+/* scroll fill headings + blur leads */
+.sf .w{transition:opacity .25s linear}
 .bt .w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.32em);transition:opacity .8s ease,filter .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 90ms)}
 .bt.in .w{opacity:1;filter:blur(0);transform:none}
 
 /* coverflow (tour programs) */
 .cf{--cw:340px;position:relative;margin:16px -16px 0;height:var(--ch,560px);perspective:1500px;overflow:hidden;touch-action:pan-y;outline:0;user-select:none;-webkit-user-select:none}
 .cf::after{content:"";position:absolute;left:50%;bottom:6px;width:calc(var(--cw) * .9);height:26px;margin-left:calc(var(--cw) * -.45);background:radial-gradient(closest-side,rgba(14,77,44,.22),transparent);pointer-events:none}
-.cf>.card{position:absolute;top:10px;left:50%;width:var(--cw);margin-left:calc(var(--cw) / -2);height:calc(var(--ch,560px) - 44px);transition:transform .7s cubic-bezier(.2,.75,.25,1),opacity .6s,filter .6s;transform-style:preserve-3d;cursor:pointer;box-shadow:0 14px 34px rgba(14,77,44,.16)}
-.cf>.card.cur{cursor:default;box-shadow:0 22px 46px rgba(14,77,44,.24)}
-.cf>.card:not(.cur) .btn{pointer-events:none}
-.cf>.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%);opacity:.0;transition:opacity .6s}
-.cf>.card.cur::after{opacity:.35}
+.cf>*{position:absolute;top:10px;left:50%;width:var(--cw);margin-left:calc(var(--cw) / -2);height:calc(var(--ch,560px) - 44px);transition:transform .7s cubic-bezier(.2,.75,.25,1),opacity .6s,filter .6s;transform-style:preserve-3d;cursor:pointer;box-shadow:0 14px 34px rgba(14,77,44,.16)}
+.cf>*.cur{cursor:default;box-shadow:0 22px 46px rgba(14,77,44,.24)}
+.cf>*:not(.cur) .btn{pointer-events:none}
+.cf>*::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 32%);opacity:.0;transition:opacity .6s}
+.cf>*.cur::after{opacity:.35}
 .cf.drag>.card{transition:none}
 .cfbar{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:4px}
 .cfn{direction:ltr;font-weight:800;color:var(--g);font-size:14px;background:#fff;border:1px solid #dbe8de;border-radius:999px;padding:5px 12px;min-width:68px;text-align:center}
 .cfbar .dots{margin:0}
 @media(max-width:640px){.cf{--cw:min(78vw,320px)}}
-@media(prefers-reduced-motion:reduce){.cf>.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.cf>*{transition:none}}
 /* visas */
 .visawrap{background:var(--lt)}
 .vcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.12);display:flex;flex-direction:column}
@@ -427,42 +363,14 @@ footer .brand small{color:var(--gd)}
   </div>
 </section>
 
-<section class="band howwrap" id="how">
-  <div class="stick">
-    <div class="hw">
-      <div class="hwtxt">
-        <p class="kick" data-t="howK">كيف تحجز</p>
-        <h2 data-t="howH">من رسالة… إلى المدرج</h2>
-        <ol class="hsteps">
-          <li><span class="n">01</span><b data-t="hs1T">ترسل طلبك</b><p data-t="hs1P">اكتب وجهتك وموعدك في نموذج الحجز أو على الواتساب.</p></li>
-          <li><span class="n">02</span><b data-t="hs2T">نرسل لك الخيارات</b><p data-t="hs2P">الرحلات والأسعار المتوفرة في موعدك.</p></li>
-          <li><span class="n">03</span><b data-t="hs3T">تصلك تذكرتك</b><p data-t="hs3P">نصدر التذكرة ونرسلها إلى موبايلك، من أي محافظة.</p></li>
-        </ol>
-      </div>
-      <div class="rwy" aria-hidden="true"><div class="rw"><i class="tz a"></i><i class="tz b"></i><i class="cl"></i><span class="lts"></span>
-        <svg class="jet" viewBox="0 0 120 130"><g>
-          <path d="M60 4c4 0 6 6 6 14v34l50 20v9l-50-11v34l14 9v7l-20-5-20 5v-7l14-9V70L4 81v-9l50-20V18c0-8 2-14 6-14z" transform="rotate(180 60 65)" fill="#fff"/>
-          <path d="M60 126c3 0 4.6-3 5-7l-5 1-5-1c.4 4 2 7 5 7z" fill="#0E4D2C"/>
-          <path d="M62 11h-4l1-6h2z" fill="#0E4D2C" transform="rotate(180 60 65)"/>
-          <path d="M57 70h6v8h-6z" fill="#C9A44C" opacity=".0"/>
-          <rect x="22" y="58" width="9" height="16" rx="4" fill="#dfe8e2"/><rect x="89" y="58" width="9" height="16" rx="4" fill="#dfe8e2"/>
-          <path d="M8 46l6 3M112 46l-6 3" stroke="#C9A44C" stroke-width="4" stroke-linecap="round"/>
-          <path d="M60 22v86" stroke="#0E4D2C" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
-        </g></svg>
-      </div></div>
-    </div>
-  </div>
-</section>
-
 <section class="band iawrap" id="iraqi">
   <div class="in">
     <div class="head2">
       <div><h2 data-t="iaH">تذاكر الخطوط الجوية العراقية</h2><p class="lead" data-t="iaP">ذهاب وإياب من بغداد، بأسعار الوكيل العام وخصوماتنا. السعر للشخص الواحد.</p></div>
       <div class="nav2"><button type="button" id="iprev" data-ta="prev" aria-label="السابق">→</button><button type="button" id="inext" data-ta="next" aria-label="التالي">←</button></div>
     </div>
-    <div class="routes" id="routes"></div>
-    <div class="row" id="iaRow"></div>
-    <div class="dots" id="iaDots"></div>
+    <div class="cf" id="iaRow" tabindex="0"></div>
+    <div class="cfbar"><span class="cfn" id="iaN"></span><div class="dots" id="iaDots"></div></div>
   </div>
 </section>
 
@@ -483,8 +391,8 @@ footer .brand small{color:var(--gd)}
       <div><h2 data-t="visasH">الفيزا</h2><p class="lead" data-t="visasP">نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.</p></div>
       <div class="nav2"><button type="button" id="vprev" data-ta="prev" aria-label="السابق">→</button><button type="button" id="vnext" data-ta="next" aria-label="التالي">←</button></div>
     </div>
-    <div class="row" id="visaList"></div>
-    <div class="dots" id="visaDots"></div>
+    <div class="cf" id="visaList" tabindex="0"></div>
+    <div class="cfbar"><span class="cfn" id="vN"></span><div class="dots" id="visaDots"></div></div>
   </div>
 </section>
 
@@ -562,7 +470,7 @@ window.AIRPORTS=[["BGW","بغداد","مطار بغداد الدولي","الع�
 {
 const T={
 ar:{title:'سماء ديالى للسفر والسياحة',brand:'سماء ديالى',agent:'الوكيل العام للخطوط الجوية العراقية في محافظة ديالى',
-navBook:'احجز تذكرة',navIa:'تذاكر العراقية',navOffers:'البرامج السياحية',iaH:'تذاكر الخطوط الجوية العراقية',mapHint:'اضغط على المدينة لعرض تذكرتها',hub:'بغداد',howK:'كيف تحجز',howH:'من رسالة… إلى المدرج',hs1T:'ترسل طلبك',hs1P:'اكتب وجهتك وموعدك في نموذج الحجز أو على الواتساب.',hs2T:'نرسل لك الخيارات',hs2P:'الرحلات والأسعار المتوفرة في موعدك.',hs3T:'تصلك تذكرتك',hs3P:'نصدر التذكرة ونرسلها إلى موبايلك، من أي محافظة.',iaP:'ذهاب وإياب من بغداد، بأسعار الوكيل العام وخصوماتنا. السعر للشخص الواحد.',rt:'ذهاب وإياب',disc:'خصم',bookT:'احجز تذكرتك',tkMsg:'مرحبا، أريد حجز تذكرة على الخطوط الجوية العراقية، ذهاب وإياب: ',navVisas:'الفيزا',navServices:'خدماتنا',navOffices:'للمكاتب',navContact:'تواصل معنا',langBtn:'English',wa:'واتساب',
+navBook:'احجز تذكرة',navIa:'تذاكر العراقية',navOffers:'البرامج السياحية',iaH:'تذاكر الخطوط الجوية العراقية',iaP:'ذهاب وإياب من بغداد، بأسعار الوكيل العام وخصوماتنا. السعر للشخص الواحد.',rt:'ذهاب وإياب',disc:'خصم',bookT:'احجز تذكرتك',tkMsg:'مرحبا، أريد حجز تذكرة على الخطوط الجوية العراقية، ذهاب وإياب: ',navVisas:'الفيزا',navServices:'خدماتنا',navOffices:'للمكاتب',navContact:'تواصل معنا',langBtn:'English',wa:'واتساب',
 hero:'كل الخطوط إلى كل الوجهات،<br>وتذكرتك من <em>سماء ديالى</em>',
 bookH:'احجز تذكرتك برسالة واحدة',bookP:'اختر رحلتك، فيفتح واتساب برسالة جاهزة، ونرد عليك بالخيارات والسعر.',
 tripA:'نوع التذكرة',ow:'ذهاب',rt:'ذهاب وإياب',from:'من',to:'إلى',ph:'المدينة أو المطار أو الرمز',swap:'بدّل بين الانطلاق والوجهة',
@@ -584,7 +492,7 @@ fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
 offerMsg:'مرحبا، أريد الاستفسار عن برنامج: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',moreTypes:'اسألنا عن الأنواع الأخرى المتوفرة',askSvc:'اسأل عن الخدمة'},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
-navBook:'Book a flight',navIa:'Iraqi Airways',navOffers:'Tour packages',iaH:'Iraqi Airways tickets',mapHint:'Tap a city to see its fare',hub:'Baghdad',howK:'How to book',howH:'From a message to the runway',hs1T:'Send your request',hs1P:'Write your destination and date in the booking form or on WhatsApp.',hs2T:'We send you the options',hs2P:'The flights and fares available on your date.',hs3T:'Your ticket arrives',hs3P:'We issue the ticket and send it to your phone, from any governorate.',iaP:'Round trip from Baghdad, at general agent fares with our discounts. Price per person.',rt:'Round trip',disc:'Save',bookT:'Book your ticket',tkMsg:'Hello, I would like to book an Iraqi Airways round trip ticket: ',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
+navBook:'Book a flight',navIa:'Iraqi Airways',navOffers:'Tour packages',iaH:'Iraqi Airways tickets',iaP:'Round trip from Baghdad, at general agent fares with our discounts. Price per person.',rt:'Round trip',disc:'Save',bookT:'Book your ticket',tkMsg:'Hello, I would like to book an Iraqi Airways round trip ticket: ',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
 hero:'Every airline to every destination,<br>and your ticket from <em>Samaa Diyala</em>',
 bookH:'Book your ticket in one message',bookP:'Choose your trip and WhatsApp opens with a ready message. We reply with the options and the price.',
 tripA:'Trip type',ow:'One way',rt:'Round trip',from:'From',to:'To',ph:'City, airport or code',swap:'Swap origin and destination',
@@ -773,8 +681,6 @@ function pager(rowId,prevId,nextId,dotsId){
   const fwd=(e.key==='ArrowLeft')===(sgn()<0);go(cur(g)+(fwd?1:-1))});
  pagers.push(()=>{row.scrollLeft=0;if(dots)dots.innerHTML='';sync()});
 }
-pager('iaRow','iprev','inext','iaDots');
-pager('visaList','vprev','vnext','visaDots');
 
 const numRow=(n,disp)=>`<div class="num"><b>${disp}</b><span class="ics"><a href="https://wa.me/964${n.slice(1)}" target="_blank" rel="noopener" aria-label="${t('waL')} ${disp}"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a><a href="tel:${n}" aria-label="${t('callL')} ${disp}"><svg viewBox="0 0 24 24"><use href="#i-ph"/></svg></a></span></div>`;
 function renderNums(){
@@ -924,99 +830,51 @@ $('send').addEventListener('click',e=>{
 });
 $('f').addEventListener('submit',e=>e.preventDefault());
 
-/* ---------- خريطة الوجهات من بغداد ---------- */
-const MAP={"L0": 24, "B1": 47, "st": 0.95, "cols": 105, "rows": 38, "b64": "//7/+/////////////8I/+D/////////////B//h/////////////wAf8P////////////+AA/h/////////////gAD+D/////////////Pwf4H///////////8////j///////////5H///4f//////////+Uf///B///////////AD///4P//////////8gEz//////////////4ABf/////////////+AAD//////////////wAAf//////////////AAH//////////////4wA///////////////X////////////////8/7//z////////////3///+P///////////8/8//5////////////H/z//Dv//////////4/+P/+D//////////+H/5//owQ/////////g//n//OAD////////4n/8f//8AP///////+E//z///wA///+///+AH/+f//+ADf/8H//iAA//x///AAD//gf/4QAH/+H//4AAf/wB//GAA//4f/+AAD/8AP/4gAn//h//AAAf/AA//AAG//8P/gAAD/wAG/8AA3//5/4AAAP4AAH/wAM///P4AAAB/AAA//AAn//88AAAAH4AAD/4AB///+AAAAA/AAAX/AAn///AQAAADwAACP4AIA==", "iq": [1174, 1175, 1176, 1177, 1279, 1280, 1281, 1282, 1283, 1384, 1385, 1386, 1387, 1487, 1488, 1489, 1490, 1491, 1492, 1591, 1592, 1593, 1594, 1595, 1596, 1597, 1598, 1698, 1699, 1700, 1701, 1702, 1703, 1704, 1705, 1805, 1806, 1807, 1808, 1809, 1810, 1911, 1912, 1913, 1914]};
-const CITIES=[
- {k:'EBL',lo:43.96,la:36.24,ar:'أربيل',en:'Erbil',p:'w',m:1},
- {k:'ISU',lo:45.32,la:35.56,ar:'السليمانية',en:'Sulaymaniyah',p:'e',m:1},
- {k:'BSR',lo:47.79,la:30.55,ar:'البصرة',en:'Basra',p:'s',m:1},
- {k:'BEY',lo:35.49,la:33.82,ar:'بيروت',en:'Beirut',p:'w'},
- {k:'SZF',lo:36.33,la:41.29,ar:'سامسون',en:'Samsun',p:'n',m:1},
- {k:'ESB',lo:32.99,la:40.13,ar:'أنقرة',en:'Ankara',p:'s',m:1},
- {k:'SAW',lo:29.31,la:40.90},
- {k:'AYT',lo:30.80,la:36.90,ar:'أنطاليا',en:'Antalya',p:'w',m:1},
- {k:'IST',lo:28.75,la:41.26,ar:'إسطنبول',en:'Istanbul',p:'n'},
- {k:'AMM',lo:35.99,la:31.72,ar:'عمّان',en:'Amman',p:'e',m:1},
- {k:'CAI',lo:31.41,la:30.12,ar:'القاهرة',en:'Cairo',p:'s'},
- {k:'MCT',lo:58.28,la:23.59,ar:'مسقط',en:'Muscat',p:'s'},
- {k:'PEK',lo:116.6,la:40.08,ar:'بكين',en:'Beijing',p:'n'},
- {k:'CAN',lo:113.3,la:23.39,ar:'غوانزو',en:'Guangzhou',p:'s'}];
-const HUB={lo:44.23,la:33.26};
-const RY=11.5,MW=MAP.cols*10,MH=MAP.rows*RY;
-const prj=(lo,la)=>[(lo-MAP.L0)/MAP.st*10+5,(MAP.B1-la)/MAP.st*RY+5];
-function renderRoutes(){
- const box=$('routes');if(!box)return;
- if(!box.dataset.dots){const raw=atob(MAP.b64),iq=new Set(MAP.iq);let d='';
-  for(let i=0;i<MAP.cols*MAP.rows;i++){if(raw.charCodeAt(i>>3)>>(7-(i&7))&1){const r=Math.floor(i/MAP.cols),c=i%MAP.cols;d+=`<circle class="dt${iq.has(i)?' iq':''}" cx="${c*10+5}" cy="${(r*RY+5).toFixed(1)}" r="2.6"/>`}}
-  box.dataset.dots='1';box._dots=d}
- const [hx,hy]=prj(HUB.lo,HUB.la);
- const cs=CITIES.map(c=>{const [x,y]=prj(c.lo,c.la);return{...c,x,y,d:Math.hypot(x-hx,y-hy)}}).sort((a,b)=>a.d-b.d);
- let arcs='',dots='';
- cs.forEach((c,i)=>{const mx=(hx+c.x)/2,my=(hy+c.y)/2,dx=c.x-hx,dy=c.y-hy,L=Math.hypot(dx,dy)||1;let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}
-  const h=Math.min(c.d*.26,150),cx=mx+nx*h,cy=my+ny*h,dl=(i*.11).toFixed(2),path=`M${hx.toFixed(1)} ${hy.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
-  arcs+=`<path class="arc" pathLength="1" style="transition-delay:${dl}s" d="${path}"/><path class="cm" pathLength="100" style="animation-delay:${(+dl+1.1).toFixed(2)}s" d="${path}"/>`;
-  dots+=`<circle class="ds" style="transition-delay:${(+dl+.95).toFixed(2)}s" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2"/>`});
- const svg=`<svg viewBox="0 0 ${MW} ${MH.toFixed(0)}" aria-hidden="true">${box._dots}${arcs}${dots}<circle class="pulse" cx="${hx}" cy="${hy}" r="6"/><circle class="pulse b" cx="${hx}" cy="${hy}" r="6"/><circle class="hubc" cx="${hx}" cy="${hy}" r="6.5"/></svg>`;
- const pos=(x,y)=>`left:${(x/MW*100).toFixed(2)}%;top:${(y/MH*100).toFixed(2)}%`;
- const labs=cs.filter(c=>c[lang]).map(c=>`<button type="button" class="rlab ${c.p}${c.m?' minor':''}" data-k="${c.k}" style="${pos(c.x,c.y)}">${esc(c[lang])}</button>`).join('')
-  +`<span class="rlab hub e" style="${pos(hx,hy)}">${t('hub')}</span>`;
- box.innerHTML=`<span class="hint">${t('mapHint')}</span><div class="rmap">${svg}${labs}</div>`;
- box.querySelectorAll('button.rlab').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=tickets.findIndex(x=>x.code.includes(k));const card=$('iaRow')&&$('iaRow').children[i];
-  if(!card)return;card.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});card.classList.remove('flash');void card.offsetWidth;card.classList.add('flash')});
-}
-(()=>{const box=$('routes');if(!box)return;if(!('IntersectionObserver' in window)){box.classList.add('go');return}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){box.classList.add('go');io.disconnect()}}),{threshold:.35});io.observe(box)})();
+/* ---------- العناوين تمتلئ مع النزول، والأسطر تحتها تظهر من ضبابية ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const words=el=>{let k=0;el.innerHTML=el.textContent.split(/(\s+)/).map(w=>/^\s*$/.test(w)?w:`<span class="w" style="--i:${k++}">${esc(w)}</span>`).join('');return k};
+const btIO='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');btIO.unobserve(e.target)}}),{threshold:.5}):null;
+let sfHeads=[];
+function fillHeads(){const vh=innerHeight;sfHeads.forEach(h=>{const r=h.getBoundingClientRect(),ws=h._w||(h._w=[...h.querySelectorAll('.w')]);
+ const p=Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.92-vh*.42)));const n=p*ws.length;
+ ws.forEach((w,i)=>w.style.opacity=(.2+.8*Math.max(0,Math.min(1,n-i))).toFixed(3))})}
+function blurHeads(){if(RM)return;
+ sfHeads=[...document.querySelectorAll('section.band:not(#book) h2')];sfHeads.forEach(h=>{words(h);h._w=null;h.classList.add('sf')});fillHeads();
+ if(btIO)document.querySelectorAll('section.band:not(#book) .lead').forEach(l=>{words(l);if(!l.classList.contains('bt')){l.classList.add('bt');btIO.observe(l)}})}
+addEventListener('scroll',()=>requestAnimationFrame(fillHeads),{passive:true});addEventListener('resize',fillHeads);
 
-/* ---------- كيف تحجز: الطائرة على المدرج مع النزول ---------- */
-(()=>{const sec=$('how');if(!sec)return;
- const lts=sec.querySelector('.lts'),rw=sec.querySelector('.rw'),jet=sec.querySelector('.jet'),steps=[...sec.querySelectorAll('.hsteps li')];
- for(let k=0;k<7;k++)['l','r'].forEach(sd=>{const i=document.createElement('i');i.style.top=(8+k*14)+'%';i.style[sd==='l'?'left':'right']='-14px';i.style.animationDelay=(k*.22)+'s';lts.appendChild(i)});
- const hdr=document.querySelector('header');
- const setH=()=>document.documentElement.style.setProperty('--hh',(hdr?hdr.offsetHeight:0)+'px');
- const upd=()=>{const r=sec.getBoundingClientRect(),hh=hdr?hdr.offsetHeight:0,stickH=innerHeight-hh,span=r.height-stickH;
-  const p=Math.max(0,Math.min(1,span>0?(hh-r.top)/span:0));
-  const travel=rw.clientHeight-jet.getBoundingClientRect().height-20;
-  jet.style.setProperty('--jy',(10+p*travel).toFixed(1)+'px');rw.style.setProperty('--p',p.toFixed(3));
-  const cur=p<.30?0:p<.64?1:2;steps.forEach((li,i)=>{li.classList.toggle('on',i===cur);li.classList.toggle('done',i<cur)})};
- setH();upd();addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>{setH();upd()})})();
-
-/* ---------- العناوين تظهر من ضبابية ---------- */
-const btIO='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');btIO.unobserve(e.target)}}),{threshold:.6}):null;
-function blurHeads(){if(!btIO)return;
- document.querySelectorAll('section.band:not(#book) h2').forEach(h=>{let k=0;const tx=h.textContent;
-  h.innerHTML=tx.split(/(\s+)/).map(w=>/^\s*$/.test(w)?w:`<span class="w" style="--i:${k++}">${esc(w)}</span>`).join('');
-  if(!h.classList.contains('bt')){h.classList.add('bt');btIO.observe(h)}})}
-
-/* ---------- البرامج السياحية: عرض ثلاثي الأبعاد ---------- */
-const CF={i:0};
-function cover(){const row=$('row');if(!row)return;const cards=[...row.children];if(!cards.length)return;
- CF.i=Math.max(0,Math.min(cards.length-1,CF.i));
- row.style.setProperty('--ch','560px');cards.forEach(c=>c.style.height='auto');
- const mh=Math.max(...cards.map(c=>c.scrollHeight));cards.forEach(c=>c.style.height='');row.style.setProperty('--ch',(mh+44)+'px');
- const dots=$('rowDots');dots.innerHTML='';dots.hidden=false;
- cards.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t('pageL')+' '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)});
- function lay(){const rtl=getComputedStyle(row).direction==='rtl',dir=rtl?-1:1,cw=cards[0].offsetWidth,narrow=row.clientWidth<700,step=cw*(narrow?.78:.6);
-  cards.forEach((c,k)=>{const o=k-CF.i,a=Math.abs(o),sg=Math.sign(o);
+/* ---------- القوائم (التذاكر والبرامج والفيزا): عرض ثلاثي الأبعاد ---------- */
+const CFS={};
+function cflow(rowId,prevId,nextId,dotsId,cntId){
+ const row=$(rowId);if(!row)return;const cards=[...row.children];if(!cards.length)return;
+ const st=CFS[rowId]||(CFS[rowId]={i:0});st.i=Math.max(0,Math.min(cards.length-1,st.i));
+ cards.forEach(c=>c.style.height='auto');const mh=Math.max(...cards.map(c=>c.scrollHeight));cards.forEach(c=>c.style.height='');row.style.setProperty('--ch',(mh+44)+'px');
+ const dots=$(dotsId);if(dots){dots.innerHTML='';dots.hidden=false;
+  cards.forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',t('pageL')+' '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)})}
+ function lay(){const rtl=getComputedStyle(row).direction==='rtl',dir=rtl?-1:1,cw=cards[0].offsetWidth,step=cw*(row.clientWidth<700?.78:.6);
+  cards.forEach((c,k)=>{const o=k-st.i,a=Math.abs(o),sg=Math.sign(o);
    c.style.transform=`translateX(${(o*step*dir).toFixed(1)}px) translateZ(${(-a*170).toFixed(0)}px) rotateY(${(-sg*dir*(a?34:0))}deg) scale(${(1-Math.min(a,3)*.04).toFixed(3)})`;
    c.style.opacity=a>2?0:(1-a*.14).toFixed(2);c.style.filter=a?`brightness(${(1-a*.1).toFixed(2)})`:'none';c.style.zIndex=50-a;c.style.visibility=a>3?'hidden':'visible';
    c.classList.toggle('cur',!o);c.setAttribute('aria-hidden',o?'true':'false')});
-  $('cfN').textContent=String(CF.i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
-  [...dots.children].forEach((b,k)=>b.classList.toggle('on',k===CF.i));
-  if($('prev'))$('prev').disabled=CF.i===0;if($('next'))$('next').disabled=CF.i===cards.length-1}
- function go(k){CF.i=Math.max(0,Math.min(cards.length-1,k));lay()}
- CF.go=go;CF.lay=lay;
- cards.forEach((c,k)=>c.addEventListener('click',e=>{if(CF.moved){e.preventDefault();e.stopPropagation();return}if(k!==CF.i){e.preventDefault();go(k)}},true));
+  if($(cntId))$(cntId).textContent=String(st.i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+  if(dots)[...dots.children].forEach((b,k)=>b.classList.toggle('on',k===st.i));
+  if($(prevId))$(prevId).disabled=st.i===0;if($(nextId))$(nextId).disabled=st.i===cards.length-1}
+ function go(k){st.i=Math.max(0,Math.min(cards.length-1,k));lay()}
+ st.go=go;
+ cards.forEach((c,k)=>c.addEventListener('click',e=>{if(st.moved){e.preventDefault();e.stopPropagation();return}if(k!==st.i){e.preventDefault();go(k)}},true));
+ if(!row.dataset.cf){row.dataset.cf='1';
+  if($(prevId))$(prevId).onclick=()=>st.go&&st.go(st.i-1);if($(nextId))$(nextId).onclick=()=>st.go&&st.go(st.i+1);
+  let x0=null,y0=0;
+  row.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;st.moved=false});
+  row.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>8&&Math.abs(e.clientX-x0)>Math.abs(e.clientY-y0))st.moved=true});
+  row.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(st.moved&&Math.abs(dx)>40){const rtl=getComputedStyle(row).direction==='rtl';st.go(st.i+(((dx<0)!==rtl)?1:-1))}setTimeout(()=>st.moved=false,0)});
+  row.addEventListener('pointercancel',()=>{x0=null;st.moved=false});
+  row.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const rtl=getComputedStyle(row).direction==='rtl';st.go(st.i+(((e.key==='ArrowRight')!==rtl)?1:-1))})}
  lay();
 }
-(()=>{const row=$('row');if(!row)return;
- if($('prev'))$('prev').onclick=()=>CF.go&&CF.go(CF.i-1);if($('next'))$('next').onclick=()=>CF.go&&CF.go(CF.i+1);
- let x0=null,y0=0;
- row.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;CF.moved=false});
- row.addEventListener('pointermove',e=>{if(x0===null)return;if(Math.abs(e.clientX-x0)>8&&Math.abs(e.clientX-x0)>Math.abs(e.clientY-y0))CF.moved=true});
- const end=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(CF.moved&&Math.abs(dx)>40&&CF.go){const rtl=getComputedStyle(row).direction==='rtl';CF.go(CF.i+(((dx<0)!==rtl)?1:-1))}setTimeout(()=>CF.moved=false,0)};
- row.addEventListener('pointerup',end);row.addEventListener('pointercancel',()=>{x0=null;CF.moved=false});
- row.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||!CF.go)return;e.preventDefault();const rtl=getComputedStyle(row).direction==='rtl';CF.go(CF.i+(((e.key==='ArrowRight')!==rtl)?1:-1))});
- let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(cover,150)})})();
+const LISTS=[['iaRow','iprev','inext','iaDots','iaN'],['row','prev','next','rowDots','cfN'],['visaList','vprev','vnext','visaDots','vN']];
+function cover(){LISTS.forEach(a=>cflow(...a))}
+{let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(cover,150)})}
 
 /* ---------- اللغة ---------- */
 function applyLang(){
@@ -1031,7 +889,7 @@ function applyLang(){
  [from,to].forEach(i=>{const a=byCode[i.dataset.code];if(a)i.value=label(a)});
  if(errKey)$('err').textContent=t(errKey);
  renderTickets();renderCards();renderNums();renderPax();showDates();upd();
- renderRoutes();cover();blurHeads();
+ cover();blurHeads();
 }
 if($('lang'))$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sd-lang',lang)}catch(e){}applyLang()};
 applyLang();
