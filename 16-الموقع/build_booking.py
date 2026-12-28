@@ -6,7 +6,7 @@ from build_single import here, embed
 s = (here / 'index.html').read_text(encoding='utf-8')
 cuts = [
     (r'<header>.*?</header>\n?', 'الترويسة'),
-    (r'<section class="band" id="offers">.*?</footer>\n?', 'الأقسام بعد الحجز'),
+    (r'<section class="band iawrap" id="iraqi">.*?</footer>\n?', 'الأقسام بعد الحجز'),
     (r'<a class="fab".*?</a>\n?', 'الزر العائم'),
 ]
 for pat, name in cuts:
@@ -24,6 +24,8 @@ css = (".hrow{grid-template-columns:var(--lw) minmax(0,1fr) minmax(var(--lw),aut
 s, n = re.subn(r'</style>', css + '</style>', s, count=1)
 assert n == 1
 # البطاقات والفيزا غير معروضة هنا، فتُفرَّغ قوائمها حتى لا تُضمَّن صورها
+s, n = re.subn(r'const tickets=\[.*?\n\];', 'const tickets=[];', s, count=1, flags=re.S)
+assert n == 1, 'لم يُعثر على: قائمة تذاكر العراقية'
 s, n = re.subn(r'const offers=\[.*?\n\];\nconst visas=\[.*?\n\];', 'const offers=[];\nconst visas=[];', s, count=1, flags=re.S)
 assert n == 1, 'لم يُعثر على: قوائم البطاقات'
 embed(s, 'samaa-diyala-booking.html')

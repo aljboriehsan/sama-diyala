@@ -172,6 +172,21 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:20px;cursor:pointer}
 .head2{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* iraqi airways tickets */
+.iawrap{background:linear-gradient(180deg,#fff,var(--lt))}
+.card.tk .ph.art.ia{display:flex;flex-direction:column;gap:14px;place-items:center;justify-content:center;align-items:center}
+.card.tk .ph.art.ia img{height:58px;width:auto}
+.card.tk .ph.art.ia b{font-size:26px}
+.tnote{color:var(--mut);font-size:14px;margin-bottom:10px}
+.tprice{margin-top:auto;padding-top:12px;border-top:1.5px dashed #d8e5db;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.tp{display:flex;flex-direction:column;gap:2px}
+.tp small{color:var(--mut);font-size:13px}
+.tp s{color:#8a958d;font-size:15px;font-weight:700;text-decoration-color:#d23b2f;text-decoration-thickness:2px}
+.tp b{font-size:27px;color:var(--g);font-weight:800;white-space:nowrap;line-height:1.15}
+.dc{background:var(--g);color:#fff;border-radius:14px;padding:6px 12px;text-align:center;line-height:1.1;flex:none}
+.dc small{display:block;font-size:12px;color:var(--gd);font-weight:700}
+.dc b{font-size:17px;font-weight:800;direction:ltr;display:block}
+.card.tk .btn{margin-top:12px}
 /* visas */
 .visawrap{background:var(--lt)}
 .vcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(14,77,44,.12);display:flex;flex-direction:column}
@@ -318,7 +333,7 @@ window.AIRPORTS=[["BGW","بغداد","مطار بغداد الدولي","الع�
 {
 const T={
 ar:{title:'سماء ديالى للسفر والسياحة',brand:'سماء ديالى',agent:'الوكيل العام للخطوط الجوية العراقية في محافظة ديالى',
-navBook:'احجز تذكرة',navOffers:'البرامج السياحية',navVisas:'الفيزا',navServices:'خدماتنا',navOffices:'للمكاتب',navContact:'تواصل معنا',langBtn:'English',wa:'واتساب',
+navBook:'احجز تذكرة',navIa:'تذاكر العراقية',navOffers:'البرامج السياحية',iaH:'تذاكر الخطوط الجوية العراقية',iaP:'ذهاب وإياب من بغداد، بأسعار الوكيل العام وخصوماتنا. السعر للشخص الواحد.',rt:'ذهاب وإياب',disc:'خصم',bookT:'احجز تذكرتك',tkMsg:'مرحبا، أريد حجز تذكرة على الخطوط الجوية العراقية، ذهاب وإياب: ',navVisas:'الفيزا',navServices:'خدماتنا',navOffices:'للمكاتب',navContact:'تواصل معنا',langBtn:'English',wa:'واتساب',
 hero:'كل الخطوط إلى كل الوجهات،<br>وتذكرتك من <em>سماء ديالى</em>',
 bookH:'احجز تذكرتك برسالة واحدة',bookP:'اختر رحلتك، فيفتح واتساب برسالة جاهزة، ونرد عليك بالخيارات والسعر.',
 tripA:'نوع التذكرة',ow:'ذهاب',rt:'ذهاب وإياب',from:'من',to:'إلى',ph:'المدينة أو المطار أو الرمز',swap:'بدّل بين الانطلاق والوجهة',
@@ -340,7 +355,7 @@ fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
 offerMsg:'مرحبا، أريد الاستفسار عن برنامج: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',moreTypes:'اسألنا عن الأنواع الأخرى المتوفرة',askSvc:'اسأل عن الخدمة'},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
-navBook:'Book a flight',navOffers:'Tour packages',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
+navBook:'Book a flight',navIa:'Iraqi Airways',navOffers:'Tour packages',iaH:'Iraqi Airways tickets',iaP:'Round trip from Baghdad, at general agent fares with our discounts. Price per person.',rt:'Round trip',disc:'Save',bookT:'Book your ticket',tkMsg:'Hello, I would like to book an Iraqi Airways round trip ticket: ',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
 hero:'Every airline to every destination,<br>and your ticket from <em>Samaa Diyala</em>',
 bookH:'Book your ticket in one message',bookP:'Choose your trip and WhatsApp opens with a ready message. We reply with the options and the price.',
 tripA:'Trip type',ow:'One way',rt:'Round trip',from:'From',to:'To',ph:'City, airport or code',swap:'Swap origin and destination',
@@ -371,6 +386,23 @@ const wa=s=>'https://wa.me/'+WA+'?text='+encodeURIComponent(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>`<bdi>${n.toLocaleString('en-US')} ${t('iqd')}</bdi>`;
 const WAI='<svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-wa"/></svg>';
+
+/* ---------- تذاكر العراقية (ذهاب وإياب من بغداد، بعد الخصم) ---------- */
+const tickets=[];
+function renderTickets(){
+ if(!$('iaRow'))return;
+ $('iaRow').innerHTML=tickets.map(x=>`
+ <article class="card tk">
+  ${x.img?`<div class="ph" style="background-image:url(${esc(x.img)})">`:`<div class="ph art ia"><img src="data:image/png;base64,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" alt=""><b>${esc(x.code)}</b>`}<span class="tag">${esc(x.reg[lang])}</span></div>
+  <div class="bd">
+   <div class="code">${esc(x.code.includes('⇄')?x.code:'BGW ⇄ '+x.code)}</div>
+   <h3>${esc(x.title[lang])}</h3>
+   <p class="tnote">${esc(x.note[lang])}</p>
+   <div class="tprice"><div class="tp"><small>${t('rt')}</small>${x.o?`<s>${money(x.o)}</s>`:''}<b>${money(x.p)}</b></div>${x.o?`<span class="dc"><small>${t('disc')}</small><b>${(x.o-x.p).toLocaleString('en-US')}</b></span>`:''}</div>
+   <a class="btn wa" href="${wa(t('tkMsg')+(lang==='ar'?'بغداد – ':'Baghdad – ')+x.title[lang])}" target="_blank" rel="noopener">${WAI}${t('bookT')}</a>
+  </div>
+ </article>`).join('');
+}
 
 /* ---------- العروض والفيزا ---------- */
 const offers=[];
@@ -456,6 +488,7 @@ function pager(rowId,prevId,nextId,dotsId){
   const fwd=(e.key==='ArrowLeft')===(sgn()<0);go(cur(g)+(fwd?1:-1))});
  pagers.push(()=>{row.scrollLeft=0;if(dots)dots.innerHTML='';sync()});
 }
+pager('iaRow','iprev','inext','iaDots');
 pager('row','prev','next','rowDots');
 pager('visaList','vprev','vnext','visaDots');
 
@@ -619,7 +652,7 @@ function applyLang(){
  [['prev','next'],['vprev','vnext']].forEach(([a,b])=>{if($(a)){$(a).textContent=lang==='ar'?'→':'←';$(b).textContent=lang==='ar'?'←':'→'}});
  [from,to].forEach(i=>{const a=byCode[i.dataset.code];if(a)i.value=label(a)});
  if(errKey)$('err').textContent=t(errKey);
- renderCards();renderNums();renderPax();showDates();upd();
+ renderTickets();renderCards();renderNums();renderPax();showDates();upd();
 }
 if($('lang'))$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('sd-lang',lang)}catch(e){}applyLang()};
 applyLang();
