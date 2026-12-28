@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0,'../../../07-أدوات')
 import social_post as sp
 sp.LOGO_G='../../../01-الشعار/أحادي بلا الاسم الصغير/الرمز - أخضر.svg'
-sp.BASE=sp.BASE.replace('width:1080px;height:1350px','width:1080px;height:1920px')
+sp.BASE=sp.BASE.replace('../../07-أدوات/','../../../07-أدوات/').replace('width:1080px;height:1350px','width:1080px;height:1920px')
 body=f'''<div class="s" style="background:transparent">
 <div class="glow"></div>
 {sp.brand(False)}
