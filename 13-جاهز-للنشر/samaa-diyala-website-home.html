@@ -17,6 +17,7 @@
 :root{color-scheme:light;--g:#0E4D2C;--g2:#2F7A41;--gd:#C9A44C;--gdk:#A8862F;--lt:#E9F2EA;--ink:#13261b;--mut:#4d6355;--line:#d5e4d9}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(min-width:900px){html{scroll-padding-top:132px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{background:#fff;color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -47,7 +48,19 @@ nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--g)}
 .tools{display:flex;align-items:center;gap:8px;flex:none}
 .lang{min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font:700 15px Tajawal,sans-serif;cursor:pointer}
 .hd .wa{min-height:42px;padding:8px 16px;font-size:15px}
-@media(max-width:1020px){nav{display:none}}
+nav a,.brand small{white-space:nowrap}
+/* الروابط في صف ثانٍ كامل العرض، بفواصل خطوط بينها، والرابط الحالي بخط ذهبي تحته */
+@media(min-width:900px){
+ header{padding-bottom:0}
+ .hd{flex-wrap:wrap;row-gap:0}
+ nav{order:3;flex:1 0 100%;justify-content:center;align-items:center;gap:0;border-top:1px solid #e3ece5;margin-top:4px;font-size:16px}
+ nav a{position:relative;padding:11px clamp(14px,2vw,30px) 12px}
+ nav a+a::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:1px;height:18px;margin-top:-9px;background:#cfe0d3}
+ nav a::after{content:"";position:absolute;inset-inline:clamp(14px,2vw,30px);bottom:0;height:3px;border-radius:3px;background:var(--gd);transform:scaleX(0);transition:transform .3s}
+ nav a.on{color:var(--g);font-weight:700}
+ nav a.on::after{transform:scaleX(1)}
+}
+@media(max-width:899px){nav{display:none}}
 @media(max-width:480px){.brand small{display:none}.hd .wa span{display:none}.hd .wa{padding:8px 11px}.lang{padding:6px 11px}}
 
 /* hero */
@@ -821,6 +834,13 @@ applyLang();
 /* يختفي الزر العائم حين يظهر زر الإرسال حتى لا يغطيه */
 if('IntersectionObserver' in window&&document.querySelector('.fab')){const fab=document.querySelector('.fab');new IntersectionObserver(es=>es.forEach(en=>fab.classList.toggle('off',en.isIntersecting)),{threshold:.1}).observe($('send'))}
 }
+
+/* الرابط الحالي في القائمة العليا حسب القسم الظاهر */
+(()=>{const links=[...document.querySelectorAll('nav a[href^="#"]')];if(!links.length)return;
+ const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const spy=()=>{const y=innerHeight*.35;let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}
+  if(!cur)cur=secs[0];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id))};
+ addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy()})();
 </script>
 </body>
 </html>
