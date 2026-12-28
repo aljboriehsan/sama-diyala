@@ -6,7 +6,7 @@ from build_single import here, embed
 s = (here / 'index.html').read_text(encoding='utf-8')
 cuts = [
     (r'<header>.*?</header>\n?', 'الترويسة'),
-    (r'<section class="band iawrap" id="iraqi">.*?</footer>\n?', 'الأقسام بعد الحجز'),
+    (r'<section class="band howwrap" id="how">.*?</footer>\n?', 'الأقسام بعد الحجز'),
     (r'<a class="fab".*?</a>\n?', 'الزر العائم'),
 ]
 for pat, name in cuts:
