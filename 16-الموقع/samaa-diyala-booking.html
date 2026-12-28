@@ -166,6 +166,8 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .price small{color:var(--mut);font-size:13px}
 .price b{font-size:24px;color:var(--g);font-weight:800;white-space:nowrap}
 .card .btn,.vcard .btn{margin-top:10px;min-height:44px;font-size:15px}
+.card .btn{margin-top:auto}
+.card ul{margin-bottom:12px}
 .nav2{display:flex;gap:8px;margin-top:6px}
 .nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid #cfe0d3;background:#fff;color:var(--g);font-size:20px;cursor:pointer}
 .head2{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -223,6 +225,7 @@ input[aria-invalid=true]{border-color:#b3261e;background:#fdf3f2}
 .ct .num{background:var(--lt);border-color:#d2e2d6;color:var(--g)}
 .ct .ics a{background:#fff;color:var(--g)}
 .addr{display:flex;gap:8px;align-items:center;margin-top:16px;color:var(--mut)}
+.addr.hrs{margin-top:8px}
 .addr svg{width:22px;height:22px;color:var(--gd);flex:none}
 .soc{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F1DA95,#C9A44C 62%,#AE8B34);color:var(--g)}
@@ -324,18 +327,18 @@ minus:'إنقاص',plus:'زيادة',stubP:'تصلك تذكرتك على هات�
 noRes:'لا نتائج. اكتب اسم المدينة كما هو، ونكمل معك على واتساب.',
 errFrom:'اختر مدينة الانطلاق.',errTo:'اختر وجهتك أولاً.',errSame:'مدينة الانطلاق والوجهة متطابقتان.',errRet:'تاريخ العودة قبل تاريخ الذهاب.',errDep:'اختر تاريخ الذهاب.',errRetReq:'اختر تاريخ العودة، أو اختر «مرن».',pickD:'اختر التاريخ',flexL:'مرن',flexV:'عودة مرنة',flexM:'مرن',
 days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],
-offersH:'البرامج السياحية',offersP:'برامج رأس السنة والرحلات السياحية، والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
+offersH:'البرامج السياحية',offersP:'رحلات سياحية إلى أشهر الوجهات، والأسعار والتفاصيل كاملة عند التواصل.',prev:'السابق',next:'التالي',
 visasH:'الفيزا',visasP:'نقدّم على فيزتك ونتابعها حتى الإصدار، والسعر للشخص الواحد.',moreH:'خدمات أخرى',moreP:'نجهّز معاملتك ونتابعها حتى تستلمها.',pageL:'الصفحة',
 servicesH:'خدماتنا',s1h:'تذاكر الطيران',s1p:'الخطوط الجوية العراقية وفلاي بغداد وباقي الخطوط، ذهاباً أو ذهاباً وإياباً.',
 s2h:'الفيزا',s2p:'نجهّز طلبك ونتابعه حتى الإصدار، والمطلوب منك في أغلب الحالات جوازك فقط.',
 s3h:'الرحلات السياحية',s3p:'برامج جاهزة تشمل الطيران والفندق والاستقبال والتوديع.',
 s4h:'الإصدار للمكاتب',s4p:'إصدار تذاكر العراقية لمكاتب السفر بعمولة واضحة.',
 offH:'لمكاتب السفر والسياحة',offP:'يمكنكم الإصدار الآن على تذاكر الخطوط الجوية العراقية من الوكيل العام مباشرة.',bigS:'عمولة الإصدار على تذاكر الخطوط الجوية العراقية',
-ctH:'تواصل معنا',ctP:'بالواتساب أو الاتصال على أي رقم، أو زورونا في المكتب.',addr:'ديالى – بعقوبة، قرب كراج البحيرة',
+ctH:'تواصل معنا',ctP:'بالواتساب أو الاتصال على أي رقم، أو زورونا في المكتب.',addr:'ديالى – بعقوبة، قرب كراج البحيرة',hours:'ساعات الدوام: من 9 صباحاً إلى 12 ليلاً',
 officeAlt:'صالة مكتب سماء ديالى وجدار الخطوط الجوية العراقية',footName:'شركة سماء ديالى للسفر والسياحة',footNote:'نموذج أولي للمراجعة · كانون الأول 2026',
-fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask:'اسأل عن العرض',apply:'قدّم على الفيزا',fromP:'ابتداءً من',perP:'السعر للشخص',onReq:'اسأل عن السعر',iqd:'د.ع',
+fab:'راسلنا على واتساب',waL:'واتساب',callL:'اتصال',ask:'استفسر عن البرنامج',apply:'قدّم على الفيزا',fromP:'ابتداءً من',perP:'السعر للشخص',onReq:'اسأل عن السعر',iqd:'د.ع',
 hello:'مرحبا، أريد حجز تذكرة طيران:',mFrom:'- من: ',mTo:'- إلى: ',mType:'- النوع: ',mDep:'- الذهاب: ',mRet:'- العودة: ',mPax:'- المسافرون: ',flex:'(مرن)',sep:'، ',
-offerMsg:'مرحبا، أريد تفاصيل عرض: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',moreTypes:'اسألنا عن الأنواع الأخرى المتوفرة',askSvc:'اسأل عن الخدمة'},
+offerMsg:'مرحبا، أريد الاستفسار عن برنامج: ',visaMsg:'مرحبا، أريد التقديم على: ',svcMsg:'مرحبا، أريد الاستفسار عن: ',moreTypes:'اسألنا عن الأنواع الأخرى المتوفرة',askSvc:'اسأل عن الخدمة'},
 en:{title:'Samaa Diyala Travel & Tourism',brand:'Samaa Diyala',agent:'General Agent of Iraqi Airways in Diyala Governorate',
 navBook:'Book a flight',navOffers:'Tour packages',navVisas:'Visas',navServices:'Services',navOffices:'For agencies',navContact:'Contact',langBtn:'عربي',wa:'WhatsApp',
 hero:'Every airline to every destination,<br>and your ticket from <em>Samaa Diyala</em>',
@@ -346,18 +349,18 @@ minus:'Decrease',plus:'Increase',stubP:'Your ticket is sent to your phone, and y
 noRes:'No match. Type the city name and we will take it from there on WhatsApp.',
 errFrom:'Please choose where you are flying from.',errTo:'Please choose your destination.',errSame:'Origin and destination are the same.',errRet:'The return date is before the departure date.',errDep:'Please choose a departure date.',errRetReq:'Please choose a return date, or select “Flexible”.',pickD:'Choose a date',flexL:'Flexible',flexV:'Flexible return',flexM:'flexible',
 days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-offersH:'Tour packages',offersP:'New Year packages and holiday trips. Full details when you contact us.',prev:'Previous',next:'Next',
+offersH:'Tour packages',offersP:'Holiday trips to popular destinations. Prices and full details when you contact us.',prev:'Previous',next:'Next',
 visasH:'Visas',visasP:'We apply for your visa and follow it up until it is issued. Prices are per person.',moreH:'Other services',moreP:'We prepare your application and follow it up until you receive it.',pageL:'Page',
 servicesH:'Our services',s1h:'Flight tickets',s1p:'Iraqi Airways, Fly Baghdad and every other airline, one way or round trip.',
 s2h:'Visas',s2p:'We prepare your application and follow it up until the visa is issued. In most cases we only need your passport.',
 s3h:'Tour packages',s3p:'Ready packages with flights, hotel, airport pickup and drop-off.',
 s4h:'Ticketing for agencies',s4p:'Iraqi Airways ticketing for travel agencies with a clear commission.',
 offH:'For travel agencies',offP:'You can issue Iraqi Airways tickets now, directly from the General Agent.',bigS:'Ticketing commission on Iraqi Airways tickets',
-ctH:'Contact us',ctP:'WhatsApp or call any of our numbers, or visit our office.',addr:'Baqubah, Diyala – near Al-Buhaira Garage',
+ctH:'Contact us',ctP:'WhatsApp or call any of our numbers, or visit our office.',addr:'Baqubah, Diyala – near Al-Buhaira Garage',hours:'Opening hours: 9 am to 12 midnight',
 officeAlt:'Samaa Diyala office hall and the Iraqi Airways wall',footName:'Samaa Diyala Travel & Tourism',footNote:'Prototype for review · December 2026',
-fab:'Message us on WhatsApp',waL:'WhatsApp',callL:'Call',ask:'Ask about this offer',apply:'Apply for this visa',fromP:'From',perP:'Per person',onReq:'Ask for price',iqd:'IQD',
+fab:'Message us on WhatsApp',waL:'WhatsApp',callL:'Call',ask:'Ask about this program',apply:'Apply for this visa',fromP:'From',perP:'Per person',onReq:'Ask for price',iqd:'IQD',
 hello:'Hello, I would like to book a flight:',mFrom:'- From: ',mTo:'- To: ',mType:'- Trip: ',mDep:'- Departure: ',mRet:'- Return: ',mPax:'- Passengers: ',flex:'(flexible)',sep:', ',
-offerMsg:'Hello, I would like details about: ',visaMsg:'Hello, I would like to apply for: ',svcMsg:'Hello, I would like to ask about: ',moreTypes:'Ask us about the other types available',askSvc:'Ask about this service'}
+offerMsg:'Hello, I would like to ask about the program: ',visaMsg:'Hello, I would like to apply for: ',svcMsg:'Hello, I would like to ask about: ',moreTypes:'Ask us about the other types available',askSvc:'Ask about this service'}
 };
 let lang='ar';
 try{const q=new URLSearchParams(location.search).get('lang');lang=(q==='en'||q==='ar')?q:(localStorage.getItem('sd-lang')==='en'?'en':'ar')}catch(e){}
@@ -386,7 +389,6 @@ function renderCards(){
    <div class="code">${esc(o.code)}</div>
    <h3>${esc(o.title[lang])}</h3>
    <ul>${o.items[lang].map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
-   <div class="price"><small>${o.price?(o.from?t('fromP'):t('perP')):''}</small><b>${o.price?money(o.price):t('onReq')}</b></div>
    <a class="btn wa" href="${wa(t('offerMsg')+o.title[lang])}" target="_blank" rel="noopener">${WAI}${t('ask')}</a>
   </div>
  </article>`).join('');
