@@ -20,7 +20,7 @@ const GOLD_FILL = "linear-gradient(180deg,#FFF3C9 0%,#F6DE97 28%,#C9A44C 62%,#8E
 const WHITE_FILL = "linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#DDEBDF 100%)";
 
 // glossy outlined text: stroke layer underneath, gradient fill + moving shine on top, soft glow behind
-const Gloss: React.FC<{ text: string; size: number; gold?: boolean; a: number; b: number; d?: number }> = ({ text, size, gold, a, b, d = 0 }) => {
+export const Gloss: React.FC<{ text: string; size: number; gold?: boolean; a: number; b: number; d?: number }> = ({ text, size, gold, a, b, d = 0 }) => {
   const t = useT();
   const words = text.split(" ");
   const out = clamp((b - t) / 0.2);
@@ -47,7 +47,7 @@ const Gloss: React.FC<{ text: string; size: number; gold?: boolean; a: number; b
 };
 
 // thin anamorphic gold streak passing through the title as it lands
-const Streak: React.FC<{ at: number; y: number }> = ({ at, y }) => {
+export const Streak: React.FC<{ at: number; y: number }> = ({ at, y }) => {
   const t = useT(); const x = seg(t, at, at + 0.7);
   if (x <= 0 || x >= 1) return null;
   return <div style={{ position: "absolute", left: 0, right: 0, top: y, height: 4, background: `linear-gradient(90deg,transparent,${GL},#fff,${GL},transparent)`,
@@ -55,7 +55,7 @@ const Streak: React.FC<{ at: number; y: number }> = ({ at, y }) => {
 };
 
 // warm light leak sweeping across on a cut
-const Leak: React.FC<{ at: number }> = ({ at }) => {
+export const Leak: React.FC<{ at: number }> = ({ at }) => {
   const t = useT(); const x = seg(t, at - 0.08, at + 0.55);
   if (x <= 0 || x >= 1) return null;
   return <AbsoluteFill style={{ mixBlendMode: "screen", opacity: Math.sin(x * Math.PI) * 0.85,

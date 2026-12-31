@@ -9,6 +9,7 @@ import { R4_TOTAL, Agent } from "./R4Agent";
 import { R5_TOTAL, Silk } from "./R5Silk";
 import { NewYear, R6_TOTAL } from "./R6NewYear";
 import { Board, R7_TOTAL, BoardPlain, R7_PLAIN_TOTAL } from "./R7Board";
+import { NewYearWindow, R9_TOTAL } from "./R9NewYearWindow";
 import { Board8, R8_TOTAL, Board8Plain, R8_PLAIN_TOTAL } from "./R8Board";
 
 void fontsLoaded;
@@ -26,5 +27,6 @@ export const RemotionRoot: React.FC = () => (
     {C("R7BoardPlain", BoardPlain, R7_PLAIN_TOTAL)}
     {C("R8Board", Board8, R8_TOTAL)}
     {C("R8BoardPlain", Board8Plain, R8_PLAIN_TOTAL)}
+    {C("R9NewYearWindow", NewYearWindow, R9_TOTAL)}
   </>
 );
