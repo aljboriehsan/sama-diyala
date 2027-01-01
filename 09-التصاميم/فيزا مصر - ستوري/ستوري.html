@@ -158,8 +158,8 @@
   /* فصل "إصدار خلال يوم عمل واحد" عن العنوان، والسعر عن العنوان */
   .kick3 + .dest{margin-top:30px !important}
   .airl{margin-top:14px !important}
-  .pass .stubx{display:flex !important;align-items:center}
-  .stubx .para{font-family:TajawalT;font-weight:600;font-size:31px;line-height:1.45;color:var(--green)}
+  .pass .stubx{display:flex !important;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:22px !important}
+  .stubx .para{font-family:TajawalT;font-weight:600;font-size:23px;line-height:1.4;color:var(--green);text-align:center}
 </style>
 </head>
 <body>
@@ -211,8 +211,8 @@
       <div class="para">إذا رُفضت الفيزا، يُسترجع المبلغ بالكامل</div>
     </div>
   </div>
-  <div id="stamp" style="position:absolute;width:196px;height:196px;left:0;top:0;transform:rotate(-12deg);opacity:.85;pointer-events:none;z-index:20">
-    <svg viewBox="0 0 250 250" width="196" height="196">
+  <div id="stamp" style="position:absolute;width:138px;height:138px;left:0;top:0;transform:rotate(-12deg);opacity:.85;pointer-events:none;z-index:20">
+    <svg viewBox="0 0 250 250" width="138" height="138">
       <defs>
         <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
@@ -244,7 +244,7 @@
 document.fonts.ready.then(()=>{const t=document.getElementById('tag'),l=document.getElementById('lockup');
  t.style.transform='none'; let ws=0; for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width; if(Math.abs(d)<0.5)break; ws+=d/5*0.9; t.style.wordSpacing=ws+'px';}
  {const p=document.querySelector('.pass'),s=document.getElementById('stamp'),o=s.offsetParent.getBoundingClientRect(),pr=p.getBoundingClientRect();
-  s.style.left=(pr.right-o.left-98-178)+'px'; s.style.top=(pr.top-o.top-98)+'px';}
+  const q=document.querySelector('.stubx'),qr=q.getBoundingClientRect(),tr=q.querySelector('.para').getBoundingClientRect(); s.style.left=(qr.left+qr.width/2-o.left-69)+'px'; s.style.top=(pr.bottom-o.top-138*0.9)+'px';}
  document.body.dataset.ready='1'});
 </script>
 </body>
