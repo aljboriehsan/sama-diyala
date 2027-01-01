@@ -158,6 +158,8 @@
   /* فصل "إصدار خلال يوم عمل واحد" عن العنوان، والسعر عن العنوان */
   .kick3 + .dest{margin-top:30px !important}
   .airl{margin-top:14px !important}
+  .pass .stubx{display:flex !important;align-items:center}
+  .stubx .para{font-family:TajawalT;font-weight:600;font-size:31px;line-height:1.45;color:var(--green)}
 </style>
 </head>
 <body>
@@ -206,15 +208,39 @@
       </div>
     </div>
     <div class="stubx">
-      <div class="k">إذا رُفضت التأشيرة</div>
-      <ul><li>يُسترجع المبلغ</li><li>بالكامل</li></ul>
+      <div class="para">إذا رُفضت الفيزا، يُسترجع المبلغ بالكامل</div>
     </div>
+  </div>
+  <div id="stamp" style="position:absolute;width:330px;height:210px;left:0;top:0;transform:rotate(-9deg) scale(.88);opacity:.96;pointer-events:none;z-index:20;filter:drop-shadow(0 3px 10px rgba(0,0,0,.28))">
+    <svg viewBox="0 0 330 210" width="330" height="210">
+      <defs>
+        <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.75" result="m"/>
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/>
+          <feDisplacementMap in="c" in2="w" scale="4"/>
+        </filter>
+      </defs>
+      <rect x="10" y="10" width="310" height="190" rx="25" fill="rgba(255,250,240,.86)"/>
+      <g filter="url(#ink)" fill="none" stroke="#B71F2A">
+        <rect x="8" y="8" width="314" height="194" rx="26" stroke-width="7"/>
+        <rect x="22" y="22" width="286" height="166" rx="16" stroke-width="2.5"/>
+        <line x1="62" y1="118" x2="268" y2="118" stroke-width="2.5"/>
+        <g fill="#B71F2A" stroke="none" font-family="Tajawal" font-weight="700" text-anchor="middle" direction="rtl">
+          <text x="165" y="94" font-size="48">موافقة مصر</text>
+          <text x="165" y="164" font-size="40">الأمنية</text>
+        </g>
+      </g>
+    </svg>
   </div>
   <div class="stripes"><i></i><i></i></div>
 </div>
 <script>
 document.fonts.ready.then(()=>{const t=document.getElementById('tag'),l=document.getElementById('lockup');
  t.style.transform='none'; let ws=0; for(let i=0;i<60;i++){const d=l.getBoundingClientRect().width-t.getBoundingClientRect().width; if(Math.abs(d)<0.5)break; ws+=d/5*0.9; t.style.wordSpacing=ws+'px';}
+ {const p=document.querySelector('.pass'),a=p.querySelector('.route svg'),s=document.getElementById('stamp'),o=s.offsetParent.getBoundingClientRect(),pr=p.getBoundingClientRect(),ar=a.getBoundingClientRect();
+  s.style.left=(ar.left+ar.width/2-o.left-165)+'px'; s.style.top=(pr.top-o.top-105-22)+'px';}
  document.body.dataset.ready='1'});
 </script>
 </body>
